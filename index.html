@@ -3085,7 +3085,9 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
 /* iPhone: while the keyboard is open, scroll the page normally (the inner scroller leaves a blank gap above the keyboard) */
 (function(){var h=document.documentElement,typ=function(el){return el&&el.matches&&el.matches('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select')};
   document.addEventListener('focusin',function(e){if(!h.classList.contains('ic-lock')||!typ(e.target)||!matchMedia('(max-width:760px)').matches)return;var y=document.body.scrollTop;h.classList.remove('ic-lock');h.classList.add('ic-kb');window.scrollTo(0,y)});
-  document.addEventListener('focusout',function(){if(!h.classList.contains('ic-kb'))return;setTimeout(function(){if(typ(document.activeElement))return;var y=window.scrollY,pg=document.getElementById('income');h.classList.remove('ic-kb');if(pg&&pg.classList.contains('on')){window.scrollTo(0,0);h.classList.add('ic-lock');document.body.scrollTop=y}},80)})})();
+  document.addEventListener('focusout',function(){if(!h.classList.contains('ic-kb'))return;setTimeout(function(){if(typ(document.activeElement))return;var y=window.scrollY,pg=document.getElementById('income');h.classList.remove('ic-kb');if(pg&&pg.classList.contains('on')){window.scrollTo(0,0);h.classList.add('ic-lock');document.body.scrollTop=y}},80)});
+  /* keyboard closed (Enter/Go, or tapping away) but the box kept focus: let go of it so the bottom bar comes back */
+  var vv=window.visualViewport,full=vv?vv.height:0;if(vv)vv.addEventListener('resize',function(){if(!h.classList.contains('ic-kb')){full=Math.max(full,vv.height);return}if(vv.height>full*0.85&&typ(document.activeElement))document.activeElement.blur()})})();
 function wordIdx(d){d=d||new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return ((n%WORD.length)+WORD.length)%WORD.length}
 /* scripture bar: rotates key lines, tap for the full passage */
 function mountWord(host,opt){opt=opt||{};if(!host)return null;
@@ -3375,7 +3377,7 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     st.total=v;save();st.order.forEach(rowUpdate);syncPct();calc()});
   $('icMix').addEventListener('click',function(e){
     var b=e.target.closest('[data-rm]');if(!b)return;var t=b.dataset.rm;delete st.sel[t];delete st.pct[t];st.order=st.order.filter(function(x){return x!==t});save();all()});
-  $('icSplit').addEventListener('submit',function(e){e.preventDefault();var v=+$('icTotal').value||0;if(!st.order.length||v<=0)return;st.total=v;var pc=100/st.order.length;st.order.forEach(function(t){st.pct[t]=pc;st.sel[t]=v*pc/100});save();mix();calc();try{gtag('event','income_split')}catch(x){}});
+  $('icSplit').addEventListener('submit',function(e){e.preventDefault();try{$('icTotal').blur()}catch(x){}var v=+$('icTotal').value||0;if(!st.order.length||v<=0)return;st.total=v;var pc=100/st.order.length;st.order.forEach(function(t){st.pct[t]=pc;st.sel[t]=v*pc/100});save();mix();calc();try{gtag('event','income_split')}catch(x){}});
   /* coming from the Melius Money app: ?total=200000 sets the amount to invest, keeping the mix's percentages */
   try{var qs=new URLSearchParams(location.search),tv=Math.round(+qs.get('total')||0);if(tv>0){
     if(!(st.total>0)){var S0=sum();st.order.forEach(function(t){st.pct[t]=S0>0?(+st.sel[t]||0)/S0*100:100/Math.max(1,st.order.length)})}
