@@ -1556,27 +1556,6 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .gc-mft .bad{color:var(--danger);font-weight:700}
 .gc-mft button{font:inherit;font-size:13px;font-weight:700;color:var(--amber);background:none;border:0;cursor:pointer;padding:4px 0}
 @media (max-width:820px){.gc-wrap{grid-template-columns:1fr}.gc-two{grid-template-columns:1fr}}
-
-/* ===== Moving home (Dec 2026): river lines + scroll-driven Freedom Steps ===== */
-.river{position:relative;height:70px;overflow:hidden;pointer-events:none}
-.river svg{position:absolute;left:0;top:0;width:200%;height:100%;animation:mo-flow 18s linear infinite}
-.river svg:nth-child(2){animation-duration:26s;opacity:.5}
-.river svg:nth-child(3){animation-duration:34s;opacity:.55}
-@keyframes mo-flow{to{transform:translateX(-50%)}}
-.fs-story{position:relative;height:430vh}
-.fss{position:sticky;top:var(--hh,64px);height:calc(100vh - var(--hh,64px));height:calc(100svh - var(--hh,64px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
-.fss-svg{border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(20,33,61,.5);background:var(--surface)}
-.fss-svg svg{display:block;width:100%;height:auto}
-.fss-panels{position:relative;height:300px}
-.fss-p{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.fss-p.on{opacity:1;transform:none;pointer-events:auto}
-.fss-p .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
-.fss-p h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:10px 0 14px;color:var(--ink)}
-.fss-p p{margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:var(--muted);max-width:36ch}
-.fss-p a{margin-top:16px;font-weight:700;color:var(--amber);text-decoration:none}
-.fss-dots{display:flex;gap:8px;margin-top:18px}.fss-dots span{width:28px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}.fss-dots span.on{background:var(--amber)}
-@media (max-width:860px){.fs-story{height:400vh}.fss{grid-template-columns:1fr;gap:10px;align-content:center}.fss-panels{height:210px}.fss-p h3{font-size:26px;margin:6px 0 8px}.fss-p p{font-size:15px}.fss-txt .eyebrow{margin:0}}
-@media (prefers-reduced-motion:reduce){.river svg{animation:none}.fs-story{height:auto}.fss{position:static;height:auto;padding-block:40px}.fss-panels{height:auto}.fss-p{position:static;opacity:1;transform:none;margin-bottom:18px}.fss-dots{display:none}}
 </style>
 </head>
 <body>
@@ -1629,13 +1608,6 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     </div>
   </section>
 
-  <div class="river pl-keep" aria-hidden="true"><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 45 C200 15 400 75 600 45 S1000 15 1200 45 S1600 75 1800 45 S2200 15 2400 45" fill="none" stroke="var(--gold-l,#C9A35E)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 52 C200 22 400 82 600 52 S1000 22 1200 52 S1600 82 1800 52 S2200 22 2400 52" fill="none" stroke="var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 38 C200 8 400 68 600 38 S1000 8 1200 38 S1600 68 1800 38 S2200 8 2400 38" fill="none" stroke="#E7B48A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
-  <section class="fs-story pl-keep" id="fstory" aria-label="The Freedom Steps, step by step"><div class="wrap fss">
-    <div class="fss-svg"><svg id="fsSvg" viewBox="0 0 1000 560" role="img" aria-label="A gold ball climbs the five Freedom Steps as the sun rises"></svg></div>
-    <div class="fss-txt"><p class="eyebrow">The Freedom Steps · keep scrolling</p><div class="fss-panels" id="fsPanels"></div><div class="fss-dots" id="fsDots" aria-hidden="true"></div></div>
-  </div></section>
-  <div class="river pl-keep" aria-hidden="true"><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 45 C200 15 400 75 600 45 S1000 15 1200 45 S1600 75 1800 45 S2200 15 2400 45" fill="none" stroke="var(--gold-l,#C9A35E)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 52 C200 22 400 82 600 52 S1000 22 1200 52 S1600 82 1800 52 S2200 22 2400 52" fill="none" stroke="var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 38 C200 8 400 68 600 38 S1000 8 1200 38 S1600 68 1800 38 S2200 8 2400 38" fill="none" stroke="#E7B48A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
-
   <section class="hb pl-keep" aria-label="Play and find your step"><div class="wrap hb-grid">
     <article class="hcard hg" id="harvest" aria-label="The Harvest, a money game">
       <div class="hg-top"><div><p class="eyebrow">Daily money game</p><h2>The Harvest</h2></div><div class="hg-best" id="hgBest"></div></div>
@@ -1685,7 +1657,6 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <div class="hs-panel" id="hsPanel" role="tabpanel" aria-live="polite"></div>
     </article>
   </div></section>
-<div class="river pl-keep" aria-hidden="true"><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 45 C200 15 400 75 600 45 S1000 15 1200 45 S1600 75 1800 45 S2200 15 2400 45" fill="none" stroke="var(--gold-l,#C9A35E)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 52 C200 22 400 82 600 52 S1000 22 1200 52 S1600 82 1800 52 S2200 22 2400 52" fill="none" stroke="var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 2400 90" preserveAspectRatio="none"><path d="M0 38 C200 8 400 68 600 38 S1000 8 1200 38 S1600 68 1800 38 S2200 8 2400 38" fill="none" stroke="#E7B48A" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>
   <section class="pl-keep hm-motto"><div class="wrap"><p class="pl-motto" lang="la">Dum vivas, fac melius.<small>As long as you live, do better.</small></p></div></section>
   <section class="nx-hero"><div class="nx-wrap">
     <div><h1 class="nx-h1">Live on your investments, one step at a time.</h1>
@@ -3765,72 +3736,5 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 })();
 </script>
 <script>(function(){var s=document.getElementById('nxSl');if(!s)return;function u(){var m=+s.value;document.getElementById('nxEx').textContent='$'+m.toLocaleString('en-CA');document.getElementById('nxFn').textContent='$'+Math.round(m*12/0.10).toLocaleString('en-CA')}s.addEventListener('input',u);u()})();</script>
-
-<script>
-/* Moving home: scroll-driven Freedom Steps (sunrise, gliding ball, a moment on each step) */
-(function(){
-  var svg=document.getElementById('fsSvg'),box=document.getElementById('fstory');if(!svg||!box)return;
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
-  var STEPS=['Close your gap','Keep a cushion','Attack your debt','Grow your money','Turn it into income'];
-  var TXT=[['Step 1','Close your gap','Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.','/app/','Find your gap in Melius Money →'],
-   ['Step 2','Keep a cushion','One month of expenses in cash, so a surprise bill never becomes new debt.','/app/','Set your cushion in Melius Money →'],
-   ['Step 3','Attack your debt','Every debt except the mortgage. Snowball or avalanche, with a date each one is gone.','/app/','See your debt-free date →'],
-   ['Step 4','Grow your money','Set your freedom number, then invest every freed-up dollar in plain, long-running index funds until you reach about 75% of it.','#grow','Try the growth calculator →'],
-   ['Step 5','Turn it into income','Move gradually into income funds, keep a 6–12 month cash buffer, and live on what’s safe to withdraw. That’s freedom.','#income','Try the income calculator →']];
-  var P=document.getElementById('fsPanels'),Dd=document.getElementById('fsDots');
-  P.innerHTML=TXT.map(function(t){return '<div class="fss-p"><span class="k">'+t[0]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p><a href="'+t[3]+'">'+t[4]+'</a></div>'}).join('');Dd.innerHTML=new Array(6).join('<span></span>');
-  var panels=[].slice.call(P.children),dots=[].slice.call(Dd.children);
-  function lerp(a,b,k){return a+(b-a)*k}
-  function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
-  function mixc(c1,c2,k){var a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);return '#'+((1<<24)+(Math.round(lerp(a>>16,b>>16,k))<<16)+(Math.round(lerp(a>>8&255,b>>8&255,k))<<8)+Math.round(lerp(a&255,b&255,k))).toString(16).slice(1)}
-  function dark(){var c=getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255];return (+c[0]*.3+ +c[1]*.59+ +c[2]*.11)<110}
-  var PAL={light:{s0:['#FFFDF8','#FDE9D2'],s1:['#FBF3E6','#F9D2A8'],s2:['#F6E9D3','#F4B98A'],top:'#FFFFFF',f0:'#FFFFFF',f1:'#EFE6D4',side:'#E2D6BE',hill:'#EFE4CE',line:'#14213D',lab:'#14213D',num:'#A8803F',title:'#14213D',other:'#14213D',sun:'#FFE2AE'},
-           dark:{s0:['#0B1324','#3C5A8C'],s1:['#14213D','#E59A5A'],s2:['#1D2D50','#F6C77A'],top:'#3A507E',f0:'#22345A',f1:'#162644',side:'#101D38',hill:'#0F1B33',line:'#E1B866',lab:'#F7F5F0',num:'#E1B866',title:'#F7F5F0',other:'#E1B866',sun:'#FFE3A3'}};
-  var S=null,cur=0,target=0,lastP=-1,coinT=0,mode='';
-  function build(){mode=dark()?'dark':'light';var C=PAL[mode];svg.innerHTML='';
-    function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
-    var d=el('defs',{});d.innerHTML='<linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0"/><stop offset=".7"/><stop offset="1"/></linearGradient><radialGradient id="fsSun"><stop offset="0" stop-color="#FFF1D2"/><stop offset=".5" stop-color="#F7C98A" stop-opacity=".9"/><stop offset="1" stop-color="#F4B26B" stop-opacity="0"/></radialGradient><radialGradient id="fsBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFF3D0"/><stop offset=".5" stop-color="#D8AE5E"/><stop offset="1" stop-color="#94692A"/></radialGradient><linearGradient id="fsFr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+C.f0+'"/><stop offset="1" stop-color="'+C.f1+'"/></linearGradient>';
-    var stops=d.querySelectorAll('#fsSky stop');
-    el('rect',{width:1000,height:560,fill:'url(#fsSky)'});
-    var stars=el('g',{});if(mode==='dark')for(var i=0;i<60;i++)el('circle',{cx:Math.random()*1000,cy:Math.random()*300,r:Math.random()*1.3+.3,fill:'#fff',opacity:Math.random()*.6+.2},stars);
-    var sunH=el('circle',{cx:860,cy:560,r:200,fill:'url(#fsSun)'}),sunC=el('circle',{cx:860,cy:560,r:46,fill:C.sun});
-    el('path',{d:'M0 480 Q200 440 420 470 T820 455 T1000 452 L1000 560 L0 560Z',fill:C.hill});
-    var tt=el('text',{x:500,y:62,'text-anchor':'middle','font-family':'Newsreader,Georgia,serif','font-size':34,fill:C.title});tt.innerHTML='Five steps to <tspan fill="'+C.num+'" font-style="italic">financial freedom.</tspan>';
-    var W=150,H=58,X0=118,Y0=506,D=16;
-    for(var i=4;i>=0;i--){var x=X0+i*W,y=Y0-(i+1)*H;el('polygon',{points:[x,y,x+D,y-D,x+W+D,y-D,x+W,y].join(' '),fill:C.top,stroke:C.line,'stroke-opacity':.18});el('rect',{x:x,y:y,width:W,height:Y0-y,fill:'url(#fsFr)',stroke:C.line,'stroke-opacity':.18});if(i===4)el('polygon',{points:[x+W,y,x+W+D,y-D,x+W+D,Y0-D,x+W,Y0].join(' '),fill:C.side})}
-    var edges=[],labs=[];for(var i=0;i<5;i++){var x=X0+i*W,y=Y0-(i+1)*H;edges.push(el('line',{x1:x,y1:y,x2:x+W,y2:y,stroke:C.line,'stroke-width':3,'stroke-linecap':'round',opacity:.15}));var g=el('g',{opacity:.45});var n=el('text',{x:x+14,y:y+26,'font-family':'Newsreader,Georgia,serif','font-size':22,fill:C.num},g);n.textContent=i+1;var t=el('text',{x:x+14,y:y+46,'font-size':13.5,'font-weight':600,'font-family':'Manrope,system-ui,sans-serif',fill:C.lab},g);t.textContent=STEPS[i];labs.push(g)}
-    function pos(i,f){return {x:X0+i*W+W*f+D/2,y:Y0-(i+1)*H-D/2-17,g:Y0-(i+1)*H-D/2}}
-    [[0,.78],[1,.8],[2,.2],[3,.82]].forEach(function(o){var p=pos(o[0],o[1]);el('circle',{cx:p.x,cy:p.y+7,r:9,fill:C.other,opacity:mode==='dark'?.22:.1})});
-    var fx=el('g',{}),p0=pos(0,.5),plus=el('g',{opacity:0},fx);el('circle',{cx:p0.x,cy:p0.y-40,r:14,fill:'#E9C77D',stroke:'#A8803F','stroke-width':2},plus);var pt=el('text',{x:p0.x,y:p0.y-34,'text-anchor':'middle','font-size':19,'font-weight':700,fill:'#14213D'},plus);pt.textContent='+';
-    var shield=el('circle',{r:0,fill:'#8DBBE8','fill-opacity':.2,stroke:'#7FAEDF','stroke-width':2.5},fx);
-    var p2=pos(2,.5),chain=el('g',{},fx),links=[];for(var j=0;j<6;j++)links.push(el('ellipse',{cx:p2.x-50+j*20,cy:p2.y+6,rx:11,ry:6,fill:'none',stroke:'#8D99AE','stroke-width':3.5},chain));
-    var p3=pos(3,.5),bx=p3.x+44,by=p3.g,tree=el('g',{},fx),trunk=el('line',{x1:bx,y1:by,x2:bx,y2:by,stroke:'#8A6A3A','stroke-width':5,'stroke-linecap':'round'},tree);
-    var leaves=[[0,-58,20],[-14,-48,15],[14,-46,15],[0,-74,14]].map(function(l){return el('circle',{cx:bx+l[0],cy:by+l[1],r:0,fill:'#5FAE7B'},tree)});
-    var coins=el('g',{},fx);
-    var shadow=el('ellipse',{rx:16,ry:4,fill:'#000',opacity:.2}),halo=el('circle',{r:38,fill:'#F7D99A',opacity:.35}),ball=el('ellipse',{rx:17,ry:17,fill:'url(#fsBall)'}),shine=el('circle',{r:5,fill:'#fff',opacity:.6});
-    S={set:function(t){var i=Math.max(0,Math.min(4,Math.floor(t))),k=i===4?0:t-i;var a=pos(i,.5),b=pos(Math.min(4,i+1),.5),x=lerp(a.x,b.x,ease(k)),y=lerp(a.y,b.y,ease(k))-78*Math.sin(Math.PI*k),gy=lerp(a.g,b.g,ease(k));
-        ball.setAttribute('cx',x);ball.setAttribute('cy',y);halo.setAttribute('cx',x);halo.setAttribute('cy',y);var r=t*2*Math.PI;shine.setAttribute('cx',x-6*Math.cos(r));shine.setAttribute('cy',y-6+2*Math.sin(r));
-        var h=Math.max(0,(gy-17-y)/120);shadow.setAttribute('cx',x);shadow.setAttribute('cy',gy);shadow.setAttribute('rx',16*(1-h*.5));shadow.setAttribute('opacity',.2*(1-h*.6));
-        for(var s=0;s<5;s++){var on=t+.0001>=s;edges[s].setAttribute('opacity',on?.95:.15);edges[s].setAttribute('stroke',on?'#C9A35E':C.line);labs[s].setAttribute('opacity',on?1:.45)}
-        var p=t/4;stops[0].setAttribute('stop-color',mixc(C.s0[0],C.s0[1],p));stops[1].setAttribute('stop-color',mixc(C.s1[0],C.s1[1],p));stops[2].setAttribute('stop-color',mixc(C.s2[0],C.s2[1],p));stars.setAttribute('opacity',1-p);
-        var sy=lerp(560,250,p);sunC.setAttribute('cy',sy);sunH.setAttribute('cy',sy);
-        var c1=Math.max(0,Math.min(1,t*3));plus.setAttribute('opacity',t<.9?c1*(1-Math.max(0,(t-.4)*2)):0);plus.setAttribute('transform','translate(0 '+(-30*c1)+')');
-        var sh=Math.max(0,Math.min(1,1-Math.abs(t-1)*2.5));shield.setAttribute('cx',x);shield.setAttribute('cy',y);shield.setAttribute('r',36*sh);shield.setAttribute('opacity',sh);
-        var br=Math.max(0,Math.min(1,(t-2.15)*2.5));links.forEach(function(e,j){var dd=j<3?-1:1;e.setAttribute('transform','translate('+(dd*80*br)+' '+(150*br*br-30*br)+') rotate('+(dd*180*br)+' '+e.getAttribute('cx')+' '+e.getAttribute('cy')+')')});chain.setAttribute('opacity',1-br);
-        var gr=Math.max(0,Math.min(1,(t-2.85)*1.6));trunk.setAttribute('y2',by-55*ease(Math.min(1,gr*1.6)));var kk=Math.max(0,(gr-.35)/.65);leaves.forEach(function(e,j){e.setAttribute('r',[20,15,15,14][j]*ease(kk))})},
-      coin:function(){var p=pos(4,.5),x=p.x-50+Math.random()*100,c=el('ellipse',{cx:x,cy:p.y-170,rx:9,ry:9,fill:'#F0CF83',stroke:'#A8803F','stroke-width':1.5},coins),r0=Math.random()*6,t0=null;(function f(tt){if(!t0)t0=tt;var k=(tt-t0)/1000;c.setAttribute('cy',p.y-170+160*k*k);c.setAttribute('rx',9*Math.abs(Math.cos(k*6+r0)));c.setAttribute('opacity',k<.85?1:(1-k)/.15);if(k<1)requestAnimationFrame(f);else c.remove()})(performance.now())}};
-    S.set(cur)}
-  function hh(){var h=document.querySelector('header.top');document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:64)+'px')}
-  function onScroll(){var r=box.getBoundingClientRect(),tot=box.offsetHeight-innerHeight,pr=Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));var raw=pr*4.6,i=Math.floor(raw),f=raw-i;target=Math.min(4,i+Math.max(0,Math.min(1,(f-.5)/.5)))}
-  function showPanel(p){if(p===lastP)return;lastP=p;panels.forEach(function(e,j){e.classList.toggle('on',j===p)});dots.forEach(function(e,j){e.classList.toggle('on',j<=p)})}
-  build();hh();addEventListener('resize',hh);
-  if(RM){S.set(4);panels.forEach(function(e){e.classList.add('on')});return}
-  addEventListener('scroll',onScroll,{passive:true});document.body.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  var mq=matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',build):mq.addListener(build));
-  new MutationObserver(function(){if((dark()?'dark':'light')!==mode)build()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-  var vis=false;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box);
-  (function frame(now){if(vis){onScroll();cur+=(target-cur)*.12;if(Math.abs(target-cur)<.001)cur=target;S.set(cur);showPanel(Math.max(0,Math.min(4,Math.floor(cur+.5))));if(cur>3.98&&now-coinT>260){S.coin();coinT=now}}requestAnimationFrame(frame)})(performance.now());
-})();
-</script>
 </body>
 </html>
