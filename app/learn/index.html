@@ -57,7 +57,7 @@ main{padding-block:20px calc(110px + env(safe-area-inset-bottom,0px))}
 /* units and path */
 .unit{margin-top:28px}
 .unit-hd{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
-.unit-hd .n{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:600;background:var(--gold-soft);color:var(--gold)}
+.unit-hd .n{flex:none;min-width:38px;padding:0 8px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-size:20px;font-weight:600;background:var(--gold-soft);color:var(--gold)}
 .unit-hd h2{margin:0;font-size:17px;font-weight:800;line-height:1.25}
 .unit-hd p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 .unit-hd .tag{margin-left:auto;flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
@@ -232,11 +232,11 @@ main{padding-block:20px calc(110px + env(safe-area-inset-bottom,0px))}
 (function(){
 /* ---------- content ---------- */
 var STEPS=[
- {n:1,t:'Know your number',d:'Budgets, needs and wants'},
- {n:2,t:'Emergency fund',d:'One month, in cash'},
+ {n:1,t:'Close your gap',d:'More coming in than going out, every month'},
+ {n:2,t:'Keep a cushion',d:'One month, in cash'},
  {n:3,t:'Attack your debt',d:'All debt except the mortgage, snowball or avalanche'},
- {n:4,t:'Invest for freedom',d:'Accounts, funds and payouts',live:1},
- {n:5,t:'Freedom',d:'When the payouts cover your month'}
+ {n:4,t:'Grow your money',d:'Accounts, funds and your freedom number',live:1},
+ {n:5,t:'Turn it into income',d:'Income funds, covered calls and payouts',live:1}
 ];
 function $m(v){return '$'+Math.round(v).toLocaleString('en-CA')}
 var L=[
@@ -361,11 +361,11 @@ function paint(){var st=streak(),tc=todayCount();
   $('xp').querySelector('span').textContent=S.xp;
   var c=curIdx(),pct=Math.min(1,tc/S.goal),C=2*Math.PI*30,nd=Object.keys(S.done).length;
   $('today').innerHTML='<div class="ring" aria-label="Today: '+tc+' of '+S.goal+' lesson'+(S.goal>1?'s':'')+'"><svg viewBox="0 0 72 72"><circle class="bgc" cx="36" cy="36" r="30"/><circle class="fgc" cx="36" cy="36" r="30" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/></svg><span>'+tc+'/'+S.goal+'</span></div>'+
-    '<div><h1>'+(tc>=S.goal?(st>1?st+' days in a row. Well done.':'Today’s lesson is done.'):st?'Keep your '+st+'-day streak going':'Two minutes a day')+'</h1><p>'+nd+' of '+L.length+' lessons in Step 4 · '+Object.keys(learnedTerms()).length+' terms learned</p></div>'+
+    '<div><h1>'+(tc>=S.goal?(st>1?st+' days in a row. Well done.':'Today’s lesson is done.'):st?'Keep your '+st+'-day streak going':'Two minutes a day')+'</h1><p>'+nd+' of '+L.length+' lessons in Steps 4 and 5 · '+Object.keys(learnedTerms()).length+' terms learned</p></div>'+
     (c>-1?'<button type="button" class="go" data-go="'+c+'">'+(tc>=S.goal?'Keep going: ':'Start: ')+esc(L[c].t)+' →</button>':'<button type="button" class="go" data-go="r">Practise a random lesson →</button>');
   var xs=[0,-46,-70,-46,0,46,70,46];
-  var u=STEPS.filter(function(x){return x.live})[0];
-  $('units').innerHTML='<section class="unit live"><div class="unit-hd"><span class="n">'+u.n+'</span><div><h2>Step '+u.n+': '+u.t+'</h2><p>'+u.d+'</p></div></div><ol class="path">'+L.map(function(l,i){var cls=S.done[l.id]?'done':i===c?'cur':'lock';
+  var lv=STEPS.filter(function(x){return x.live}),u=lv.length>1?{n:lv[0].n+'–'+lv[lv.length-1].n,t:lv.map(function(x,i){return i?x.t.charAt(0).toLowerCase()+x.t.slice(1):x.t}).join(', then '),d:'Accounts, funds, growth and income'}:lv[0];
+  $('units').innerHTML='<section class="unit live"><div class="unit-hd"><span class="n">'+u.n+'</span><div><h2>'+(lv.length>1?'Steps ':'Step ')+u.n+': '+u.t+'</h2><p>'+u.d+'</p></div></div><ol class="path">'+L.map(function(l,i){var cls=S.done[l.id]?'done':i===c?'cur':'lock';
       return '<li class="node '+cls+'" style="--x:'+xs[i%8]+'px"><button type="button" data-go="'+i+'" aria-label="'+esc(l.t)+(cls==='done'?', done':cls==='lock'?', locked':', start')+'">'+(i===c?'<span class="start">Start</span>':'')+svg(cls==='done'?'check':cls==='lock'?'lock':l.ic)+'</button><span class="lbl">'+esc(l.t)+'</span></li>'}).join('')+'</ol></section>'+
     '<h2 class="soon-h">Coming soon</h2><ul class="soon-l">'+STEPS.filter(function(x){return !x.live}).map(function(x){return '<li><span class="n">'+x.n+'</span><span><b>'+x.t+'</b> · '+x.d+'</span></li>'}).join('')+'</ul>';
 }
