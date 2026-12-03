@@ -75,6 +75,19 @@ def returns(symbol):
     span = (end - c.index[0]).days / 365.25
     if span >= 1:
         out["si"] = round(((last / float(c.iloc[0])) ** (1 / span) - 1) * 100, 2)
+    # rolling 5-year stretches (month-end to month-end, payouts reinvested): the worst and best, a year
+    try:
+        try:
+            m = c.resample("ME").last().dropna()
+        except Exception:
+            m = c.resample("M").last().dropna()
+        rolls = [(float(m.iloc[i]) / float(m.iloc[i - 60])) ** (1 / 5) - 1 for i in range(60, len(m))]
+        if rolls:
+            out["w5"] = round(min(rolls) * 100, 2)
+            out["b5"] = round(max(rolls) * 100, 2)
+            out["n5"] = len(rolls)
+    except Exception:
+        pass
     out["asof"] = end.date().isoformat()
     out["start"] = c.index[0].date().isoformat()
     return out

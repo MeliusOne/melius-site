@@ -1513,6 +1513,38 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   html.ic-lock footer,html.ic-kb footer{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
   html.ic-kb #icTabs{display:none!important}
 }
+
+/* ===== Growth calculator (Step 4) ===== */
+.gc-wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start;padding-block:28px 56px}
+.gc-in{display:grid;gap:14px}
+.gc-in h2,.gc-out h2{margin:0;font-size:20px}
+.gc-fund{display:flex;flex-wrap:wrap;gap:8px}
+.gc-fund button{font:inherit;font-size:14px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.gc-fund button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gc-fund button small{font-weight:600;opacity:.75;margin-left:4px}
+.gc-note{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.gc-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.gc-chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
+.gc-hero{background:var(--nx-navy,#14213D);color:#F7F5F0;border-radius:18px;padding:24px;display:grid;gap:14px}
+.gc-hero .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#C9A35E;margin:0}
+.gc-big{font-family:var(--display);font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
+.gc-sub{margin:0;color:#C3CBD8;line-height:1.55}
+.gc-sub b{color:#F7F5F0}
+.gc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc-two div{background:rgba(247,245,240,.06);border:1px solid rgba(201,163,94,.25);border-radius:12px;padding:12px 14px}
+.gc-two span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C3CBD8}
+.gc-two b{font-size:22px;font-variant-numeric:tabular-nums}
+.gc-chart{width:100%;height:auto;display:block;margin-top:6px}
+.gc-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0}
+.gc-leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.gc-tbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.gc-tbl th,.gc-tbl td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+.gc-tbl th:first-child,.gc-tbl td:first-child{text-align:left}
+.gc-tbl th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gc-out{display:grid;gap:18px;min-width:0}
+.gc-track{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.gc-what{margin:0;font-size:15px;line-height:1.55}
+@media (max-width:820px){.gc-wrap{grid-template-columns:1fr}.gc-two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1545,6 +1577,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
         <p class="pl-lede">Plan your month, clear your debt, and grow income that one day pays your bills. Free for families in Canada, no sign-up.</p>
         <div class="ph-go">
           <a class="ph-tool" href="#tools"><span class="pl-k">Free app</span><b>Melius Money</b><span>Budget, debts and daily lessons</span></a>
+          <a class="ph-tool" href="#grow"><span class="pl-k">Calculator</span><b>Growth calculator</b><span>Years to your freedom number</span></a>
           <a class="ph-tool" href="#income"><span class="pl-k">Calculator</span><b>Income calculator</b><span>What your funds could pay you</span></a>
           <a class="ph-tool" href="#funds"><span class="pl-k">Directory</span><b>Income funds</b><span><span data-fund-count>57</span> covered-call ETFs, side by side</span></a>
         </div>
@@ -2117,7 +2150,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <details><summary><b class="nx-num">1</b><div><h3>Close your gap</h3><span class="d">More coming in than going out, every month.</span></div><i>More</i></summary><p class="more">Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt. <a href="/app/">Find your gap in Melius Money →</a></p></details>
       <details><summary><b class="nx-num">2</b><div><h3>Keep a cushion</h3><span class="d">One month of expenses, in cash.</span></div><i>More</i></summary><p class="more">So a surprise bill never becomes debt. <a href="/app/">Set it in Melius Money →</a></p></details>
       <details><summary><b class="nx-num">3</b><div><h3>Attack your debt</h3><span class="d">Everything except the mortgage.</span></div><i>More</i></summary><p class="more">Snowball or avalanche, with a date each debt is gone. <a href="/app/">See your debt-free date →</a></p></details>
-      <details><summary><b class="nx-num">4</b><div><h3>Grow your money</h3><span class="d">Set your freedom number, then invest toward it.</span></div><i>More</i></summary><p class="more">Your freedom number is what you’d need invested so the payouts cover your expenses. Invest every freed-up dollar each payday: TFSA first, then RRSP. Keep it diversified and low-cost, reinvest everything, and don’t chase high yields yet. Update your number every January. You’re done at about 75% of it. <a href="#home">Find your freedom number →</a></p></details>
+      <details><summary><b class="nx-num">4</b><div><h3>Grow your money</h3><span class="d">Set your freedom number, then invest toward it.</span></div><i>More</i></summary><p class="more">Your freedom number is what you’d need invested so the payouts cover your expenses. Invest every freed-up dollar each payday: TFSA first, then RRSP. Keep it diversified and low-cost, reinvest everything, and don’t chase high yields yet. Update your number every January. You’re done at about 75% of it. <a href="#grow">Try the growth calculator →</a></p></details>
       <details><summary><b class="nx-num">5</b><div><h3>Turn it into income</h3><span class="d">Near your number, switch to income and live on what’s safe.</span></div><i>More</i></summary><p class="more">At about 75% of your freedom number, move gradually into income funds, covered-call ETFs included. Build a 6–12 month cash buffer, take only what’s safe to withdraw, and keep reinvesting the rest. When your payouts cover your expenses and your buffer is full, that’s freedom. <a href="#income">Try the income calculator →</a></p></details>
     </div>
     <div class="nx-course"><div><p class="nx-eye">The Freedom Steps course</p><h3>All five steps, at your own pace</h3><p>Short video lessons and worksheets for every step.</p></div><div><span class="pr">$147</span><a class="nx-btn gold" href="/freedom-steps/">Join the list</a></div></div>
@@ -2162,7 +2195,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <p class="eyebrow">The method</p>
     <h2>The Freedom Steps</h2>
     <p data-coach="hide" class="lede" style="margin-top:12px;max-width:62ch">Five steps, in order. Every client starts wherever they are today, and the coaching modules walk you through each one.</p><p data-coach="show" class="lede" style="margin-top:12px;max-width:62ch">Five steps, in order. Start wherever you are today, and take them one at a time.</p>
-    <ol class="fsteps"><li class="fstep"><span class="fs-num">1</span><h3>Close your gap</h3><p>Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.</p><span class="fs-verse">“Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?”<small>Luke 14:28 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Use Melius Money →</a></li><li class="fstep"><span class="fs-num">2</span><h3>Keep a cushion</h3><p>One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.</p><span class="fs-verse">“The prudent see danger and take cover, but the simple keep going and suffer the consequences.”<small>Proverbs 22:3 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Set your target in Melius Money →</a></li><li class="fstep"><span class="fs-num">3</span><h3>Attack your debt</h3><p>Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.</p><span class="fs-verse">“The rich rule over the poor, and the borrower is slave to the lender.”<small>Proverbs 22:7 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Plan your payoff in Melius Money →</a></li><li class="fstep"><span class="fs-num">4</span><h3>Grow your money</h3><p>Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.</p><span class="fs-verse">“Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.”<small>Proverbs 13:11 · BSB</small></span><span class="fs-mod">Covered in M2 and M3</span><a class="fs-tool" href="#home">Find your freedom number →</a></li><li class="fstep"><span class="fs-num">5</span><h3>Turn it into income</h3><p>Near your number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.</p><span class="fs-verse">“A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.”<small>Proverbs 13:22 · BSB</small></span><span class="fs-mod">Covered in M4 to M6</span><a class="fs-tool" href="#invest">The two income strategies ↓</a></li></ol>
+    <ol class="fsteps"><li class="fstep"><span class="fs-num">1</span><h3>Close your gap</h3><p>Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.</p><span class="fs-verse">“Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?”<small>Luke 14:28 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Use Melius Money →</a></li><li class="fstep"><span class="fs-num">2</span><h3>Keep a cushion</h3><p>One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.</p><span class="fs-verse">“The prudent see danger and take cover, but the simple keep going and suffer the consequences.”<small>Proverbs 22:3 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Set your target in Melius Money →</a></li><li class="fstep"><span class="fs-num">3</span><h3>Attack your debt</h3><p>Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.</p><span class="fs-verse">“The rich rule over the poor, and the borrower is slave to the lender.”<small>Proverbs 22:7 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Plan your payoff in Melius Money →</a></li><li class="fstep"><span class="fs-num">4</span><h3>Grow your money</h3><p>Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.</p><span class="fs-verse">“Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.”<small>Proverbs 13:11 · BSB</small></span><span class="fs-mod">Covered in M2 and M3</span><a class="fs-tool" href="#grow">Try the growth calculator →</a></li><li class="fstep"><span class="fs-num">5</span><h3>Turn it into income</h3><p>Near your number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.</p><span class="fs-verse">“A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.”<small>Proverbs 13:22 · BSB</small></span><span class="fs-mod">Covered in M4 to M6</span><a class="fs-tool" href="#invest">The two income strategies ↓</a></li></ol>
     <div class="fs-foot">
       <p><b>One rule overrides the order: never refuse free money.</b> Even while you pay off debt, take a full employer RRSP or pension match.</p>
       <a class="btn" href="#tools">Track your steps in Melius Money</a>
@@ -2227,8 +2260,9 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   <div class="nx-wrap nx-phead"><p class="nx-eye">Free tools</p><h1 class="nx-h1">Your money, in numbers</h1><p>Everything here is free. Your numbers stay on your device.</p></div>
   <section class="nx-sec"><div class="nx-wrap nx-tools">
     <a class="nx-tool" href="/app/"><span class="tag">Plan</span><h3>Melius Money</h3><p>Plan every payday, clear debt and see your freedom date.</p><span class="go">Open the app →</span></a>
+    <a class="nx-tool" href="#grow"><span class="tag">Grow</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#income"><span class="tag">Income</span><h3>Income calculator</h3><p>What your funds would pay, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
-    <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Canadian income ETFs: yields, leverage and real returns.</p><span class="go">Browse funds →</span></a>
+    <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Income and growth ETFs: yields, costs and real returns.</p><span class="go">Browse funds →</span></a>
     <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
     <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
     <button type="button" class="nx-tool" data-ask><span class="tag">Ask</span><h3>Ask Melius</h3><p>Plain answers to income-investing questions.</p><span class="go">Ask a question →</span></button>
@@ -2336,9 +2370,9 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   <section class="fd-head">
     <div class="wrap stack">
       <p class="eyebrow">Fund directory</p>
-      <h1 class="fd-title">Covered-call income ETFs</h1>
-      <p class="lede">Canada’s largest covered-call income funds and the biggest U.S.-listed ones, side by side: yield, cost, size and total return, with live prices. Open any fund for its returns over time and a live chart.</p>
-      <p class="fd-calc"><a class="btn ghost" href="#income">What would these pay you? Try the income calculator →</a></p>
+      <h1 class="fd-title">Income and growth ETFs</h1>
+      <p class="lede">Canada’s largest covered-call income funds and the biggest U.S.-listed ones, plus the plain, long-running index funds many people use to grow their money first (Freedom Step 4). Yield, cost, size and total return, side by side, with live prices. Open any fund for its returns over time and a live chart.</p>
+      <p class="fd-calc"><a class="btn ghost" href="#income">What would these pay you? Try the income calculator →</a> <a class="btn ghost" href="#grow">How long to your freedom number? Try the growth calculator →</a></p>
       <p class="fd-live" id="fdLive" hidden></p>
       <div class="fd-stats" id="fdStats" aria-live="polite"></div>
     </div>
@@ -2391,6 +2425,47 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   </section>
 </div>
 
+<div class="page" id="grow" data-page="grow">
+  <section class="fd-head"><div class="wrap stack">
+    <p class="eyebrow">Growth calculator · Freedom Step 4</p>
+    <h1 class="fd-title">How long until you reach your freedom number?</h1>
+    <p class="lede">Grow your money in plain, long-running index funds, then switch to income at about 75% of your freedom number. See how many years that could take, and what an extra $250 a month changes.</p>
+  </div></section>
+  <div class="wrap gc-wrap">
+    <form class="card gc-in" id="gcForm" onsubmit="return false" aria-label="Your numbers">
+      <h2>Your numbers</h2>
+      <label class="fd-f"><span>What you spend a month</span><input type="number" inputmode="decimal" min="0" step="100" id="gcSpend" value="5000"></label>
+      <label class="fd-f"><span>Income yield you plan to live on (%)</span><input type="number" inputmode="decimal" min="1" max="20" step="0.5" id="gcYield" value="10"></label>
+      <label class="fd-f"><span>Invested today</span><input type="number" inputmode="decimal" min="0" step="1000" id="gcStart" value="20000"></label>
+      <label class="fd-f"><span>You add each month</span><input type="number" inputmode="decimal" min="0" step="50" id="gcAdd" value="1000"></label>
+      <div class="fd-f"><span>Growth rate</span><div class="gc-fund" id="gcFunds" role="group" aria-label="Choose a growth rate"></div></div>
+      <label class="fd-f" id="gcCustomL"><span>Yearly return (%)</span><input type="number" inputmode="decimal" min="0" max="20" step="0.5" id="gcRate" value="7"></label>
+      <p class="gc-note" id="gcRateNote"></p>
+      <label class="gc-chk"><input type="checkbox" id="gcInfl" checked><span>Show in today’s dollars (takes off 2.5% a year for inflation, so your freedom number stays real)</span></label>
+    </form>
+    <div class="gc-out">
+      <div class="gc-hero" aria-live="polite">
+        <p class="k">Time to your switch point</p>
+        <p class="gc-big" id="gcYears">–</p>
+        <p class="gc-sub" id="gcSub"></p>
+        <div class="gc-two"><div><span>Freedom number</span><b id="gcFN">–</b></div><div><span>Switch to income at 75%</span><b id="gcSW">–</b></div></div>
+      </div>
+      <div class="card">
+        <h2>Your balance over time</h2>
+        <div id="gcChart"></div>
+        <p class="gc-leg"><span><i style="background:var(--accent)"></i>At your growth rate</span><span><i style="background:#A8803F"></i>3 points slower</span><span><i style="background:var(--line);height:2px"></i>Switch point and freedom number</span></p>
+        <p class="gc-what" id="gcWhat"></p>
+        <p class="gc-track" id="gcTrack"></p>
+      </div>
+      <div class="card">
+        <h2>Milestones</h2>
+        <div style="overflow-x:auto"><table class="gc-tbl" id="gcTbl"></table></div>
+        <p class="gc-note">Before tax and fees, with every payout reinvested. In a TFSA, growth and withdrawals are tax-free. Markets fall some years; this shows a steady average, which real life never is.</p>
+      </div>
+      <p class="tool-note"><b>For education only.</b> Not investment advice. Past returns are not a promise of future returns, and no fund can guarantee growth. Read each fund’s ETF Facts before you invest. <a href="#funds">See these funds in the fund directory →</a></p>
+    </div>
+  </div>
+</div>
 <div class="page" id="income" data-page="income">
   <section class="ic-app">
     <div class="ic-shell">
@@ -2585,12 +2660,12 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     else if(target) pg=target.closest('.page');
     if(!pg){pg=document.getElementById('home');target=null;}
     pagesEls.forEach(function(p){p.classList.toggle('on',p===pg);});
-    var navId=(pg.id==='funds'||pg.id==='income')?'tools':pg.id;navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===navId);});
+    var navId=(pg.id==='funds'||pg.id==='income'||pg.id==='grow')?'tools':pg.id;navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===navId);});
     fixCharts(pg);
     document.documentElement.classList.remove('ic-kb');document.documentElement.classList.toggle('ic-lock',pg.id==='income');
     if(target&&target!==pg){setTimeout(function(){target.scrollIntoView({behavior:reduce?'auto':'smooth'});},60);} else {window.scrollTo(0,0);document.body.scrollTop=0;}
     onScroll();
-    var names={home:'',about:'About · ',coaching:'Coaching · ',learn:'Freedom Steps · ',funds:'Fund directory · ',income:'Income calculator · ',tools:'Free tools · ',book:'Book a session · ',policies:'Policies · '}; var BN=window.COACH_ON?'Melius One Consulting':'Melius One';document.title=pg.id==='home'?(window.PRELAUNCH?BN+' | Free money tools':window.COACH_ON?'Melius One Consulting | Obi Oji, Financial Education Coach in Kitchener, Ontario':'Melius One | Free money tools for families in Canada'):(names[pg.id]||'')+BN;
+    var names={home:'',about:'About · ',coaching:'Coaching · ',learn:'Freedom Steps · ',funds:'Fund directory · ',income:'Income calculator · ',grow:'Growth calculator · ',tools:'Free tools · ',book:'Book a session · ',policies:'Policies · '}; var BN=window.COACH_ON?'Melius One Consulting':'Melius One';document.title=pg.id==='home'?(window.PRELAUNCH?BN+' | Free money tools':window.COACH_ON?'Melius One Consulting | Obi Oji, Financial Education Coach in Kitchener, Ontario':'Melius One | Free money tools for families in Canada'):(names[pg.id]||'')+BN;
     if(pg.id!==lastPg){lastPg=pg.id;try{gtag('event','page_view',{page_title:document.title,page_location:location.origin+'/'+(pg.id==='home'?'':pg.id)});}catch(e){}}
   }
   var lastPg=null;
@@ -2744,7 +2819,16 @@ var FUNDS=[
  {t:'GPIQ',n:'Goldman Sachs Nasdaq-100 Core Premium Income ETF',p:'Goldman Sachs',x:'Technology',s:'Covered calls',f:'Monthly',lev:0,y:10.15,ya:'Oct 29, 2026',m:0.35,a:5130,aa:'Oct 29, 2026',r:{},rl:1,ra:'',inc:'2023',lst:'US',cur:'USD',u:'https://am.gs.com/en-us/advisors/funds/detail/PV1270/38149W671/goldman-sachs-nasdaq-100-core-premium-income-etf',note:'Holds Nasdaq-100 stocks and sells calls on part of the portfolio, more or less depending on markets.'},
  {t:'GPIX',n:'Goldman Sachs S&P 500 Core Premium Income ETF',p:'Goldman Sachs',x:'U.S. equity',s:'Covered calls',f:'Monthly',lev:0,y:7.43,ya:'Oct 29, 2026',m:0.35,a:5060,aa:'Oct 29, 2026',r:{},rl:1,ra:'',inc:'2023',lst:'US',cur:'USD',u:'https://am.gs.com/en-us/advisors/funds/detail/PV1269/38149W689/goldman-sachs-sp-500-core-premium-income-etf',note:'Holds S&P 500 stocks and sells calls on part of the portfolio, more or less depending on markets.'},
  {t:'XYLD',n:'Global X S&P 500 Covered Call ETF',p:'Global X US',x:'U.S. equity',s:'High coverage',f:'Monthly',lev:0,y:10.47,ya:'Oct 29, 2026',m:0.6,a:3210,aa:'Oct 29, 2026',r:{},rl:1,ra:'',inc:'2013',lst:'US',cur:'USD',u:'https://www.globalxetfs.com/funds/xyld/',note:'Sells calls on the whole S&P 500 every month, so it gives up most of the upside.'},
- {t:'RYLD',n:'Global X Russell 2000 Covered Call ETF',p:'Global X US',x:'U.S. equity',s:'High coverage',f:'Monthly',lev:0,y:11.5,ya:'Oct 29, 2026',m:0.6,a:1360,aa:'Oct 29, 2026',r:{},rl:1,ra:'',inc:'2019',lst:'US',cur:'USD',u:'https://www.globalxetfs.com/funds/ryld/',note:'Sells calls on the whole Russell 2000 (smaller U.S. companies) every month, so it gives up most of the upside.'}
+ {t:'RYLD',n:'Global X Russell 2000 Covered Call ETF',p:'Global X US',x:'U.S. equity',s:'High coverage',f:'Monthly',lev:0,y:11.5,ya:'Oct 29, 2026',m:0.6,a:1360,aa:'Oct 29, 2026',r:{},rl:1,ra:'',inc:'2019',lst:'US',cur:'USD',u:'https://www.globalxetfs.com/funds/ryld/',note:'Sells calls on the whole Russell 2000 (smaller U.S. companies) every month, so it gives up most of the upside.'},
+ {t:'XEQT',n:'iShares Core Equity ETF Portfolio',p:'iShares',x:'Global stocks, all in one',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.19,a:24170,aa:'Nov 27, 2026',r:{},rl:1,ra:'',inc:'2019',gro:1,note:'Thousands of stocks from Canada, the U.S. and around the world in one fund, rebalanced for you.'},
+ {t:'VEQT',n:'Vanguard All-Equity ETF Portfolio',p:'Vanguard',x:'Global stocks, all in one',s:'No options (growth)',f:'Annual',lev:0,y:null,ya:'',m:0.24,a:17001,aa:'Nov 20, 2026',r:{},rl:1,ra:'',inc:'2019',gro:1,note:'Thousands of stocks from Canada, the U.S. and around the world in one fund, rebalanced for you.'},
+ {t:'XGRO',n:'iShares Core Growth ETF Portfolio',p:'iShares',x:'Global, 80% stocks and 20% bonds',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.19,a:5300,aa:'Nov 30, 2026',r:{},rl:1,ra:'',inc:'2007',gro:1,note:'About 80% stocks and 20% bonds, worldwide, in one fund. A little steadier than all-stock funds, with a little less growth.'},
+ {t:'VGRO',n:'Vanguard Growth ETF Portfolio',p:'Vanguard',x:'Global, 80% stocks and 20% bonds',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.24,a:10943,aa:'Nov 30, 2026',r:{},rl:1,ra:'',inc:'2018',gro:1,note:'About 80% stocks and 20% bonds, worldwide, in one fund. A little steadier than all-stock funds, with a little less growth.'},
+ {t:'VFV',n:'Vanguard S&P 500 Index ETF',p:'Vanguard',x:'U.S. equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.09,a:36213,aa:'Nov 27, 2026',r:{},rl:1,ra:'',inc:'2012',gro:1,note:'Tracks the S&P 500: the 500 largest U.S. companies, in Canadian dollars.'},
+ {t:'ZSP',n:'BMO S&P 500 Index ETF',p:'BMO',x:'U.S. equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.09,a:25400,aa:'Oct 16, 2026',r:{},rl:1,ra:'',inc:'2012',gro:1,note:'Tracks the S&P 500: the 500 largest U.S. companies, in Canadian dollars.'},
+ {t:'XIC',n:'iShares Core S&P/TSX Capped Composite Index ETF',p:'iShares',x:'Canadian equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.06,a:34950,aa:'Nov 25, 2026',r:{},rl:1,ra:'',inc:'2001',gro:1,note:'Tracks the whole Canadian stock market, about 220 companies.'},
+ {t:'VCN',n:'Vanguard FTSE Canada All Cap Index ETF',p:'Vanguard',x:'Canadian equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.06,a:17620,aa:'Nov 25, 2026',r:{},rl:1,ra:'',inc:'2013',gro:1,note:'Tracks the whole Canadian stock market, large and small companies.'},
+ {t:'XAW',n:'iShares Core MSCI All Country World ex Canada Index ETF',p:'iShares',x:'Global stocks outside Canada',s:'No options (growth)',f:'Semi-annual',lev:0,y:null,ya:'',m:0.22,a:4358,aa:'Nov 20, 2026',r:{},rl:1,ra:'',inc:'2015',gro:1,note:'Stocks from everywhere except Canada, in one fund. Often paired with XIC or VCN.'}
 ];
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -2769,7 +2853,7 @@ var FUNDS=[
   function fill(sel,vals,label){vals.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=label?label(v):v;sel.appendChild(o)})}
   fill($('fdProv'),uniq('p'),function(p){return FD_PROV[p]?FD_PROV[p].name:p});
   fill($('fdExp'),uniq('x'));fill($('fdStrat'),uniq('s'));
-  fill($('fdFreq'),['Twice a month','Monthly','Quarterly']);
+  fill($('fdFreq'),['Twice a month','Monthly','Quarterly','Semi-annual','Annual']);
   $('fdChecked').textContent=FD_CHECKED;
   function stats(){var inc=FUNDS.filter(function(f){return !f.base&&f.s.indexOf('growth')<0});var ys=inc.map(function(f){return f.y}).sort(function(a,b){return a-b});
     var med=ys.length%2?ys[(ys.length-1)/2]:(ys[ys.length/2-1]+ys[ys.length/2])/2;
@@ -2829,6 +2913,7 @@ var FUNDS=[
     return out;
   }
   function calcHtml(f){
+    if(f.gro)return '<div class="fd-calc"><p class="fd-rets-h">A fund for growing your money</p><p class="fd-split">Funds like this are for Freedom Step 4: growing toward your freedom number before you switch to income. <a href="#grow">See how long it could take you →</a></p></div>';
     if(f.nw)return '<div class="fd-calc"><p class="fd-rets-h">What you could withdraw</p><p class="fd-split">This fund is under a year old, so there is no return history to work from yet.</p></div>';
     return '<div class="fd-calc"><p class="fd-rets-h">What you could withdraw <span>and keep the balance growing</span></p>'+
       '<label class="fd-calc-in"><span>If you invest</span><input type="number" min="1000" step="10000" inputmode="numeric" value="'+CALC_AMT+'" aria-label="Amount invested in '+f.t+'"></label>'+
@@ -2847,6 +2932,7 @@ var FUNDS=[
     return '<div class="fd-rets"><p class="fd-rets-h">Total return, payouts reinvested <span>(as at '+esc(f.ra)+'; 3 years and longer are yearly averages)</span></p>'+
       '<div class="fd-rets-row">'+cols.map(function(c){return '<div><span>'+c[0]+'</span><b class="'+retCls(r[c[1]])+'">'+sgn(r[c[1]])+'</b></div>'}).join('')+'</div>'+
       (pe!=null?'<p class="fd-split">Over the last year, roughly <b>'+sgn(f.y)+'</b> came from payouts and <b class="'+retCls(pe)+'">'+sgn(pe)+'</b> from the unit price. <span>Estimate: the 1-year total return with the current yield taken out.</span></p>':'')+
+      (r.w5!=null?'<p class="fd-split">Worst 5-year stretch since '+esc(String(f.st||f.inc).slice(0,4))+': <b class="'+retCls(r.w5)+'">'+sgn(r.w5)+' a year</b>. Best: <b class="'+retCls(r.b5)+'">'+sgn(r.b5)+' a year</b>. <span>Every 5-year window, month by month, with payouts reinvested. The past is not a promise.</span></p>':'')+
     '</div>';
   }
   function detail(f){
@@ -2961,7 +3047,7 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
   document.addEventListener('click',function(e){if(e.target.closest('.ws-hide'))return set(false);if(e.target.closest('.v-toggle'))return set(!on())});
   window.addEventListener('storage',function(e){if(e.key==='melius-verses'){document.documentElement.classList.toggle('no-verses',e.newValue==='off');paint()}});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();})();
-(function(){function n(){var c=0;try{FUNDS.forEach(function(f){if(!f.base)c++})}catch(e){return}document.querySelectorAll('[data-fund-count]').forEach(function(el){el.textContent=c})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',n);else n()})();
+(function(){function n(){var c=0;try{FUNDS.forEach(function(f){if(!f.base&&!f.gro)c++})}catch(e){return}document.querySelectorAll('[data-fund-count]').forEach(function(el){el.textContent=c})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',n);else n()})();
 (function(){var f=document.getElementById('upForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('upMsg'),b=f.querySelector('button');if(!f.email.value||!f.email.checkValidity()){m.textContent='Please enter a valid email address.';return}b.disabled=true;m.textContent='Sending…';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you. You’re on the list.';try{gtag('event','updates_signup')}catch(x){}}).catch(function(){m.textContent='That didn’t go through. Check your connection and try again.'}).then(function(){b.disabled=false})})})();
 /* ---- tools-only homepage: freedom number, The Harvest, step quiz, the why, the steps ---- */
@@ -2983,7 +3069,7 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
     {t:'Close your gap',d:'Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.',v:['Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?','Luke 14:28'],h:'#tools',l:'Find your gap in Melius Money →'},
     {t:'Keep a cushion',d:'One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.',v:['The prudent see danger and take cover, but the simple keep going and suffer the consequences.','Proverbs 22:3'],h:'#tools',l:'Set your target in Melius Money →'},
     {t:'Attack your debt',d:'Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.',v:['The rich rule over the poor, and the borrower is slave to the lender.','Proverbs 22:7'],h:'#tools',l:'Plan your payoff in Melius Money →'},
-    {t:'Grow your money',d:'Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.',v:['Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.','Proverbs 13:11'],h:'#home',l:'Find your freedom number →'},
+    {t:'Grow your money',d:'Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.',v:['Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.','Proverbs 13:11'],h:'#grow',l:'Try the growth calculator →'},
     {t:'Turn it into income',d:'Near your freedom number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.',v:['A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.','Proverbs 13:22'],h:'#income',l:'Try the income calculator →'}];
   var mine=ls('melius-step'),sel=mine&&mine.s?mine.s-1:0;
   function verse(v,cls){return '<p class="'+cls+'" data-verse>“'+v[0]+'”<small>'+v[1]+' · BSB</small></p>'}
@@ -3115,6 +3201,58 @@ function mountWord(host,opt){opt=opt||{};if(!host)return null;
 mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag('event',n)}catch(e){}}});
 </script>
 <script>
+/* Growth calculator (Step 4): compound growth to 75% and 100% of the freedom number */
+(function(){
+  var $=function(id){return document.getElementById(id)};if(!$('gcForm'))return;
+  var INFL=2.5,sel='std',live={};
+  var money=function(v){return '$'+Math.round(v).toLocaleString('en-CA')};
+  var short=function(v){return v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v)};
+  var GF=function(){return (window.FUNDS||[]).filter(function(f){return f.gro&&!f.base})};
+  function rec(t){var r=(live[t]||{}),f=GF().filter(function(x){return x.t===t})[0]||{};r=r.r||f.r||{};
+    if(r.y10!=null)return {v:r.y10,l:'10-year average'};if(r.y5!=null)return {v:r.y5,l:'5-year average'};if(r.si!=null&&r.start&&(Date.now()-Date.parse(r.start))>3*365.25*864e5)return {v:r.si,l:'average since '+r.start.slice(0,4)};return null}
+  function chips(){var h='<button type="button" data-g="std" aria-pressed="'+(sel==='std')+'">Typical 7%</button>';
+    GF().forEach(function(f){var r=rec(f.t);if(!r)return;h+='<button type="button" data-g="'+f.t+'" aria-pressed="'+(sel===f.t)+'">'+f.t+'<small>'+r.v.toFixed(1)+'%</small></button>'});
+    h+='<button type="button" data-g="own" aria-pressed="'+(sel==='own')+'">My own</button>';$('gcFunds').innerHTML=h}
+  function rate(){if(sel==='std')return 7;if(sel==='own')return Math.max(0,+$('gcRate').value||0);var r=rec(sel);return r?r.v:7}
+  function note(){var t='';if(sel==='std')t='7% a year is a common long-run assumption for a mix of global stocks. Many years will be higher or lower.';
+    else if(sel==='own')t='Use any yearly return you want to test.';
+    else{var r=rec(sel),w=(live[sel]||{}).r||{};t=sel+'’s '+r.l+', with payouts reinvested: '+r.v.toFixed(1)+'% a year.'+(w.w5!=null?' Its worst 5-year stretch so far: '+(w.w5>=0?'+':'')+w.w5.toFixed(1)+'% a year'+(w.w5>=0?', still positive.':'.'):'')+' The past is not a promise.'}
+    $('gcRateNote').textContent=t;$('gcCustomL').style.display=sel==='own'?'':'none'}
+  function run(r,start,add,target,max){var mr=Math.pow(1+r/100,1/12)-1,b=start,pts=[b],hit=null,m;for(m=1;m<=max*12;m++){b=b*(1+mr)+add;if(m%12===0)pts.push(b);if(hit==null&&b>=target)hit=m}return {pts:pts,hit:hit}}
+  function yrs(m){if(m==null)return null;var y=Math.floor(m/12),mo=m%12;return y+(mo?' years, '+mo+' month'+(mo>1?'s':''):' years')}
+  function chart(a,b,sw,fn,n){var W=640,H=260,P=46,mx=Math.max(fn*1.08,a[Math.min(n,a.length-1)]||0);mx=Math.max(mx,1);
+    var x=function(i){return P+(W-P-10)*i/n},y=function(v){return H-24-(H-40)*Math.min(v,mx)/mx};
+    var line=function(p,c,w,d){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'"'+(d?' stroke-dasharray="'+d+'"':'')+' points="'+p.slice(0,n+1).map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' ')+'"/>'};
+    var g='';[fn,sw].forEach(function(v,k){g+='<line x1="'+P+'" x2="'+(W-10)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="2"/><text x="'+(P+6)+'" y="'+(y(v)-6)+'" text-anchor="start" font-size="12" fill="var(--muted)">'+(k?'Switch point ':'Freedom number ')+short(v)+'</text>'});
+    var ticks='';var step=n<=10?2:n<=25?5:10;for(var i=0;i<=n;i+=step)ticks+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+i+'y</text>';
+    ticks+='<text x="'+(P-6)+'" y="'+(y(mx)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+short(mx)+'</text><text x="'+(P-6)+'" y="'+(H-24)+'" text-anchor="end" font-size="12" fill="var(--muted)">$0</text>';
+    return '<svg class="gc-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balance over the years">'+g+line(b,'#A8803F',2.5,'6 5')+line(a,'var(--accent)',3)+ticks+'</svg>'}
+  function calc(){
+    var spend=Math.max(0,+$('gcSpend').value||0),yl=Math.max(.5,+$('gcYield').value||10),start=Math.max(0,+$('gcStart').value||0),add=Math.max(0,+$('gcAdd').value||0);
+    var nom=rate(),real=$('gcInfl').checked,r=real?nom-INFL:nom,slow=Math.max(real?-2:0,r-3);
+    var fn=spend*12/(yl/100),sw=fn*.75;
+    $('gcFN').textContent=money(fn);$('gcSW').textContent=money(sw);
+    var A=run(r,start,add,sw,60),B=run(slow,start,add,sw,60),F=run(r,start,add,fn,60),X=run(r,start,add+250,sw,60);
+    if(!spend){$('gcYears').textContent='–';$('gcSub').textContent='Add what you spend a month to see your freedom number.';$('gcChart').innerHTML='';$('gcTbl').innerHTML='';$('gcWhat').textContent='';$('gcTrack').textContent='';return}
+    if(start>=sw){$('gcYears').textContent='You’re there';$('gcSub').innerHTML='You already have <b>'+money(start)+'</b> invested, past your switch point. You’re ready for <b>Freedom Step 5</b>: turning it into income. <a href="#income" style="color:#C9A35E">Try the income calculator →</a>'}
+    else{$('gcYears').textContent=A.hit!=null?'About '+yrs(A.hit):'More than 60 years';
+      $('gcSub').innerHTML='At <b>'+nom.toFixed(1)+'%</b> a year'+(real?' (<b>'+r.toFixed(1)+'%</b> after inflation)':'')+', investing <b>'+money(add)+'</b> a month on top of <b>'+money(start)+'</b>.'+(F.hit!=null?' Your full freedom number in about <b>'+yrs(F.hit)+'</b>.':'')+(B.hit!=null?' If returns run 3 points slower: about <b>'+yrs(B.hit)+'</b>.':'')}
+    var n=Math.min(60,Math.max(10,Math.ceil(((F.hit||A.hit||240)/12)+2)));
+    var A2=run(r,start,add,fn,n),B2=run(slow,start,add,fn,n);
+    $('gcChart').innerHTML=chart(A2.pts,B2.pts,sw,fn,n);
+    $('gcWhat').innerHTML=(X.hit!=null&&A.hit!=null&&A.hit>X.hit)?'Adding <b>$250 more a month</b> gets you to your switch point about <b>'+yrs(A.hit-X.hit).replace(' years, ',' years and ')+'</b> sooner.':'';
+    var rows=[5,10,15,20,25,30].filter(function(v){return v<=n}),h='<tr><th>Year</th><th>You put in</th><th>Growth</th><th>Balance</th></tr>';
+    rows.forEach(function(v){var bal=A2.pts[v],put=start+add*12*v;h+='<tr><td>'+v+'</td><td>'+money(put)+'</td><td>'+money(Math.max(0,bal-put))+'</td><td><b>'+money(bal)+'</b></td></tr>'});$('gcTbl').innerHTML=h;
+    var best=GF().map(function(f){var w=((live[f.t]||{}).r||{});return w.w5!=null&&w.n5?[f.t,w.w5,(w.start||'').slice(0,4)]:null}).filter(Boolean);
+    $('gcTrack').textContent=best.length?'Track records so far (worst 5-year stretch, a year, payouts reinvested): '+best.map(function(b){return b[0]+' '+(b[1]>=0?'+':'')+b[1].toFixed(1)+'% since '+b[2]}).join(' · ')+'. These are history, not a promise.':'';
+  }
+  $('gcFunds').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;sel=b.dataset.g;chips();note();calc();try{gtag('event','grow_rate',{rate:sel})}catch(x){}});
+  $('gcForm').addEventListener('input',function(){note();calc()});
+  try{var sv=JSON.parse(localStorage.getItem('melius-grow')||'null');if(sv){['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});if(sv.sel)sel=sv.sel;if(sv.infl!=null)$('gcInfl').checked=sv.infl}}catch(e){}
+  $('gcForm').addEventListener('change',function(){try{var o={sel:sel,infl:$('gcInfl').checked};['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){o[k]=$(k).value});localStorage.setItem('melius-grow',JSON.stringify(o))}catch(e){}});
+  chips();note();calc();
+  if(window.MELIUS_LIVE)window.MELIUS_LIVE.then(function(d){if(d&&d.funds)live=d.funds;if(sel!=='std'&&sel!=='own'&&!rec(sel))sel='std';chips();note();calc()});
+})();
 /* Income calculator: reads /data/funds-live.json (refreshed nightly), falls back to the FUNDS yields */
 (function(){
   if(typeof FUNDS==='undefined'||!document.getElementById('income'))return;
@@ -3160,7 +3298,7 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   function fltOk(f){var k=st.flt;if(k==='m')return f.f==='Monthly';if(k==='tm')return f.f==='Twice a month';if(k==='ca')return f.lst!=='US'&&/Canad|Banks/.test(f.x||'');if(k==='us')return /U\.S\./.test(f.x||'');if(k==='tech')return f.x==='Technology';if(k==='nolev')return !f.lev;if(k==='uslist')return f.lst==='US';if(k==='usd')return hasU(f.t);if(k==='mine')return st.sel[f.t]!=null||st.sel[f.t+'.U']!=null;return true}
   function list(){var q=($('icQ').value||'').trim().toLowerCase().replace(/[.\-\s]u$/,'');
     $('icFlt').innerHTML=FLT.map(function(x){return '<button type="button" data-flt="'+x[0]+'" aria-pressed="'+(st.flt===x[0])+'">'+x[1]+'</button>'}).join('');
-    var rows=FUNDS.filter(function(f){return !f.base&&fltOk(f)&&(!q||(f.t+' '+f.n+' '+provName(f)+' '+(f.x||'')).toLowerCase().indexOf(q)>=0)});
+    var rows=FUNDS.filter(function(f){return !f.base&&!f.gro&&fltOk(f)&&(!q||(f.t+' '+f.n+' '+provName(f)+' '+(f.x||'')).toLowerCase().indexOf(q)>=0)});
     $('icList').innerHTML=rows.length?rows.map(function(f){var on=st.sel[f.t]!=null,i=info(f.t);
       return '<button type="button" class="ic-opt" data-ic="'+f.t+'" aria-pressed="'+on+'"><span class="ic-box" aria-hidden="true">'+(on?'✓':'')+'</span><span><b>'+f.t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+'<small>'+esc(f.n)+'</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'+(hasU(f.t)?(function(){var k=f.t+'.U',uo=st.sel[k]!=null;mkU(f.t);var i=info(k);return '<button type="button" class="ic-opt ic-optu" data-ic="'+k+'" aria-pressed="'+uo+'"><span class="ic-box" aria-hidden="true">'+(uo?'✓':'')+'</span><span><b>'+k+'</b><span class="ic-lev ic-us">US$</span><small>'+esc(f.t)+' in U.S. dollars, same fund</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'})():'')}).join(''):'<p class="ic-empty" style="padding:14px 4px">No funds match.</p>';
   }
@@ -3494,6 +3632,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     {q:'What does leverage do?',k:['leverage','leveraged','margin','borrow','1.25'],a:'<p>A leveraged fund borrows to hold more than it owns, often <b>1.25×</b>. Payouts and gains are bigger, and so are losses: a 30% market drop can mean about a 37% fall, plus borrowing costs.</p><p>Many of your income funds use it. The fund directory marks each one with a <b>Leverage</b> tag.</p>'},
     {q:'Which account should I use?',k:['tfsa','rrsp','fhsa','account','tax','non-registered','withholding','taxes'],a:'<p>Usually <b>TFSA first</b>: payouts and growth are tax-free.</p><ul><li><b>RRSP:</b> tax deduction now, taxed when you withdraw.</li><li><b>Non-registered:</b> payouts taxed each year (ROC lowers your cost base).</li><li><b>U.S.-listed funds</b> lose 15% of payouts to U.S. tax in a TFSA. Canadian-listed versions avoid most of that.</li></ul><p>For your own situation, check with an accountant.</p>'},
     {q:'What happens in a crash?',k:['crash','bear market','downturn','recession','market falls'],a:'<p>Prices fall, payouts often get cut, and leveraged funds fall the most. The danger is selling or spending every payout while prices are low.</p><p>A plan made in advance: live on your buffer, <b>reinvest every payout</b>, don’t sell, no margin. Try the <b>Every market</b> view with a 12-month buffer to see the difference.</p>'},
+    {q:'How long until I reach my freedom number?',k:['how long','growth','grow','compound','xeqt','vfv','veqt','index fund','step 4','reach my freedom number'],a:'<p>In Freedom Step 4 you grow your money in plain, long-running index funds (like XEQT, VEQT, VFV or XIC), then switch to income at about 75% of your freedom number. The growth calculator shows how many years that could take, and how much an extra $250 a month speeds it up.</p><p style="margin-top:8px">Past returns are not a promise, and no fund can guarantee growth.</p>',go:['#grow','Open the growth calculator']},
     {q:'What are the Freedom Steps?',k:['freedom steps','steps','where do i start','start','beginner','step'],a:'<ol style="margin:0;padding-left:18px"><li>Close your gap: more in than out</li><li>Keep a one-month cushion</li><li>Attack your debt (everything but the mortgage)</li><li>Grow your money toward your freedom number</li><li>Turn it into income near your number</li></ol><p style="margin-top:8px">Melius Money walks you through them, free.</p>',go:['/app/','Open Melius Money']},
     {q:'How do I compare mixes?',k:['compare','mix','save mix','mixes'],a:'<p>In the income calculator, open <b>Future → Compare</b>. Name your mix and tap <b>Save this mix</b>, then change the funds. You can keep up to 3 and see them side by side with the one you’re building.</p>',go:['#income','Open the calculator']}
   ];

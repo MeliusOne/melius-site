@@ -303,5 +303,50 @@
   "y": "RYLD",
   "f": "Monthly",
   "lst": "US"
+ },
+ {
+  "t": "XEQT",
+  "y": "XEQT.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "VEQT",
+  "y": "VEQT.TO",
+  "f": "Annual"
+ },
+ {
+  "t": "XGRO",
+  "y": "XGRO.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "VGRO",
+  "y": "VGRO.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "VFV",
+  "y": "VFV.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "ZSP",
+  "y": "ZSP.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "XIC",
+  "y": "XIC.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "VCN",
+  "y": "VCN.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "XAW",
+  "y": "XAW.TO",
+  "f": "Semi-annual"
  }
 ]
