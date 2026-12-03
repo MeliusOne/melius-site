@@ -12,7 +12,7 @@
 </script>
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free money tools for families in Canada from Obi Oji: the Melius Money app for budgeting and debt, an income calculator, a directory of 57 covered-call income ETFs, and plain-language lessons on TFSAs, RRSPs and income investing.">
+<meta name="description" content="A simple path from paycheque to freedom in five steps: close your gap, clear your debt, grow your money, then let it pay you. Free tools and lessons from Obi Oji in Kitchener, Ontario.">
 <!--
   Put your photo in the same folder as this file, named headshot.jpg.
   Sign-ups are handled by Netlify Forms. In Netlify: Site configuration > Forms > enable form detection,
@@ -25,12 +25,12 @@ window.PRELAUNCH=true;if(window.PRELAUNCH)document.documentElement.classList.add
 window.COACHING=true;
 /* While the site is off (PRELAUNCH), coaching stays hidden and the free-tools wording shows, whatever COACHING says. */
 window.COACH_ON=window.COACHING&&!window.PRELAUNCH;if(!window.COACH_ON)document.documentElement.classList.add("no-coach");</script>
-<title>Melius One | Free money tools for families in Canada</title>
+<title>Melius One | Live on your investments, one step at a time</title>
 <link rel="canonical" href="https://meliusoneconsulting.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Melius One">
-<meta property="og:title" content="Melius One | Free money tools for families in Canada">
-<meta property="og:description" content="Budget, clear your debt, and see what income ETFs could pay you: the free Melius Money app, an income calculator and a fund directory.">
+<meta property="og:title" content="Melius One | Live on your investments, one step at a time">
+<meta property="og:description" content="A simple path from paycheque to freedom in five steps: close your gap, clear your debt, grow your money, then let it pay you. Free tools and lessons from Obi Oji in Kitchener, Ontario.">
 <meta property="og:url" content="https://meliusoneconsulting.com/">
 <meta property="og:image" content="https://meliusoneconsulting.com/share-free.jpg?v=3">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,7 +44,7 @@ window.COACH_ON=window.COACHING&&!window.PRELAUNCH;if(!window.COACH_ON)document.
 -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"WebSite","@id":"https://meliusoneconsulting.com/#site","name":"Melius One","url":"https://meliusoneconsulting.com/","description":"Free money tools for families in Canada: budgeting, debt payoff, income ETFs and plain-language lessons.","author":{"@id":"https://meliusoneconsulting.com/#obi"}},
+ {"@type":"WebSite","@id":"https://meliusoneconsulting.com/#site","name":"Melius One","url":"https://meliusoneconsulting.com/","description":"A simple path from paycheque to freedom in five steps: close your gap, clear your debt, grow your money, then let it pay you. Free tools and lessons from Obi Oji in Kitchener, Ontario.","author":{"@id":"https://meliusoneconsulting.com/#obi"}},
  {"@type":"Person","@id":"https://meliusoneconsulting.com/#obi","name":"Obi Oji","image":"https://meliusoneconsulting.com/headshot-plain.jpg","url":"https://meliusoneconsulting.com/#about"}
 ]}
 </script>
@@ -1556,6 +1556,15 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .gc-mft .bad{color:var(--danger);font-weight:700}
 .gc-mft button{font:inherit;font-size:13px;font-weight:700;color:var(--amber);background:none;border:0;cursor:pointer;padding:4px 0}
 @media (max-width:820px){.gc-wrap{grid-template-columns:1fr}.gc-two{grid-template-columns:1fr}}
+
+/* hero buttons (home, Dec 2026) */
+.hm-tools .nx-tool .tag{justify-self:start}
+.prelaunch .pl-home .pl-title{max-width:16ch}
+.ph-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.ph-btn{display:inline-flex;align-items:center;padding:15px 24px;border-radius:999px;background:var(--pl-gold,#C9A35E);color:#14213D;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.ph-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(0,0,0,.6)}
+.ph-btn.ghost{background:transparent;color:var(--pl-ink,#F7F5F0);border:1.5px solid rgba(247,245,240,.45)}
+@media (max-width:900px){.nx-tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1580,18 +1589,13 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 
 <main id="top">
 <div class="page" id="home" data-page="home">
-  <section class="pl-home" aria-label="Free money tools">
+  <section class="pl-home" aria-label="Melius One: freedom, one step at a time">
     <div class="wrap ph">
       <div class="ph-l">
-        <p class="eyebrow">Free money tools</p>
-        <h1 class="pl-title">Make every dollar better.</h1>
-        <p class="pl-lede">Plan your month, clear your debt, and grow income that one day pays your bills. Free for families in Canada, no sign-up.</p>
-        <div class="ph-go">
-          <a class="ph-tool" href="#tools"><span class="pl-k">Free app</span><b>Melius Money</b><span>Budget, debts and daily lessons</span></a>
-          <a class="ph-tool" href="#grow"><span class="pl-k">Calculator</span><b>Growth calculator</b><span>Years to your freedom number</span></a>
-          <a class="ph-tool" href="#income"><span class="pl-k">Calculator</span><b>Income calculator</b><span>What your funds could pay you</span></a>
-          <a class="ph-tool" href="#funds"><span class="pl-k">Directory</span><b>Income funds</b><span><span data-fund-count>57</span> covered-call ETFs, side by side</span></a>
-        </div>
+        <p class="eyebrow">Melius One</p>
+        <h1 class="pl-title">Live on your investments, one step at a time.</h1>
+        <p class="pl-lede">Melius One is a simple path from paycheque to freedom: close your gap, clear your debt, grow your money, then let it pay you.</p>
+        <div class="ph-cta"><a class="ph-btn" href="#whichstep">Find your step</a><a class="ph-btn ghost" href="#hsteps">See the five steps</a></div>
       </div>
       <div class="ph-r" id="fnum">
         <p class="fn-k">Your freedom number</p>
@@ -1657,6 +1661,16 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <div class="hs-panel" id="hsPanel" role="tabpanel" aria-live="polite"></div>
     </article>
   </div></section>
+  <section class="pl-keep nx-sec hm-tools" aria-label="Free tools for every step"><div class="nx-wrap">
+    <p class="nx-eye">Free tools for every step</p><h2 class="nx-h2">See your numbers, not just read about them</h2>
+    <div class="nx-tools" style="margin-top:22px">
+      <a class="nx-tool" href="/app/"><span class="tag">Steps 1–3</span><h3>Melius Money</h3><p>Close your gap, build your cushion and clear your debt, with your freedom date.</p><span class="go">Open the app →</span></a>
+      <a class="nx-tool" href="#grow"><span class="tag">Step 4</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
+      <a class="nx-tool" href="#income"><span class="tag">Step 5</span><h3>Income calculator</h3><p>What your funds would pay you, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
+      <a class="nx-tool" href="#funds"><span class="tag">Steps 4–5</span><h3>Fund directory</h3><p>Growth and income ETFs, side by side, with real returns.</p><span class="go">Browse funds →</span></a>
+      <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
+      <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
+    </div></div></section>
   <section class="pl-keep hm-motto"><div class="wrap"><p class="pl-motto" lang="la">Dum vivas, fac melius.<small>As long as you live, do better.</small></p></div></section>
   <section class="nx-hero"><div class="nx-wrap">
     <div><h1 class="nx-h1">Live on your investments, one step at a time.</h1>
@@ -2682,7 +2696,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     document.documentElement.classList.remove('ic-kb');document.documentElement.classList.toggle('ic-lock',pg.id==='income');
     if(target&&target!==pg){setTimeout(function(){target.scrollIntoView({behavior:reduce?'auto':'smooth'});},60);} else {window.scrollTo(0,0);document.body.scrollTop=0;}
     onScroll();
-    var names={home:'',about:'About · ',coaching:'Coaching · ',learn:'Freedom Steps · ',funds:'Fund directory · ',income:'Income calculator · ',grow:'Growth calculator · ',tools:'Free tools · ',book:'Book a session · ',policies:'Policies · '}; var BN=window.COACH_ON?'Melius One Consulting':'Melius One';document.title=pg.id==='home'?(window.PRELAUNCH?BN+' | Free money tools':window.COACH_ON?'Melius One Consulting | Obi Oji, Financial Education Coach in Kitchener, Ontario':'Melius One | Free money tools for families in Canada'):(names[pg.id]||'')+BN;
+    var names={home:'',about:'About · ',coaching:'Coaching · ',learn:'Freedom Steps · ',funds:'Fund directory · ',income:'Income calculator · ',grow:'Growth calculator · ',tools:'Free tools · ',book:'Book a session · ',policies:'Policies · '}; var BN=window.COACH_ON?'Melius One Consulting':'Melius One';document.title=pg.id==='home'?(window.PRELAUNCH?BN+' | Live on your investments, one step at a time':window.COACH_ON?'Melius One Consulting | Obi Oji, Financial Education Coach in Kitchener, Ontario':'Melius One | Free money tools for families in Canada'):(names[pg.id]||'')+BN;
     if(pg.id!==lastPg){lastPg=pg.id;try{gtag('event','page_view',{page_title:document.title,page_location:location.origin+'/'+(pg.id==='home'?'':pg.id)});}catch(e){}}
   }
   var lastPg=null;
