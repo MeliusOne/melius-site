@@ -1544,6 +1544,15 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .gc-out{display:grid;gap:18px;min-width:0}
 .gc-track{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
 .gc-what{margin:0;font-size:15px;line-height:1.55}
+.gc-mix{display:grid;gap:8px;background:var(--band);border:1px solid var(--line);border-radius:14px;padding:12px}
+.gc-mrow{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;gap:8px;align-items:center}
+.gc-mrow b{font-size:15px}.gc-mrow small{display:block;font-size:12px;color:var(--muted)}
+.gc-mrow label{display:flex;align-items:center;gap:4px;font-weight:700}
+.gc-mrow input{width:100%;height:38px;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:right}
+.gc-mrow button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:16px;cursor:pointer}
+.gc-mft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.gc-mft .bad{color:var(--danger);font-weight:700}
+.gc-mft button{font:inherit;font-size:13px;font-weight:700;color:var(--amber);background:none;border:0;cursor:pointer;padding:4px 0}
 @media (max-width:820px){.gc-wrap{grid-template-columns:1fr}.gc-two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -2440,6 +2449,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <label class="fd-f"><span>Invested today</span><input type="number" inputmode="decimal" min="0" step="1000" id="gcStart" value="20000"></label>
       <label class="fd-f"><span>You add each month</span><input type="number" inputmode="decimal" min="0" step="50" id="gcAdd" value="1000"></label>
       <div class="fd-f"><span>Growth rate</span><div class="gc-fund" id="gcFunds" role="group" aria-label="Choose a growth rate"></div></div>
+      <div class="fd-f"><span>Build your growth mix</span><div class="gc-fund" id="gcPick" role="group" aria-label="Add funds to your mix"></div></div>
+      <div class="gc-mix" id="gcMix" hidden></div>
       <label class="fd-f" id="gcCustomL"><span>Yearly return (%)</span><input type="number" inputmode="decimal" min="0" max="20" step="0.5" id="gcRate" value="10"></label>
       <p class="gc-note" id="gcRateNote"></p>
       <label class="gc-chk"><input type="checkbox" id="gcInfl" checked><span>Show in today’s dollars (takes off 2.5% a year for inflation, so your freedom number stays real)</span></label>
@@ -3219,21 +3230,33 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
 /* Growth calculator (Step 4): compound growth to 75% and 100% of the freedom number */
 (function(){
   var $=function(id){return document.getElementById(id)};if(!$('gcForm'))return;
-  var INFL=2.5,sel='std',live={};
+  var INFL=2.5,sel='std',live={},mix=[];
   var money=function(v){return '$'+Math.round(v).toLocaleString('en-CA')};
   var short=function(v){return v>=1e6?'$'+(v/1e6).toFixed(v>=1e7?0:1)+'M':v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v)};
   var GF=function(){return (window.FUNDS||[]).filter(function(f){return f.gro&&!f.base})};
   function rec(t){var r=(live[t]||{}),f=GF().filter(function(x){return x.t===t})[0]||{};r=r.r||f.r||{};
     if(r.y10!=null)return {v:r.y10,l:'10-year average'};if(r.y5!=null)return {v:r.y5,l:'5-year average'};if(r.si!=null&&r.start&&(Date.now()-Date.parse(r.start))>3*365.25*864e5)return {v:r.si,l:'average since '+r.start.slice(0,4)};return null}
-  function chips(){var av=avg(),h='<button type="button" data-g="std" aria-pressed="'+(sel==='std')+'">'+(av?'Fund average '+av.v.toFixed(1)+'%':'Typical 10%')+'</button>';
-    GF().forEach(function(f){var r=rec(f.t);if(!r)return;h+='<button type="button" data-g="'+f.t+'" aria-pressed="'+(sel===f.t)+'">'+f.t+'<small>'+r.v.toFixed(1)+'%</small></button>'});
-    h+='<button type="button" data-g="own" aria-pressed="'+(sel==='own')+'">My own</button>';$('gcFunds').innerHTML=h}
   function avg(){var v=GF().map(function(f){return rec(f.t)}).filter(Boolean);if(v.length<3)return null;return {v:v.reduce(function(s,x){return s+x.v},0)/v.length,n:v.length}}
-  function rate(){if(sel==='std'){var a=avg();return a?a.v:10}if(sel==='own')return Math.max(0,+$('gcRate').value||0);var r=rec(sel);return r?r.v:10}
-  function note(){var t='';if(sel==='std'){var a=avg();t=a?'The average long-run record of the '+a.n+' growth funds in the directory: '+a.v.toFixed(1)+'% a year, payouts reinvested (10-year where they have it, else 5-year). Recent years have been strong; some decades were much weaker, so the 3-points-slower line is worth a look.':'About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run. Recent years have been higher; some decades were much lower.';
-    }else if(sel==='own')t='Use any yearly return you want to test.';
-    else{var r=rec(sel),w=(live[sel]||{}).r||{};t=sel+'’s '+r.l+', with payouts reinvested: '+r.v.toFixed(1)+'% a year.'+(w.w5!=null?' Its worst 5-year stretch so far: '+(w.w5>=0?'+':'')+w.w5.toFixed(1)+'% a year'+(w.w5>=0?', still positive.':'.'):'')+' The past is not a promise.'}
+  function val(){return mix.filter(function(m){return rec(m.t)})}
+  function mixOK(){return val().length}
+  function tot(){return mix.reduce(function(s,m){return s+(+m.p||0)},0)}
+  function blend(){var V=val(),T=V.reduce(function(s,m){return s+(+m.p||0)},0);if(!V.length||T<=0)return null;return V.reduce(function(s,m){return s+(+m.p||0)*rec(m.t).v},0)/T}
+  function even(){var n=mix.length;mix.forEach(function(m,i){m.p=Math.floor(100/n)+(i<100%n?1:0)})}
+  function chips(){var av=avg(),b=blend(),h='<button type="button" data-g="std" aria-pressed="'+(sel==='std')+'">'+(av?'Fund average '+av.v.toFixed(1)+'%':'Typical 10%')+'</button>';
+    if(mix.length)h+='<button type="button" data-g="mix" aria-pressed="'+(sel==='mix')+'">Your mix'+(b!=null?'<small>'+b.toFixed(1)+'%</small>':'')+'</button>';
+    h+='<button type="button" data-g="own" aria-pressed="'+(sel==='own')+'">My own</button>';$('gcFunds').innerHTML=h;
+    var p='';GF().forEach(function(f){var r=rec(f.t);if(!r)return;var on=mix.some(function(m){return m.t===f.t});p+='<button type="button" data-p="'+f.t+'" aria-pressed="'+on+'" title="'+(on?'Remove from':'Add to')+' your mix">'+(on?'✓ ':'+ ')+f.t+'<small>'+r.v.toFixed(1)+'%</small></button>'});
+    $('gcPick').innerHTML=p||'<span class="gc-note">Fund records are loading…</span>'}
+  function rows(){var m=$('gcMix');if(!mix.length){m.hidden=true;m.innerHTML='';return}m.hidden=false;
+    m.innerHTML=mix.map(function(x){var r=rec(x.t);return '<div class="gc-mrow"><span><b>'+x.t+'</b><small>'+(r?r.v.toFixed(1)+'% a year, '+r.l:'loading record…')+'</small></span><label><input type="number" inputmode="decimal" min="0" max="100" step="5" data-mp="'+x.t+'" value="'+x.p+'" aria-label="Percent in '+x.t+'">%</label><button type="button" data-rm="'+x.t+'" aria-label="Remove '+x.t+'">×</button></div>'}).join('')+'<div class="gc-mft" id="gcMft"></div>';foot()}
+  function foot(){var f=$('gcMft');if(!f)return;var T=tot(),b=blend();f.innerHTML='<span>'+(Math.round(T)===100?'100% allocated':'<span class="bad">'+Math.round(T)+'% allocated</span>')+(b!=null?' · blended <b>'+b.toFixed(1)+'%</b> a year':'')+'</span><button type="button" data-even>Split evenly</button>'}
+  function rate(){if(sel==='mix'){var b=blend();if(b!=null)return b}if(sel==='std'||sel==='mix'){var a=avg();return a?a.v:10}if(sel==='own')return Math.max(0,+$('gcRate').value||0);return 10}
+  function note(){var t='';if(sel==='mix'&&blend()!=null){var T=tot();var V=val();T=V.reduce(function(s,m){return s+(+m.p||0)},0)||1;t='Your mix, blended by weight: '+V.map(function(m){return Math.round((+m.p||0)/T*100)+'% '+m.t+' ('+rec(m.t).v.toFixed(1)+'%)'}).join(' + ')+' = '+blend().toFixed(1)+'% a year, payouts reinvested.';
+      var w=mix.map(function(m){var r=(live[m.t]||{}).r||{};return r.w5!=null?m.t+' '+(r.w5>=0?'+':'')+r.w5.toFixed(1)+'%':null}).filter(Boolean);if(w.length)t+=' Worst 5-year stretch so far, a year: '+w.join(', ')+'.';t+=' The past is not a promise.'}
+    else if(sel==='own')t='Use any yearly return you want to test.';
+    else{var a=avg();t=a?'The average long-run record of the '+a.n+' growth funds in the directory: '+a.v.toFixed(1)+'% a year, payouts reinvested (10-year where they have it, else 5-year). Recent years have been strong; some decades were much weaker, so the 3-points-slower line is worth a look. Or build your own mix below.':'About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run.'}
     $('gcRateNote').textContent=t;$('gcCustomL').style.display=sel==='own'?'':'none'}
+  function save(){try{var o={sel:sel,infl:$('gcInfl').checked,mix:mix};['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){o[k]=$(k).value});localStorage.setItem('melius-grow',JSON.stringify(o))}catch(e){}}
   function run(r,start,add,target,max){var mr=Math.pow(1+r/100,1/12)-1,b=start,pts=[b],hit=null,m;for(m=1;m<=max*12;m++){b=b*(1+mr)+add;if(m%12===0)pts.push(b);if(hit==null&&b>=target)hit=m}return {pts:pts,hit:hit}}
   function yrs(m){if(m==null)return null;var y=Math.floor(m/12),mo=m%12;return y+(mo?' years, '+mo+' month'+(mo>1?'s':''):' years')}
   function chart(a,b,sw,fn,n){var W=640,H=260,P=46,mx=Math.max(fn*1.08,a[Math.min(n,a.length-1)]||0);mx=Math.max(mx,1);
@@ -3262,12 +3285,19 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     var best=GF().map(function(f){var w=((live[f.t]||{}).r||{});return w.w5!=null&&w.n5?[f.t,w.w5,(w.start||'').slice(0,4)]:null}).filter(Boolean);
     $('gcTrack').textContent=best.length?'Track records so far (worst 5-year stretch, a year, payouts reinvested): '+best.map(function(b){return b[0]+' '+(b[1]>=0?'+':'')+b[1].toFixed(1)+'% since '+b[2]}).join(' · ')+'. These are history, not a promise.':'';
   }
-  $('gcFunds').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;sel=b.dataset.g;chips();note();calc();try{gtag('event','grow_rate',{rate:sel})}catch(x){}});
-  $('gcForm').addEventListener('input',function(){note();calc()});
-  try{var sv=JSON.parse(localStorage.getItem('melius-grow')||'null');if(sv){['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});if(sv.sel)sel=sv.sel;if(sv.infl!=null)$('gcInfl').checked=sv.infl}}catch(e){}
-  $('gcForm').addEventListener('change',function(){try{var o={sel:sel,infl:$('gcInfl').checked};['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){o[k]=$(k).value});localStorage.setItem('melius-grow',JSON.stringify(o))}catch(e){}});
-  chips();note();calc();
-  if(window.MELIUS_LIVE)window.MELIUS_LIVE.then(function(d){if(d&&d.funds)live=d.funds;if(sel!=='std'&&sel!=='own'&&!rec(sel))sel='std';chips();note();calc()});
+  $('gcFunds').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;sel=b.dataset.g;chips();note();calc();save();try{gtag('event','grow_rate',{rate:sel})}catch(x){}});
+  $('gcPick').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;var t=b.dataset.p,k=mix.map(function(m){return m.t}).indexOf(t);
+    if(k<0){mix.push({t:t,p:0});even();sel='mix'}else{mix.splice(k,1);if(mix.length)even();else if(sel==='mix')sel='std'}
+    chips();rows();note();calc();save();try{gtag('event','grow_mix',{n:mix.length})}catch(x){}});
+  $('gcMix').addEventListener('click',function(e){var r=e.target.closest('[data-rm]');if(r){var k=mix.map(function(m){return m.t}).indexOf(r.dataset.rm);if(k>=0)mix.splice(k,1);if(mix.length)even();else sel='std';chips();rows();note();calc();save();return}
+    if(e.target.closest('[data-even]')){even();rows();chips();note();calc();save()}});
+  $('gcMix').addEventListener('input',function(e){var i=e.target.closest('[data-mp]');if(!i)return;e.stopPropagation();mix.forEach(function(m){if(m.t===i.dataset.mp)m.p=Math.max(0,Math.min(100,+i.value||0))});sel='mix';foot();chips();note();calc();save()});
+  $('gcForm').addEventListener('input',function(e){if(e.target.closest('#gcMix'))return;note();calc()});
+  try{var sv=JSON.parse(localStorage.getItem('melius-grow')||'null');if(sv){['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});if(sv.sel)sel=sv.sel;if(sv.infl!=null)$('gcInfl').checked=sv.infl;if(sv.mix&&sv.mix.length)mix=sv.mix}}catch(e){}
+  if(sel!=='std'&&sel!=='own'&&sel!=='mix')sel='std';
+  $('gcForm').addEventListener('change',save);
+  chips();rows();note();calc();
+  if(window.MELIUS_LIVE)window.MELIUS_LIVE.then(function(d){if(d&&d.funds)live=d.funds;if(sel==='mix'&&!mixOK())sel='std';chips();rows();note();calc()});
 })();
 /* Income calculator: reads /data/funds-live.json (refreshed nightly), falls back to the FUNDS yields */
 (function(){
