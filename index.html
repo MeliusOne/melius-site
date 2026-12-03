@@ -2829,7 +2829,15 @@ var FUNDS=[
  {t:'ZSP',n:'BMO S&P 500 Index ETF',p:'BMO',x:'U.S. equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.09,a:25400,aa:'Oct 16, 2026',r:{},rl:1,ra:'',inc:'2012',gro:1,note:'Tracks the S&P 500: the 500 largest U.S. companies, in Canadian dollars.'},
  {t:'XIC',n:'iShares Core S&P/TSX Capped Composite Index ETF',p:'iShares',x:'Canadian equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.06,a:34950,aa:'Nov 25, 2026',r:{},rl:1,ra:'',inc:'2001',gro:1,note:'Tracks the whole Canadian stock market, about 220 companies.'},
  {t:'VCN',n:'Vanguard FTSE Canada All Cap Index ETF',p:'Vanguard',x:'Canadian equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.06,a:17620,aa:'Nov 25, 2026',r:{},rl:1,ra:'',inc:'2013',gro:1,note:'Tracks the whole Canadian stock market, large and small companies.'},
- {t:'XAW',n:'iShares Core MSCI All Country World ex Canada Index ETF',p:'iShares',x:'Global stocks outside Canada',s:'No options (growth)',f:'Semi-annual',lev:0,y:null,ya:'',m:0.22,a:4358,aa:'Nov 20, 2026',r:{},rl:1,ra:'',inc:'2015',gro:1,note:'Stocks from everywhere except Canada, in one fund. Often paired with XIC or VCN.'}
+ {t:'XAW',n:'iShares Core MSCI All Country World ex Canada Index ETF',p:'iShares',x:'Global stocks outside Canada',s:'No options (growth)',f:'Semi-annual',lev:0,y:null,ya:'',m:0.22,a:4358,aa:'Nov 20, 2026',r:{},rl:1,ra:'',inc:'2015',gro:1,note:'Stocks from everywhere except Canada, in one fund. Often paired with XIC or VCN.'},
+ {t:'XIU',n:'iShares S&P/TSX 60 Index ETF',p:'iShares',x:'Canadian equity',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.17,a:23318,aa:'Dec 1, 2026',r:{},rl:1,ra:'',inc:'1999',gro:1,note:'The 60 largest Canadian companies.'},
+ {t:'XQQ',n:'iShares NASDAQ 100 Index ETF (CAD-Hedged)',p:'iShares',x:'Technology',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.39,a:null,aa:'',r:{},rl:1,ra:'',gro:1,note:'The Nasdaq-100: the largest non-financial companies on the Nasdaq, mostly big tech. Hedged to the Canadian dollar.'},
+ {t:'XEF',n:'iShares Core MSCI EAFE IMI Index ETF',p:'iShares',x:'International developed markets',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.22,a:24047,aa:'Nov 24, 2026',r:{},rl:1,ra:'',inc:'2013',gro:1,note:'Developed markets outside North America (Europe, Japan, Australia), large and small companies.'},
+ {t:'ZEA',n:'BMO MSCI EAFE Index ETF',p:'BMO',x:'International developed markets',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.22,a:13940,aa:'Nov 11, 2026',r:{},rl:1,ra:'',inc:'2014',gro:1,note:'Large and mid-size companies in developed markets outside North America.'},
+ {t:'VIU',n:'Vanguard FTSE Developed All Cap ex North America Index ETF',p:'Vanguard',x:'International developed markets',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.23,a:11282,aa:'Nov 24, 2026',r:{},rl:1,ra:'',inc:'2015',gro:1,note:'Developed markets outside North America, large and small companies.'},
+ {t:'XFN',n:'iShares S&P/TSX Capped Financials Index ETF',p:'iShares',x:'Banks and financials',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.61,a:2236,aa:'Oct 27, 2026',r:{},rl:1,ra:'',inc:'2001',gro:1,note:'Canadian banks, insurers and other financial companies.'},
+ {t:'CEW',n:'iShares Equal Weight Banc & Lifeco ETF',p:'iShares',x:'Banks and financials',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.61,a:null,aa:'',r:{},rl:1,ra:'',inc:'2008',gro:1,note:'Canada’s big banks and life insurers, equal-weighted.'},
+ {t:'ZEB',n:'BMO Equal Weight Banks Index ETF',p:'BMO',x:'Banks and financials',s:'No options (growth)',f:'Quarterly',lev:0,y:null,ya:'',m:0.28,a:5230,aa:'May 1, 2026',r:{},rl:1,ra:'',inc:'2009',gro:1,note:'The Big Six Canadian banks, equal-weighted.'}
 ];
 (function(){
   var $=function(id){return document.getElementById(id)};
@@ -3029,7 +3037,7 @@ var FUNDS=[
       if(u.y>0){c.y=+u.y;c.ya=fd(u.pd)+' close, latest payout annualized'}
       if(u.r&&u.r.start)c.st=u.r.start;if(u.r){c.r=u.r;c.rl=0;c.ra=fd(u.r.asof)+', in U.S. dollars, from closing prices with payouts reinvested'}else{c.r={};c.ra='not available yet'}
       FUNDS.splice(FUNDS.indexOf(f)+1,0,c)});
-    FUNDS.forEach(function(f){var l=d.funds[f.t];if(l&&l.r&&l.r.start&&!f.base)f.st=l.r.start;if(f.base)return;if(l&&l.u)f.uu=1;if(l&&f.rl&&l.r){f.r=l.r;f.ra=fd(l.r.asof)+', from closing prices with payouts reinvested';if(!f.inc&&l.r.start)f.inc=l.r.start.slice(0,4)}if(l&&l.p&&l.y>0&&l.pd){f.y=+l.y;f.ya=fd(l.pd)+' close, latest payout annualized'+(l.stale?' (last good update)':'');f.e=false;f.live=1;n++}});
+    FUNDS.forEach(function(f){var l=d.funds[f.t];if(l&&l.r&&l.r.start&&!f.base)f.st=l.r.start;if(f.base)return;if(l&&l.u)f.uu=1;if(l&&f.rl&&l.r){f.r=l.r;f.ra=fd(l.r.asof)+', from closing prices with payouts reinvested';if(!f.inc&&l.r.start)f.inc=l.r.start.slice(0,4)}if(f.gro&&l&&l.n){var FQ={1:'Annual',2:'Semi-annual',4:'Quarterly',12:'Monthly'};if(FQ[l.n])f.f=FQ[l.n]}if(l&&l.p&&l.y>0&&l.pd){f.y=+l.y;f.ya=fd(l.pd)+' close, latest payout annualized'+(l.stale?' (last good update)':'');f.e=false;f.live=1;n++}});
     if(!n)return;stats();render();
     var el=$('fdLive');if(el){el.innerHTML='<span class="ic-dot live" aria-hidden="true"></span><span>Yields updated every weekday evening from the latest payouts and closing prices · last update '+fd(d.asOf.slice(0,10))+' · '+n+' of '+FUNDS.filter(function(f){return !f.base}).length+' funds</span>';el.hidden=false}
   });
@@ -3217,12 +3225,13 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   var GF=function(){return (window.FUNDS||[]).filter(function(f){return f.gro&&!f.base})};
   function rec(t){var r=(live[t]||{}),f=GF().filter(function(x){return x.t===t})[0]||{};r=r.r||f.r||{};
     if(r.y10!=null)return {v:r.y10,l:'10-year average'};if(r.y5!=null)return {v:r.y5,l:'5-year average'};if(r.si!=null&&r.start&&(Date.now()-Date.parse(r.start))>3*365.25*864e5)return {v:r.si,l:'average since '+r.start.slice(0,4)};return null}
-  function chips(){var h='<button type="button" data-g="std" aria-pressed="'+(sel==='std')+'">Typical 10%</button>';
+  function chips(){var av=avg(),h='<button type="button" data-g="std" aria-pressed="'+(sel==='std')+'">'+(av?'Fund average '+av.v.toFixed(1)+'%':'Typical 10%')+'</button>';
     GF().forEach(function(f){var r=rec(f.t);if(!r)return;h+='<button type="button" data-g="'+f.t+'" aria-pressed="'+(sel===f.t)+'">'+f.t+'<small>'+r.v.toFixed(1)+'%</small></button>'});
     h+='<button type="button" data-g="own" aria-pressed="'+(sel==='own')+'">My own</button>';$('gcFunds').innerHTML=h}
-  function rate(){if(sel==='std')return 10;if(sel==='own')return Math.max(0,+$('gcRate').value||0);var r=rec(sel);return r?r.v:10}
-  function note(){var t='';if(sel==='std')t='About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run. Recent years have been higher; some decades were much lower.';
-    else if(sel==='own')t='Use any yearly return you want to test.';
+  function avg(){var v=GF().map(function(f){return rec(f.t)}).filter(Boolean);if(v.length<3)return null;return {v:v.reduce(function(s,x){return s+x.v},0)/v.length,n:v.length}}
+  function rate(){if(sel==='std'){var a=avg();return a?a.v:10}if(sel==='own')return Math.max(0,+$('gcRate').value||0);var r=rec(sel);return r?r.v:10}
+  function note(){var t='';if(sel==='std'){var a=avg();t=a?'The average long-run record of the '+a.n+' growth funds in the directory: '+a.v.toFixed(1)+'% a year, payouts reinvested (10-year where they have it, else 5-year). Recent years have been strong; some decades were much weaker, so the 3-points-slower line is worth a look.':'About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run. Recent years have been higher; some decades were much lower.';
+    }else if(sel==='own')t='Use any yearly return you want to test.';
     else{var r=rec(sel),w=(live[sel]||{}).r||{};t=sel+'’s '+r.l+', with payouts reinvested: '+r.v.toFixed(1)+'% a year.'+(w.w5!=null?' Its worst 5-year stretch so far: '+(w.w5>=0?'+':'')+w.w5.toFixed(1)+'% a year'+(w.w5>=0?', still positive.':'.'):'')+' The past is not a promise.'}
     $('gcRateNote').textContent=t;$('gcCustomL').style.display=sel==='own'?'':'none'}
   function run(r,start,add,target,max){var mr=Math.pow(1+r/100,1/12)-1,b=start,pts=[b],hit=null,m;for(m=1;m<=max*12;m++){b=b*(1+mr)+add;if(m%12===0)pts.push(b);if(hit==null&&b>=target)hit=m}return {pts:pts,hit:hit}}

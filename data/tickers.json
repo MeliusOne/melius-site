@@ -348,5 +348,45 @@
   "t": "XAW",
   "y": "XAW.TO",
   "f": "Semi-annual"
+ },
+ {
+  "t": "XIU",
+  "y": "XIU.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "XQQ",
+  "y": "XQQ.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "XEF",
+  "y": "XEF.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "ZEA",
+  "y": "ZEA.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "VIU",
+  "y": "VIU.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "XFN",
+  "y": "XFN.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "CEW",
+  "y": "CEW.TO",
+  "f": "Quarterly"
+ },
+ {
+  "t": "ZEB",
+  "y": "ZEB.TO",
+  "f": "Quarterly"
  }
 ]
