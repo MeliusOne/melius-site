@@ -1523,6 +1523,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .gc-fund button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .gc-fund button small{font-weight:600;opacity:.75;margin-left:4px}
 .gc-note{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.gc-lnk{font:inherit;font-size:13px;font-weight:700;color:var(--amber);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .gc-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
 .gc-chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent)}
 .gc-hero{background:var(--nx-navy,#14213D);color:#F7F5F0;border-radius:18px;padding:24px;display:grid;gap:14px}
@@ -1544,6 +1545,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .gc-out{display:grid;gap:18px;min-width:0}
 .gc-track{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
 .gc-what{margin:0;font-size:15px;line-height:1.55}
+.gc-mix[hidden]{display:none}
 .gc-mix{display:grid;gap:8px;background:var(--band);border:1px solid var(--line);border-radius:14px;padding:12px}
 .gc-mrow{display:grid;grid-template-columns:minmax(0,1fr) 84px 32px;gap:8px;align-items:center}
 .gc-mrow b{font-size:15px}.gc-mrow small{display:block;font-size:12px;color:var(--muted)}
@@ -2444,8 +2446,10 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   <div class="wrap gc-wrap">
     <form class="card gc-in" id="gcForm" onsubmit="return false" aria-label="Your numbers">
       <h2>Your numbers</h2>
-      <label class="fd-f"><span>What you spend a month</span><input type="number" inputmode="decimal" min="0" step="100" id="gcSpend" value="5000"></label>
-      <label class="fd-f"><span>Income yield you plan to live on (%)</span><input type="number" inputmode="decimal" min="1" max="20" step="0.5" id="gcYield" value="10"></label>
+      <label class="fd-f" id="gcSpendL"><span>What you spend a month</span><input type="number" inputmode="decimal" min="0" step="100" id="gcSpend" value="5000"></label>
+      <p class="gc-note" id="gcYTxt">Your freedom number assumes your income funds pay <b id="gcYV">10%</b> a year in Step 5, the same as the rest of the site. <button type="button" class="gc-lnk" id="gcYBtn">Change</button> · <button type="button" class="gc-lnk" id="gcKBtn">I know my freedom number</button></p>
+      <label class="fd-f" id="gcYieldL" style="display:none"><span>Income yield you plan to live on in Step 5 (%)</span><input type="number" inputmode="decimal" min="1" max="20" step="0.5" id="gcYield" value="10"></label>
+      <label class="fd-f" id="gcKnownL" style="display:none"><span>My freedom number</span><input type="number" inputmode="decimal" min="0" step="10000" id="gcKnown" placeholder="600000"></label>
       <label class="fd-f"><span>Invested today</span><input type="number" inputmode="decimal" min="0" step="1000" id="gcStart" value="20000"></label>
       <label class="fd-f"><span>You add each month</span><input type="number" inputmode="decimal" min="0" step="50" id="gcAdd" value="1000"></label>
       <div class="fd-f"><span>Growth rate</span><div class="gc-fund" id="gcFunds" role="group" aria-label="Choose a growth rate"></div></div>
@@ -2453,7 +2457,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <div class="gc-mix" id="gcMix" hidden></div>
       <label class="fd-f" id="gcCustomL"><span>Yearly return (%)</span><input type="number" inputmode="decimal" min="0" max="20" step="0.5" id="gcRate" value="10"></label>
       <p class="gc-note" id="gcRateNote"></p>
-      <label class="gc-chk"><input type="checkbox" id="gcInfl" checked><span>Show in today’s dollars (takes off 2.5% a year for inflation, so your freedom number stays real)</span></label>
+      <label class="gc-chk"><input type="checkbox" id="gcInfl" checked><span>Count inflation (2.5% a year), so your freedom number keeps up with rising prices</span></label>
+      <label class="gc-chk"><input type="checkbox" id="gcRaise"><span>I’ll raise my monthly investing with inflation each year</span></label>
     </form>
     <div class="gc-out">
       <div class="gc-hero" aria-live="polite">
@@ -3254,10 +3259,11 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   function note(){var t='';if(sel==='mix'&&blend()!=null){var T=tot();var V=val();T=V.reduce(function(s,m){return s+(+m.p||0)},0)||1;t='Your mix, blended by weight: '+V.map(function(m){return Math.round((+m.p||0)/T*100)+'% '+m.t+' ('+rec(m.t).v.toFixed(1)+'%)'}).join(' + ')+' = '+blend().toFixed(1)+'% a year, payouts reinvested.';
       var w=mix.map(function(m){var r=(live[m.t]||{}).r||{};return r.w5!=null?m.t+' '+(r.w5>=0?'+':'')+r.w5.toFixed(1)+'%':null}).filter(Boolean);if(w.length)t+=' Worst 5-year stretch so far, a year: '+w.join(', ')+'.';t+=' The past is not a promise.'}
     else if(sel==='own')t='Use any yearly return you want to test.';
-    else{var a=avg();t=a?'The average long-run record of the '+a.n+' growth funds in the directory: '+a.v.toFixed(1)+'% a year, payouts reinvested (10-year where they have it, else 5-year). Recent years have been strong; some decades were much weaker, so the 3-points-slower line is worth a look. Or build your own mix below.':'About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run.'}
+    else{var a=avg();t=a?'The average long-run record of the '+a.n+' growth funds in the directory: '+a.v.toFixed(1)+'% a year, payouts reinvested (10-year where they have it, else 5-year). Recent years have been strong; some decades were much weaker, so the 3-points-slower line is worth a look. Or build your own mix above.':'About 10% a year, before inflation, is roughly what broad stock markets have averaged over the long run.'}
     $('gcRateNote').textContent=t;$('gcCustomL').style.display=sel==='own'?'':'none'}
-  function save(){try{var o={sel:sel,infl:$('gcInfl').checked,mix:mix};['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){o[k]=$(k).value});localStorage.setItem('melius-grow',JSON.stringify(o))}catch(e){}}
-  function run(r,start,add,target,max){var mr=Math.pow(1+r/100,1/12)-1,b=start,pts=[b],hit=null,m;for(m=1;m<=max*12;m++){b=b*(1+mr)+add;if(m%12===0)pts.push(b);if(hit==null&&b>=target)hit=m}return {pts:pts,hit:hit}}
+  var kOn=false;
+  function save(){try{var o={sel:sel,infl:$('gcInfl').checked,raise:$('gcRaise').checked,kOn:kOn,mix:mix};['gcSpend','gcYield','gcStart','gcAdd','gcRate','gcKnown'].forEach(function(k){o[k]=$(k).value});localStorage.setItem('melius-grow',JSON.stringify(o))}catch(e){}}
+  function run(r,start,add,target,max,g){g=g||0;var mr=Math.pow(1+r/100,1/12)-1,b=start,pts=[b],put=[start],cum=start,hit=null,m,a;for(m=1;m<=max*12;m++){a=add*Math.pow(1+g/100,(m-1)/12);b=b*(1+mr)+a;cum+=a;if(m%12===0){pts.push(b);put.push(cum)}if(hit==null&&b>=target)hit=m}return {pts:pts,put:put,hit:hit}}
   function yrs(m){if(m==null)return null;var y=Math.floor(m/12),mo=m%12;return y+(mo?' years, '+mo+' month'+(mo>1?'s':''):' years')}
   function chart(a,b,sw,fn,n){var W=640,H=260,P=46,mx=Math.max(fn*1.08,a[Math.min(n,a.length-1)]||0);mx=Math.max(mx,1);
     var x=function(i){return P+(W-P-10)*i/n},y=function(v){return H-24-(H-40)*Math.min(v,mx)/mx};
@@ -3267,21 +3273,24 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     ticks+='<text x="'+(P-6)+'" y="'+(y(mx)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+short(mx)+'</text><text x="'+(P-6)+'" y="'+(H-24)+'" text-anchor="end" font-size="12" fill="var(--muted)">$0</text>';
     return '<svg class="gc-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Balance over the years">'+g+line(b,'#A8803F',2.5,'6 5')+line(a,'var(--accent)',3)+ticks+'</svg>'}
   function calc(){
-    var spend=Math.max(0,+$('gcSpend').value||0),yl=Math.max(.5,+$('gcYield').value||10),start=Math.max(0,+$('gcStart').value||0),add=Math.max(0,+$('gcAdd').value||0);
-    var nom=rate(),real=$('gcInfl').checked,r=real?nom-INFL:nom,slow=Math.max(real?-2:0,r-3);
-    var fn=spend*12/(yl/100),sw=fn*.75;
+    var spend=Math.max(0,+$('gcSpend').value||0),yl=Math.max(.5,+$('gcYield').value||10),start=Math.max(0,+$('gcStart').value||0),add=Math.max(0,+$('gcAdd').value||0),known=kOn?Math.max(0,+$('gcKnown').value||0):0;
+    var nom=rate(),real=$('gcInfl').checked,raise=$('gcRaise').checked,r=real?((1+nom/100)/(1+INFL/100)-1)*100:nom,slow=Math.max(real?-2:0,r-3);
+    /* contributions: in today's dollars a flat amount shrinks with inflation; a raised one stays level */
+    var g=real?(raise?0:((1/(1+INFL/100))-1)*100):(raise?INFL:0);
+    var fn=known||spend*12/(yl/100),sw=fn*.75;spend=known?1:spend;$('gcYV').textContent=(+yl.toFixed(1))+'%';
     $('gcFN').textContent=money(fn);$('gcSW').textContent=money(sw);
-    var A=run(r,start,add,sw,60),B=run(slow,start,add,sw,60),F=run(r,start,add,fn,60),X=run(r,start,add+250,sw,60);
+    var A=run(r,start,add,sw,60,g),B=run(slow,start,add,sw,60,g),F=run(r,start,add,fn,60,g),X=run(r,start,add+250,sw,60,g);
     if(!spend){$('gcYears').textContent='–';$('gcSub').textContent='Add what you spend a month to see your freedom number.';$('gcChart').innerHTML='';$('gcTbl').innerHTML='';$('gcWhat').textContent='';$('gcTrack').textContent='';return}
     if(start>=sw){$('gcYears').textContent='You’re there';$('gcSub').innerHTML='You already have <b>'+money(start)+'</b> invested, past your switch point. You’re ready for <b>Freedom Step 5</b>: turning it into income. <a href="#income" style="color:#C9A35E">Try the income calculator →</a>'}
     else{$('gcYears').textContent=A.hit!=null?'About '+yrs(A.hit):'More than 60 years';
-      $('gcSub').innerHTML='At <b>'+nom.toFixed(1)+'%</b> a year'+(real?' (<b>'+r.toFixed(1)+'%</b> after inflation)':'')+', investing <b>'+money(add)+'</b> a month on top of <b>'+money(start)+'</b>.'+(F.hit!=null?' Your full freedom number in about <b>'+yrs(F.hit)+'</b>.':'')+(B.hit!=null?' If returns run 3 points slower: about <b>'+yrs(B.hit)+'</b>.':'')}
+      $('gcSub').innerHTML='At <b>'+nom.toFixed(1)+'%</b> a year'+(real?' (<b>'+r.toFixed(1)+'%</b> after inflation)':'')+', investing <b>'+money(add)+'</b> a month on top of <b>'+money(start)+'</b>.'+(F.hit!=null?' Your full freedom number in about <b>'+yrs(F.hit)+'</b>.':'')+(B.hit!=null?' If returns run 3 points slower: about <b>'+yrs(B.hit)+'</b>.':'')+
+        (real&&A.hit!=null?'<br><span style="font-size:14px">All in today’s dollars. With prices rising 2.5% a year, your switch point in '+(new Date().getFullYear()+Math.round(A.hit/12))+' is about <b>'+money(sw*Math.pow(1+INFL/100,A.hit/12))+'</b> in that year’s dollars'+(F.hit!=null?', and your freedom number about <b>'+money(fn*Math.pow(1+INFL/100,F.hit/12))+'</b> by '+(new Date().getFullYear()+Math.round(F.hit/12)):'')+'. '+(raise?'You raise your '+money(add)+' a month with inflation.':'Your '+money(add)+' a month stays the same, so it buys a little less each year.')+'</span>':'')}
     var n=Math.min(60,Math.max(10,Math.ceil(((F.hit||A.hit||240)/12)+2)));
-    var A2=run(r,start,add,fn,n),B2=run(slow,start,add,fn,n);
+    var A2=run(r,start,add,fn,n,g),B2=run(slow,start,add,fn,n,g);
     $('gcChart').innerHTML=chart(A2.pts,B2.pts,sw,fn,n);
     $('gcWhat').innerHTML=(X.hit!=null&&A.hit!=null&&A.hit>X.hit)?'Adding <b>$250 more a month</b> gets you to your switch point about <b>'+yrs(A.hit-X.hit).replace(' years, ',' years and ')+'</b> sooner.':'';
     var rows=[5,10,15,20,25,30].filter(function(v){return v<=n}),h='<tr><th>Year</th><th>You put in</th><th>Growth</th><th>Balance</th></tr>';
-    rows.forEach(function(v){var bal=A2.pts[v],put=start+add*12*v;h+='<tr><td>'+v+'</td><td>'+money(put)+'</td><td>'+money(Math.max(0,bal-put))+'</td><td><b>'+money(bal)+'</b></td></tr>'});$('gcTbl').innerHTML=h;
+    rows.forEach(function(v){var bal=A2.pts[v],put=A2.put[v];h+='<tr><td>'+v+'</td><td>'+money(put)+'</td><td>'+money(Math.max(0,bal-put))+'</td><td><b>'+money(bal)+'</b></td></tr>'});$('gcTbl').innerHTML=h;
     var best=GF().map(function(f){var w=((live[f.t]||{}).r||{});return w.w5!=null&&w.n5?[f.t,w.w5,(w.start||'').slice(0,4)]:null}).filter(Boolean);
     $('gcTrack').textContent=best.length?'Track records so far (worst 5-year stretch, a year, payouts reinvested): '+best.map(function(b){return b[0]+' '+(b[1]>=0?'+':'')+b[1].toFixed(1)+'% since '+b[2]}).join(' · ')+'. These are history, not a promise.':'';
   }
@@ -3293,9 +3302,13 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     if(e.target.closest('[data-even]')){even();rows();chips();note();calc();save()}});
   $('gcMix').addEventListener('input',function(e){var i=e.target.closest('[data-mp]');if(!i)return;e.stopPropagation();mix.forEach(function(m){if(m.t===i.dataset.mp)m.p=Math.max(0,Math.min(100,+i.value||0))});sel='mix';foot();chips();note();calc();save()});
   $('gcForm').addEventListener('input',function(e){if(e.target.closest('#gcMix'))return;note();calc()});
-  try{var sv=JSON.parse(localStorage.getItem('melius-grow')||'null');if(sv){['gcSpend','gcYield','gcStart','gcAdd','gcRate'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});if(sv.sel)sel=sv.sel;if(sv.infl!=null)$('gcInfl').checked=sv.infl;if(sv.mix&&sv.mix.length)mix=sv.mix}}catch(e){}
+  try{var sv=JSON.parse(localStorage.getItem('melius-grow')||'null');if(sv){['gcSpend','gcYield','gcStart','gcAdd','gcRate','gcKnown'].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]});if(sv.sel)sel=sv.sel;if(sv.infl!=null)$('gcInfl').checked=sv.infl;if(sv.raise!=null)$('gcRaise').checked=sv.raise;if(sv.kOn)kOn=true;if(+$('gcYield').value&&+$('gcYield').value!==10)$('gcYieldL').style.display='';if(sv.mix&&sv.mix.length)mix=sv.mix}}catch(e){}
   if(sel!=='std'&&sel!=='own'&&sel!=='mix')sel='std';
   $('gcForm').addEventListener('change',save);
+  function kView(){$('gcKnownL').style.display=kOn?'':'none';$('gcSpendL').style.display=kOn?'none':'';$('gcKBtn').textContent=kOn?'Work it out from my spending':'I know my freedom number';if(kOn)$('gcYieldL').style.display='none'}
+  $('gcYBtn').addEventListener('click',function(){var l=$('gcYieldL');l.style.display=l.style.display==='none'?'':'none';if(kOn){kOn=false;kView()}});
+  $('gcKBtn').addEventListener('click',function(){kOn=!kOn;kView();calc();save();if(kOn)try{$('gcKnown').focus({preventScroll:true})}catch(x){}});
+  kView();
   chips();rows();note();calc();
   if(window.MELIUS_LIVE)window.MELIUS_LIVE.then(function(d){if(d&&d.funds)live=d.funds;if(sel==='mix'&&!mixOK())sel='std';chips();rows();note();calc()});
 })();
