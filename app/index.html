@@ -12,7 +12,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Melius Money: make every dollar better. A free app for your spending plan, debt payoff and freedom number, by Melius One Consulting.">
-<link rel="manifest" href="manifest-v3.webmanifest">
 <link rel="icon" href="icon-m1-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-m1.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -300,6 +299,12 @@ textarea{font:inherit;font-size:13px;width:100%;min-height:150px;border:1px soli
 .imp-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 @media (min-width:600px){.imp-row{grid-template-columns:30px minmax(0,1fr) 180px 90px;grid-template-areas:'k d s n'}.imp-row .num{text-align:right}}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Melius One">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js" defer></script>
 </head>
 <body>
 <form name="plus-waitlist" data-netlify="true" netlify-honeypot="company" hidden><input name="email" type="email"><input name="company"></form>
