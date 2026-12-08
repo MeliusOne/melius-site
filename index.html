@@ -1672,7 +1672,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
   <section class="pl-keep nx-sec hm-tools" aria-label="Free tools for every step"><div class="nx-wrap">
     <p class="nx-eye">Free tools for every step</p><h2 class="nx-h2">See your numbers, not just read about them</h2><p style="margin:10px 0 0;color:var(--muted)">Every tool works together in one free app. <button type="button" class="m1-inst" data-install="home" hidden>Install the Melius Money app →</button></p>
     <div class="nx-tools" style="margin-top:22px">
-      <a class="nx-tool" href="/app/"><span class="tag">Steps 1–3</span><h3>Melius Money</h3><p>Close your gap, build your cushion and clear your debt, with your freedom date.</p><span class="go">Open the app →</span></a>
+      <a class="nx-tool" href="/app/"><span class="tag">Steps 1–3</span><h3>Melius Money</h3><p>Close your gap, build your cushion and clear your debt, with your freedom date.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#grow"><span class="tag">Step 4</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#income"><span class="tag">Step 5</span><h3>Income calculator</h3><p>What your funds would pay you, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#funds"><span class="tag">Steps 4–5</span><h3>Fund directory</h3><p>Growth and income ETFs, side by side, with real returns.</p><span class="go">Browse funds →</span></a>
@@ -1694,7 +1694,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <p style="margin:22px 0 0"><a class="nx-tool-link" href="#learn" style="color:var(--amber);font-weight:700;text-decoration:none">See how each step works →</a></p></div></section>
   <section class="nx-sec nx-band"><div class="nx-wrap"><p class="nx-eye">Free tools</p><h2 class="nx-h2">See your numbers, not just read about them</h2>
     <div class="nx-tools">
-      <a class="nx-tool" href="/app/"><h3>Melius Money</h3><p>Plan every payday and your freedom date.</p><span class="go">Open the app →</span></a>
+      <a class="nx-tool" href="/app/"><h3>Melius Money</h3><p>Plan every payday and your freedom date.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#income"><h3>Income calculator</h3><p>What your funds would pay, in any market.</p><span class="go">Try it →</span></a>
       <button type="button" class="nx-tool" data-ask><h3>Ask Melius</h3><p>Plain answers to income-investing questions.</p><span class="go">Ask a question →</span></button>
     </div></div></section>
@@ -2293,7 +2293,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 <div class="page" id="tools" data-page="tools">
   <div class="nx-wrap nx-phead"><p class="nx-eye">Free tools</p><h1 class="nx-h1">Your money, in numbers</h1><p>Everything here is free. Your numbers stay on your device.</p><p><button type="button" class="btn solid" data-install="tools" hidden>Install the Melius Money app</button></p></div>
   <section class="nx-sec"><div class="nx-wrap nx-tools">
-    <a class="nx-tool" href="/app/"><span class="tag">Plan</span><h3>Melius Money</h3><p>Plan every payday, clear debt and see your freedom date.</p><span class="go">Open the app →</span></a>
+    <a class="nx-tool" href="/app/"><span class="tag">Plan</span><h3>Melius Money</h3><p>Plan every payday, clear debt and see your freedom date.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#grow"><span class="tag">Grow</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#income"><span class="tag">Income</span><h3>Income calculator</h3><p>What your funds would pay, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Income and growth ETFs: yields, costs and real returns.</p><span class="go">Browse funds →</span></a>
@@ -2461,6 +2461,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 
 <div class="page" id="grow" data-page="grow">
   <section class="fd-head"><div class="wrap stack">
+    <a class="ic-back" href="#tools" data-track="grow_back_to_tools">← All tools</a>
     <p class="eyebrow">Growth calculator · Freedom Step 4</p>
     <h1 class="fd-title">How long until you reach your freedom number?</h1>
     <p class="lede">Grow your money in plain, long-running index funds, then switch to income at about 75% of your freedom number. See how many years that could take, and what an extra $250 a month changes.</p>
@@ -2510,7 +2511,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <div class="ic-shell">
       <header class="ic-hd">
         <div>
-          <a class="ic-back" id="icBack" href="/app/#goals" data-track="income_back_to_plan" hidden>← Back to my plan</a>
+          <a class="ic-back" id="icBack" href="#tools" data-track="income_back_to_tools">← All tools</a>
           <p class="eyebrow">Income calculator</p>
           <h1 class="ic-title">What would your funds pay you?</h1>
         </div>
@@ -3452,7 +3453,7 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   /* Melius Money link: the app lives on this same site, so both read the same browser storage */
   var AK='melius-payday-v1';
   function appS(){try{var o=JSON.parse(localStorage.getItem(AK)||'null');return o&&o.goal&&!o.example?o:null}catch(e){return null}}
-  function plan(tot,yr){var el=$('icPlan');if(!el)return;var A=appS(),yl=tot>0?yr/tot*100:0,h='',bk=$('icBack');if(bk)bk.hidden=!(A||/\/app\//.test(document.referrer||''));
+  function plan(tot,yr){var el=$('icPlan');if(!el)return;var A=appS(),yl=tot>0?yr/tot*100:0,h='';
     if(!A){el.classList.add('ic-plan1');el.innerHTML='<a class="ic-p1" href="/app/" data-track="income_to_app">Turn this into a plan in <b>Melius Money</b> <span aria-hidden="true">→</span></a>';return}el.classList.remove('ic-plan1');
     var g=A.goal,need=+g.need||0,inv=+g.invested||0,mo=yr/12,cov=need>0?mo/need:0,saved=tot>0&&Math.round(inv)===Math.round(tot)&&Math.abs((+g.rate||0)-Math.round(yl*10)/10)<0.05;
     if(tot<=0)h='<div><p class="eyebrow">Your Melius Money plan</p><h3>'+(inv>0?'You have '+money(inv)+' invested':'Build a mix to compare with your plan')+'</h3><p class="ic-pn">'+(need>0?'Your plan needs '+money(need)+' a month. Add funds to see how much of it they cover.':'Add your monthly need on the Goals tab of Melius Money.')+'</p></div>';
