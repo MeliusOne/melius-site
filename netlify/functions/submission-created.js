@@ -35,14 +35,14 @@ function confirmation(kind, first) {
       : 'Six private 60-minute sessions built around your own accounts, numbers and goals, with a written summary after each one, and messages between sessions for 90 days.<br><br><b>$997</b> by card or Interac e-Transfer, or 3 payments of $333.') +
     p('If your first ' + (cohort ? 'cohort week' : 'session') + ' isn’t useful, ask within 7 days and the full amount is refunded.') +
     h('While you wait') +
-    p(`Set up your free <a href="${SITE}/app/" style="color:#14213D">Melius Money</a> plan: your income, bills, debts and spending. It takes about 10 minutes, and it makes our first session far more useful.`) +
-    button(`${SITE}/app/`, 'Open Melius Money') +
+    p(`Set up your free <a href="${SITE}/app/" style="color:#14213D">Payday Planner</a> plan: your income, bills, debts and spending. It takes about 10 minutes, and it makes our first session far more useful.`) +
+    button(`${SITE}/app/`, 'Open Payday Planner') +
     p('Questions before then? Just reply to this email.') +
     p('Talk soon,');
   return {
     subject: cohort ? 'Your Freedom Steps Cohort application is in' : 'Your private coaching application is in',
     html: letter(body, 'Your application is in. Here’s what happens next.'),
-    text: `Hi ${first},\n\nThank you for applying for ${what}. Your application is in, and I'll reply within two business days. You only pay once you've confirmed. Nothing is charged today.\n\nWhile you wait, set up your free Melius Money plan: ${SITE}/app/\n\nObi Oji\nMelius One Consulting\nobi@meliusoneconsulting.com`
+    text: `Hi ${first},\n\nThank you for applying for ${what}. Your application is in, and I'll reply within two business days. You only pay once you've confirmed. Nothing is charged today.\n\nWhile you wait, set up your free Payday Planner plan: ${SITE}/app/\n\nObi Oji\nMelius One Consulting\nobi@meliusoneconsulting.com`
   };
 }
 

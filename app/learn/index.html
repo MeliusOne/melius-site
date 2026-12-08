@@ -202,7 +202,7 @@ main{padding-block:20px calc(110px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/app/" aria-label="Back to Melius Money"><img src="../icon-m1-192.png" alt=""><b>Melius Learn</b></a>
+  <a class="brand" href="/app/" aria-label="Back to Payday Planner"><img src="../icon-m1-192.png" alt=""><b>Melius Learn</b></a>
   <span class="chip flame" id="streak" title="Day streak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5-1.5 5-1.5 8 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.4 2.2-3.2C17.7 11 19 13.4 19 16a7 7 0 0 1-14 0c0-4.6 4.2-7 7-14z"/></svg><span>0</span></span>
   <span class="chip xp" id="xp" title="Melius points" aria-label="Melius points"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>0</span></span>
 </div></header>
@@ -223,7 +223,7 @@ main{padding-block:20px calc(110px + env(safe-area-inset-bottom,0px))}
 <nav class="tabs" aria-label="Sections"><div class="in">
   <button type="button" data-v="path" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M10.3 6.8 8.5 10M8.5 14l1.8 3.2"/></svg>Learn</button>
   <button type="button" data-v="terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Terms</button>
-  <a href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Melius Money</a>
+  <a href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Payday Planner</a>
 </div></nav>
 
 <div class="lesson" id="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lTitle">
@@ -351,14 +351,14 @@ function app(){try{var o=JSON.parse(localStorage.getItem('melius-payday-v1')||'n
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-/* personalised lessons from Melius Money */
+/* personalised lessons from Payday Planner */
 function personal(les){var A=app(),g=A&&A.goal,teach=les.teach.slice(),qs=les.qs.slice();
   if(les.id==='tfsa'&&A&&A.debts){var hi=A.debts.filter(function(d){return +d.b>0&&!/mortgage/i.test(d.n||'')}).sort(function(a,b){return (+b.r||0)-(+a.r||0)});
     if(hi.length)teach.push({h:'Before you invest',b:'<div class="ex you"><b>From your budget</b>You have '+hi.length+' debt'+(hi.length>1?'s':'')+' still to clear, like your '+esc(hi[0].n||'debt')+' at '+(+hi[0].r)+'%. That’s Step 3: clear '+(hi.length>1?'them':'it')+' first, then every freedom dollar goes into these accounts.</div><p>Paying off '+(+hi[0].r)+'% debt is a guaranteed '+(+hi[0].r)+'% return. No fund promises that.</p>'})}
   if(les.me&&g&&+g.need>0&&+g.rate>0){var need=+g.need,y=+g.rate,fn=need*12/(y/100),inv=+g.invested||0;
-    teach.push({h:'Yours, from Melius Money',b:'<div class="ex you"><b>Your plan</b>Your expenses are <b>'+$m(need)+'</b> a month, so free means <b>'+$m(need)+'</b> a month passive. At a '+y+'% yield, your freedom number is <b>'+$m(fn)+'</b>.'+(inv>0?' You have '+$m(inv)+' invested: <b>'+Math.min(100,Math.round(inv/fn*100))+'%</b> of the way.':'')+'</div>'});
-    qs.push({k:'num',q:'Your expenses in Melius Money are '+$m(need)+' a month. At a '+y+'% yield, what is your freedom number?',pre:'$',a:Math.round(fn),tol:Math.max(100,fn*0.01),w:''+$m(need)+' × 12 ÷ '+y+'% = '+$m(fn)+'.'})}
-  else if(les.me)teach.push({h:'Find yours',b:'<p>Add your monthly expenses and your investments in <a href="/app/#goals">Melius Money</a>, and this lesson will use your own numbers next time.</p>'});
+    teach.push({h:'Yours, from Payday Planner',b:'<div class="ex you"><b>Your plan</b>Your expenses are <b>'+$m(need)+'</b> a month, so free means <b>'+$m(need)+'</b> a month passive. At a '+y+'% yield, your freedom number is <b>'+$m(fn)+'</b>.'+(inv>0?' You have '+$m(inv)+' invested: <b>'+Math.min(100,Math.round(inv/fn*100))+'%</b> of the way.':'')+'</div>'});
+    qs.push({k:'num',q:'Your expenses in Payday Planner are '+$m(need)+' a month. At a '+y+'% yield, what is your freedom number?',pre:'$',a:Math.round(fn),tol:Math.max(100,fn*0.01),w:''+$m(need)+' × 12 ÷ '+y+'% = '+$m(fn)+'.'})}
+  else if(les.me)teach.push({h:'Find yours',b:'<p>Add your monthly expenses and your investments in <a href="/app/#goals">Payday Planner</a>, and this lesson will use your own numbers next time.</p>'});
   return {teach:teach,qs:qs}}
 
 /* ---------- path ---------- */

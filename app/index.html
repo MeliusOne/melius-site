@@ -7,11 +7,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-M2SXL2Y84K', { page_title: 'Melius Money app', page_path: '/app/', send_page_view: window.self === window.top });
+  gtag('config', 'G-M2SXL2Y84K', { page_title: 'Payday Planner', page_path: '/app/', send_page_view: window.self === window.top });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Melius Money: make every dollar better. A free app for your spending plan, debt payoff and freedom number, by Melius One Consulting.">
+<meta name="description" content="Payday Planner: make every dollar better. A free tool for your spending plan, debt payoff and freedom number, by Melius One Consulting.">
 <link rel="icon" href="icon-m1-192.png">
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,7 +21,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}/* iPhone zooms into any box under 16px and stays zoomed; keep form text at 16px on phones */
 @media (max-width:760px){input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
-<title>Melius Money</title>
+<title>Payday Planner · Melius Money</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
@@ -200,7 +200,7 @@ textarea{font:inherit;font-size:13px;width:100%;min-height:150px;border:1px soli
   .m-only{display:none}
   .home-link.d-only{display:flex;position:absolute;left:28px;bottom:calc(28px + env(safe-area-inset-bottom,0px));margin:0}
   .tabs-in::after{content:"Make every dollar better\A Dum vivas, fac melius";white-space:pre;position:absolute;top:60px;left:24px;font-size:12px;line-height:1.5;color:var(--muted)}
-  .tabs-in::before{content:"Melius Money";position:absolute;top:30px;left:24px;font-family:var(--display);font-size:22px;font-weight:600;color:var(--ink)}
+  .tabs-in::before{content:"Payday Planner";position:absolute;top:30px;left:24px;font-family:var(--display);font-size:22px;font-weight:600;color:var(--ink)}
   .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;color:var(--muted)}
   .tab:hover{background:var(--band)}
   .tab[aria-selected="true"]{background:var(--gold-soft);color:var(--ink)}
@@ -314,7 +314,7 @@ textarea{font:inherit;font-size:13px;width:100%;min-height:150px;border:1px soli
 <div class="scroller" id="scroller"><div class="app">
   <a class="home-link m-only" href="https://meliusoneconsulting.com/" data-track="app_back_to_site">← Back to Melius One</a>
   <header class="top">
-    <div class="brand"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#14213D"/><circle cx="50" cy="50" r="42" fill="none" stroke="#C9A35E" stroke-width="2"/><text x="44" y="69" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="500" fill="#FFFFFF">M</text><text x="73" y="44" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" font-weight="600" fill="#C9A35E">1</text></svg><span><b>Melius Money</b><small>Make every dollar better</small></span></div>
+    <div class="brand"><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#14213D"/><circle cx="50" cy="50" r="42" fill="none" stroke="#C9A35E" stroke-width="2"/><text x="44" y="69" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="500" fill="#FFFFFF">M</text><text x="73" y="44" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" font-weight="600" fill="#C9A35E">1</text></svg><span><b>Payday Planner</b><small>Make every dollar better</small></span></div>
     <span class="top-tags"><span class="saved" id="savedTag" aria-live="polite"></span><span class="ex" id="exTag">Example household</span></span>
   </header>
 
@@ -796,7 +796,7 @@ function renderGoals(){
      '<div class="field">If it pays each year<div class="chips" data-set="rate">'+[10,15,22].concat([10,15,22].indexOf(+g.rate)<0?[+g.rate]:[]).map(function(r){return '<button class="chip" aria-pressed="'+(+g.rate===r)+'" data-v="'+r+'">'+([10,15,22].indexOf(r)<0?'Your mix '+r+'%':r+'%')+'</button>'}).join('')+'</div><p class="note">Plan with 10%. If you do better, celebrate.</p></div>'+
      '<div class="field">If it grows each year<div class="chips" data-set="growth">'+[8,12,15].map(function(r){return '<button class="chip" aria-pressed="'+(+g.growth===r)+'" data-v="'+r+'">'+r+'%</button>'}).join('')+'</div></div>'+
      '</div><div class="stack" style="gap:12px">'+'<div class="card" data-live="gRes" style="background:var(--band)"><span class="note">With '+money(pushMon())+' of freedom money a month, plus each debt payment as it frees up</span><b style="font-family:var(--display);font-size:30px;font-weight:500">'+(T.goal<=0?'Add your bills and spending plan':sn===6?'You’re there':X.st[6]==null?'Over 50 years':'About '+yrs(X.st[6]))+'</b>'+(X.st[6]?'<span class="note">Around '+monthsOut(X.st[6])+'</span>':'')+'</div>'+calcLink()+'</div></div></div>';
-  if(COACHING)h+='<div class="card wide" id="plusCard"><p class="lbl">Coming soon</p><h2 style="font-family:var(--display);font-size:22px">Melius Money Plus</h2><ul class="note" style="margin:0;padding-left:18px"><li>Your numbers backed up and on every phone</li><li>Share one plan with your partner</li><li>Bank transactions added for you</li>'+(COACHING?'<li>Your coach sees your progress before check-ins</li>':'')+'</ul>'+
+  if(COACHING)h+='<div class="card wide" id="plusCard"><p class="lbl">Coming soon</p><h2 style="font-family:var(--display);font-size:22px">Payday Planner Plus</h2><ul class="note" style="margin:0;padding-left:18px"><li>Your numbers backed up and on every phone</li><li>Share one plan with your partner</li><li>Bank transactions added for you</li>'+(COACHING?'<li>Your coach sees your progress before check-ins</li>':'')+'</ul>'+
      (S.waitlist?'<p class="pill good">You’re on the waitlist</p>':'<form id="wlForm" class="stack" style="gap:8px" novalidate><label class="field">Email<input id="wl-email" type="email" autocomplete="email" placeholder="you@example.com"></label><button class="btn sm" type="submit">Join the waitlist</button><p class="note" id="wl-msg"></p></form>')+
      '<p class="note">We only use your email to tell you when Plus is ready. Your app numbers are never sent.</p></div>';
   if(COACHING)h+='<div class="card cta wide"><b>Want help moving through the steps faster?</b><p class="note">That’s what the coaching is for. <a href="https://meliusoneconsulting.com/#book" target="_blank" rel="noopener" data-track="app_book_click">Book a free 30-minute intro session</a>.</p></div>';
@@ -894,7 +894,7 @@ function renderPlan(){
     S.debts.map(function(b,i){var a=isAtk(b);return '<div class="edit debt'+(AMORT[b.n]?' hasy':'')+'" data-row="debts" data-i="'+i+'"><label class="field f-n">Debt'+(b.custom?'<input data-k="n" value="'+esc(b.n)+'" placeholder="Name your debt">':catSelect(b.n,DEBTS,'n'))+'</label><label class="field f-b">Owing<input data-k="b" type="number" inputmode="decimal" placeholder="0" value="'+nv(b.b)+'"></label><label class="field f-r">Rate %<input data-k="r" type="number" inputmode="decimal" step="0.1" placeholder="0" value="'+nv(b.r)+'"></label>'+(AMORT[b.n]?'<label class="field f-y">Amortization (yrs)<input data-k="y" type="number" inputmode="decimal" step="0.5" min="0.5" placeholder="'+AMORT[b.n]+'" value="'+nv(b.y)+'"></label>':'')+'<label class="field f-m">Minimum'+(autoMin(b)!=null&&isAutoM(b)?' <small class="auto">auto</small>':'')+'<input data-k="m" type="number" inputmode="decimal" placeholder="'+(autoMin({n:b.n,b:1000,r:10,y:b.y})!=null?'auto':'0')+'" value="'+nv(b.m)+'"></label><label class="field f-d">Due day<input data-k="d" type="number" inputmode="numeric" min="1" max="31" value="'+(+b.d||1)+'"></label><label class="field f-a">Plan<select data-k="atk"><option value="1"'+(a?' selected':'')+'>Attack</option><option value="0"'+(a?'':' selected')+'>On schedule</option></select></label><button class="x f-x" aria-label="Remove '+esc(b.n)+'" data-rm="debts" data-i="'+i+'">×</button></div>'}).join('')+
     '</div><button class="btn ghost sm" data-add="debts">+ Add a debt</button></div>';
   P.more='<div class="card"><h2 style="font-family:var(--display);font-size:22px">Check-in summary</h2><p class="note">'+(COACHING?'A one-page snapshot to send your coach before a check-in.':'A one-page snapshot of your plan, to keep or share with your partner.')+'</p><textarea id="sum" readonly aria-label="Check-in summary">'+esc(summary())+'</textarea><button class="btn sm" data-act="copy" data-t="sum">Copy summary</button></div>';
-  P.more+='<div class="card"><h2 style="font-family:var(--display);font-size:22px">Backup</h2><p class="note">Your numbers live only on this device. Copy a backup and keep it in your notes or email.'+(COACHING?' Automatic backup is coming in <button class="chip" style="padding:2px 10px;font-size:13px" data-go="goals">Melius Money Plus</button>.':'')+'</p><div class="chips"><button class="btn ghost sm" data-act="backup">Copy backup</button><button class="btn ghost sm" data-act="restore">Restore</button></div><div id="restoreBox" hidden class="stack" style="gap:8px"><textarea id="restoreTxt" aria-label="Paste your backup here" placeholder="Paste your backup here"></textarea><button class="btn sm" data-act="restore-go">Restore this backup</button><p class="note" id="restoreMsg"></p></div></div>';
+  P.more+='<div class="card"><h2 style="font-family:var(--display);font-size:22px">Backup</h2><p class="note">Your numbers live only on this device. Copy a backup and keep it in your notes or email.'+(COACHING?' Automatic backup is coming in <button class="chip" style="padding:2px 10px;font-size:13px" data-go="goals">Payday Planner Plus</button>.':'')+'</p><div class="chips"><button class="btn ghost sm" data-act="backup">Copy backup</button><button class="btn ghost sm" data-act="restore">Restore</button></div><div id="restoreBox" hidden class="stack" style="gap:8px"><textarea id="restoreTxt" aria-label="Paste your backup here" placeholder="Paste your backup here"></textarea><button class="btn sm" data-act="restore-go">Restore this backup</button><p class="note" id="restoreMsg"></p></div></div>';
   P.more+='<div class="card"><h2 style="font-family:var(--display);font-size:22px">Daily Bible passage</h2><p class="note">A short passage from the Berean Standard Bible on the Today tab, about money, hard work, the love of Christ and the shortness of life.</p><div class="chips" role="group" aria-label="Daily Bible passage"><button class="chip" data-faith="1" aria-pressed="'+faithOn()+'">Show it</button><button class="chip" data-faith="0" aria-pressed="'+!faithOn()+'">Hide it</button></div></div>';
   P.more+='<div class="card"><h2 style="font-family:var(--display);font-size:22px">Start over</h2><div class="chips"><button class="btn danger sm" data-act="ask-fresh">Clear and start fresh</button><button class="btn ghost sm" data-act="ask-example">Load the example</button></div><div id="confirmBox"></div><p class="note">App version '+APPV+'</p></div>';
   var SEC=[['income','Income',inc0],['bills','Bills',S.bills.length>0],['debts','Debts',S.debts.length>0,true],['spending','Spending',(S.plan||[]).length>0],['freedom','Freedom money',(+S.push||0)>0],['more','More',false,true]];
@@ -914,7 +914,7 @@ function summary(){
   var atkTotal=S.debts.filter(isAtk).reduce(function(s,d){return s+(+d.b||0)},0);
   var by={};S.spend.forEach(function(e){var d=parse(e.dt);if(d>=C.P.prev&&d<C.P.next)by[e.c]=(by[e.c]||0)+(+e.a||0)});
   var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).slice(0,3).map(function(c){return c+' '+money(by[c])}).join(', ');
-  return ['Melius Money check-in · '+fd(d0(),{month:'long',day:'numeric',year:'numeric'}),'',
+  return ['Payday Planner check-in · '+fd(d0(),{month:'long',day:'numeric',year:'numeric'}),'',
     'Freedom Step: '+sNo(sn)+SN_OF+' ('+STEPS[sn-1][0]+')',
     'Income: '+S.incomes.filter(function(i){return +i.a>0}).map(function(i){return (i.n||'Income')+' '+money(+i.a)+' '+FREQ[i.freq].toLowerCase()}).join('; ')+' (about '+money(incomeM())+' a month)',
     'This month:',
@@ -1077,7 +1077,7 @@ document.addEventListener('click',function(e){
     case 'copy':track('summary_copied');return copy($(t.dataset.t).value,$(t.dataset.t));
     case 'backup':track('backup_copied');var s=JSON.stringify(S);return copy(s,null);
     case 'restore':$('restoreBox').hidden=!$('restoreBox').hidden;return;
-    case 'restore-go':try{var o=JSON.parse($('restoreTxt').value);if(!o||!(o.pay||o.incomes)||!Array.isArray(o.bills))throw 0;S=o;migrate();save();toast('Backup restored');return show('today')}catch(err){$('restoreMsg').textContent='That doesn’t look like a Melius Money backup. Copy it again and paste the whole thing.';return}
+    case 'restore-go':try{var o=JSON.parse($('restoreTxt').value);if(!o||!(o.pay||o.incomes)||!Array.isArray(o.bills))throw 0;S=o;migrate();save();toast('Backup restored');return show('today')}catch(err){$('restoreMsg').textContent='That doesn’t look like a Payday Planner backup. Copy it again and paste the whole thing.';return}
     case 'ask-fresh':case 'ask-example':var fresh=t.dataset.act==='ask-fresh';
       $('confirmBox').innerHTML='<div class="confirm"><b>'+(fresh?'Clear everything on this device?':'Replace your numbers with the example?')+'</b><span class="note">This can’t be undone. Copy a backup first if you want to keep your numbers.</span><div class="chips"><button class="btn danger sm" data-act="'+(fresh?'do-fresh':'do-example')+'">Yes, '+(fresh?'clear it':'load example')+'</button><button class="btn ghost sm" data-act="cancel">Cancel</button></div></div>';return;
     case 'cancel':$('confirmBox').innerHTML='';return;
