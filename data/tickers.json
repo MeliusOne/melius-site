@@ -388,5 +388,95 @@
   "t": "ZEB",
   "y": "ZEB.TO",
   "f": "Quarterly"
+ },
+ {
+  "t": "ECHI",
+  "y": "ECHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EDHI",
+  "y": "EDHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EUHI",
+  "y": "EUHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EQHI",
+  "y": "EQHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EPHI",
+  "y": "EPHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EGHI",
+  "y": "EGHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "EBHI",
+  "y": "EBHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "USHI",
+  "y": "USHI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "HPYB",
+  "y": "HPYB.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "HPYE",
+  "y": "HPYE.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "PAYB",
+  "y": "PAYB.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "PAYI",
+  "y": "PAYI.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "PAYG",
+  "y": "PAYG.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "PAYU",
+  "y": "PAYU.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "PAYT",
+  "y": "PAYT.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "TECY",
+  "y": "TECY.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "CMCL",
+  "y": "CMCL.TO",
+  "f": "Twice a month"
+ },
+ {
+  "t": "SVCL",
+  "y": "SVCL.TO",
+  "f": "Twice a month"
  }
 ]
