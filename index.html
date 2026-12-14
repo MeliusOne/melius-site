@@ -1567,7 +1567,6 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .ph-btn.ghost{background:transparent;color:var(--pl-ink,#F7F5F0);border:1.5px solid rgba(247,245,240,.45)}
 @media (max-width:900px){.nx-tools{grid-template-columns:1fr}}
 .m1-inst{font:inherit;font-weight:700;color:var(--amber);background:none;border:0;padding:0;cursor:pointer}
-.ic-stat small.ic-sn{display:block;font-size:12px;line-height:1.35;opacity:.75;margin-top:4px;font-weight:400;letter-spacing:0;text-transform:none}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
@@ -3461,9 +3460,9 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     var plist=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts.join('');
     var anyU=st.order.some(function(t){return isUSD(t)&&(+st.sel[t]||0)>0});
     $('icFrom').innerHTML=tot>0?'From <b>'+money(tot)+'</b>'+(anyU?' (in Canadian dollars)':'')+' invested'+(U.dv===24?' · '+money(yr/12)+' a month':'')+(U.mixed?' · '+plist+' fund'+(nf>1?'s':'')+', each paid on its own schedule':'')+'.'+(anyU?' U.S.-dollar amounts converted at US$1 = C$'+fx().toFixed(4)+(meta&&meta.fx&&meta.fx.d?' ('+fdate(meta.fx.d)+')':'')+'.':''):'Add funds and amounts in Your mix to see what they could pay you.';
-    var tiles=tot>0?[['Per month',money(yr/12)],['Per year',money(yr)],['Like a 2-week paycheque of',money(yr/26),'26 a year. Same '+money(yr)+', just split differently.'],['Yield',(yr/tot*100).toFixed(2)+'%']]:[['Per month','–'],['Per year','–'],['Like a 2-week paycheque of','–'],['Yield','–']];
+    var tiles=tot>0?[['Per month',money(yr/12)],['Per year',money(yr)],['Per 2-week paycheque',money(yr/26)],['Yield',(yr/tot*100).toFixed(2)+'%']]:[['Per month','–'],['Per year','–'],['Per 2-week paycheque','–'],['Yield','–']];
     st.sum={tot:Math.round(tot),yr:Math.round(yr),n:st.order.filter(function(t){return (+st.sel[t]||0)>0}).length,ts:Date.now()};save();plan(tot,yr);
-    $('icStats').innerHTML=tiles.map(function(x){return '<div class="ic-stat"><span>'+x[0]+'</span><b>'+x[1]+'</b>'+(x[2]?'<small class="ic-sn">'+x[2]+'</small>':'')+'</div>'}).join('');
+    $('icStats').innerHTML=tiles.map(function(x){return '<div class="ic-stat"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
     var Mk=MK[st.mkt];
     $('icMkt').innerHTML='<span class="ic-pl">Market</span><div class="ic-pseg" role="group" aria-label="Market conditions">'+[['rec','Fund records'],['bull','Bull'],['base','Base'],['bear','Bear']].map(function(x){return '<button type="button" data-mk="'+x[0]+'" aria-pressed="'+(st.mkt===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
       (st.order.some(usL)?'<span class="ic-pl">Account</span><div class="ic-pseg" role="group" aria-label="Account type">'+[['tfsa','TFSA'],['rrsp','RRSP'],['nonreg','Non-registered']].map(function(x){return '<button type="button" data-acct="'+x[0]+'" aria-pressed="'+(st.acct===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>':'')+
