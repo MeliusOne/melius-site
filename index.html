@@ -1567,6 +1567,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .ph-btn.ghost{background:transparent;color:var(--pl-ink,#F7F5F0);border:1.5px solid rgba(247,245,240,.45)}
 @media (max-width:900px){.nx-tools{grid-template-columns:1fr}}
 .m1-inst{font:inherit;font-weight:700;color:var(--amber);background:none;border:0;padding:0;cursor:pointer}
+.ic-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:0}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
@@ -1676,6 +1677,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <a class="nx-tool" href="/app/"><span class="tag">Steps 1–3</span><h3>Payday Planner</h3><p>Close your gap, build your cushion and clear your debt, with your freedom date.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#grow"><span class="tag">Step 4</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#income"><span class="tag">Step 5</span><h3>Income calculator</h3><p>What your funds would pay you, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
+      <a class="nx-tool" href="/planner/"><span class="tag">Steps 4–5</span><h3>Freedom Planner</h3><p>Income and growth funds in one plan: is your spending covered, month after month?</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#funds"><span class="tag">Steps 4–5</span><h3>Fund directory</h3><p>Growth and income ETFs, side by side, with real returns.</p><span class="go">Browse funds →</span></a>
       <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
       <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
@@ -2297,6 +2299,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <a class="nx-tool" href="/app/"><span class="tag">Plan</span><h3>Payday Planner</h3><p>Plan every payday, clear debt and see your freedom date.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#grow"><span class="tag">Grow</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#income"><span class="tag">Income</span><h3>Income calculator</h3><p>What your funds would pay, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
+    <a class="nx-tool" href="/planner/"><span class="tag">Plan</span><h3>Freedom Planner</h3><p>Income and growth funds together, with tax and bad-market tests.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Income and growth ETFs: yields, costs and real returns.</p><span class="go">Browse funds →</span></a>
     <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
     <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
@@ -2462,7 +2465,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 
 <div class="page" id="grow" data-page="grow">
   <section class="fd-head"><div class="wrap stack">
-    <a class="ic-back" href="#tools" data-track="grow_back_to_tools">← All tools</a>
+    <p class="ic-links"><a class="ic-back" href="#tools" data-track="grow_back_to_tools">← All tools</a><a class="ic-back ic-full" href="/planner/?from=grow" data-track="grow_to_planner">See your full plan →</a></p>
     <p class="eyebrow">Growth calculator · Freedom Step 4</p>
     <h1 class="fd-title">How long until you reach your freedom number?</h1>
     <p class="lede">Grow your money in plain, long-running index funds, then switch to income at about 75% of your freedom number. See how many years that could take, and what an extra $250 a month changes.</p>
@@ -2512,7 +2515,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <div class="ic-shell">
       <header class="ic-hd">
         <div>
-          <a class="ic-back" id="icBack" href="#tools" data-track="income_back_to_tools">← All tools</a>
+          <p class="ic-links"><a class="ic-back" id="icBack" href="#tools" data-track="income_back_to_tools">← All tools</a><a class="ic-back ic-full" href="/planner/?from=income" data-track="income_to_planner">See your full plan →</a></p>
           <p class="eyebrow">Income calculator</p>
           <h1 class="ic-title">What would your funds pay you?</h1>
         </div>
@@ -3730,6 +3733,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 (function(){
   var $=function(i){return document.getElementById(i)},log=$('maLog'),opened=false;
   var KB=[
+    {q:'Will my income and growth funds cover my spending?',k:['planner','freedom planner','full plan','both','income and growth','cover my spending','return of capital','roc','non-registered','tax on payouts','bear market','will it last','run out'],a:'<p>The <b>Freedom Planner</b> puts your income funds and growth funds in one month-by-month plan.</p><ul><li>Enter your spending, what you own and any other income (rent, a pension).</li><li>It shows if payouts cover your spending every month, as prices rise.</li><li>Test four markets, including a crash, and see tax for a TFSA, RRSP or non-registered account, with return of capital.</li></ul><p>Free, and your numbers stay on your device.</p>',go:['/planner/','Open the Freedom Planner']},
     {q:'What is a freedom number?',k:['freedom number','freedom','retire','how much do i need','enough'],a:'<p>Your <b>freedom number</b> is how much you need invested for the payouts to cover your monthly expenses.</p><p><b>Monthly expenses × 12 ÷ yield.</b> $5,000 a month at 10% → <b>$600,000</b>. Plan with 10%; if your funds pay more, treat the extra as buffer.</p><p>You grow toward it in <b>Step 4</b>, then start switching to income at about <b>75%</b> of it in <b>Step 5</b>. It’s a moving target: update it every January.</p>',go:['#grow','See how long it could take']},
     {q:'Should I invest for growth or income?',k:['growth or income','income or growth','growth vs income','income vs growth','why not income','why growth first','start with income','covered calls now'],a:'<p>It depends on where you are on the steps:</p><ul><li><b>Step 4, grow your money:</b> plain, low-cost index funds, every payout reinvested. Total growth matters more than monthly payouts when you’re years away.</li><li><b>Step 5, turn it into income:</b> from about 75% of your freedom number, move gradually into income funds such as covered-call ETFs, and build a 6–12 month cash buffer.</li></ul><p>Income funds give up some growth in exchange for payouts, so they fit best when you’re close to living on them.</p>',go:['#grow','Open the growth calculator']},
     {q:'When do I switch to income?',k:['switch','when do i','75%','step 5','turn it into income','move to income','start income'],a:'<p>At about <b>75% of your freedom number</b>. That’s Freedom Step 5.</p><ul><li>Move gradually into income funds over months, not all at once.</li><li>Build a <b>6–12 month cash buffer</b>.</li><li>Live only on what’s safe to withdraw, and keep reinvesting the rest.</li></ul><p>You’re free when the payouts cover your monthly expenses and your buffer is full.</p>',go:['#income','Open the income calculator']},

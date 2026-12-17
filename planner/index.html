@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M2SXL2Y84K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M2SXL2Y84K');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freedom Planner: income and growth in one plan | Melius One</title>
+<meta name="description" content="Free planner: put your income funds and growth funds in one month-by-month plan. See if your spending is covered, compare markets, and estimate tax including return of capital.">
+<link rel="canonical" href="https://meliusoneconsulting.com/planner/">
+<meta property="og:title" content="Freedom Planner: will your money pay your life?">
+<meta property="og:description" content="Income funds and growth funds in one plan. Free, and your numbers stay on your device.">
+<meta property="og:url" content="https://meliusoneconsulting.com/planner/">
+<meta property="og:image" content="https://meliusoneconsulting.com/share-free.jpg?v=5">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Melius Money"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14213D">
+<script src="/pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#E4DFD3;--gold:#9A7536;--goldf:#C9A76B;--goldsoft:#F3EBDA;--good:#2E7D5B;--goodsoft:#E3F2EA;--bad:#A3332A;--badsoft:#F8E3E0;--field:#FBFAF7;--bar:#14213D;--barink:#F4EEE2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+</style>
+</head><body>
+<style>
+.site{border-bottom:1px solid var(--line)}.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600}.brand svg{width:34px;height:34px}
+.site nav a{color:var(--gold);font-weight:700;font-size:15px;text-decoration:none;padding:10px 0}
+.top{padding-block:22px 12px}
+.top h1{font-size:clamp(28px,4vw,40px);line-height:1.08}
+.top p{color:var(--mute);margin:6px 0 0;max-width:64ch;font-size:15px}
+.sum{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bar);color:var(--barink)}
+.sum .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:14px;align-items:center;padding-block:12px}
+.sum .v b{display:block;font-family:Newsreader,Georgia,serif;font-size:clamp(18px,2.3vw,24px);font-weight:500;line-height:1.15}
+.sum .v span,.sum .k span{font-size:12px;opacity:.75}
+.sum .k b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.sum .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#C9A76B}
+.sum .ok .dot{background:#6CC79C}.sum .no .dot{background:#E5776C}
+@media(max-width:760px){.sum .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding-block:10px}.sum .v{grid-column:1/-1}.sum .v span{display:none}.sum .k b{font-size:16px}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:600 15px Manrope,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:12px 14px;cursor:pointer;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--goldf)}
+.pane{padding-block:18px 50px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-size:20px}
+label.f,.lab{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--goldf);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.hint{font-size:13.5px;color:var(--mute);margin:0}
+.hold{display:grid;grid-template-columns:minmax(0,1fr) 128px 40px;gap:8px;align-items:center}
+.hold .tk{font-weight:700}.hold .tk small{display:block;font-weight:500;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.x{border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;border-radius:8px;min-height:40px}
+.x:hover{background:var(--badsoft);color:var(--bad)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.btn{font:700 14px Manrope,sans-serif;border:1px solid var(--goldf);background:transparent;color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn.solid{background:var(--goldf);color:#14213D}
+.other{display:grid;grid-template-columns:minmax(0,1fr) 104px 108px 40px;gap:6px;align-items:center}
+@media(max-width:420px){.other{grid-template-columns:minmax(0,1fr) 90px 40px}.other select{grid-column:1/3}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--goldf);border-color:var(--goldf);color:#14213D}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--goldf);flex:none;margin-top:2px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:500;margin-bottom:6px}
+.verdict{border-radius:16px;padding:18px}
+.verdict.ok{background:var(--goodsoft)}.verdict.no{background:var(--badsoft)}
+.verdict h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.verdict p{margin:0;max-width:72ch}
+.chart{position:relative;height:280px}
+.chart canvas{width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap;z-index:2}
+.tip b{display:block;margin-bottom:2px}
+.flow ul{list-style:none;margin:0;padding:0}
+.flow li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.flow li.t{font-weight:700;border-bottom:0}
+.lbl{font-size:13px;font-weight:700;color:var(--gold)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;color:var(--mute);font-weight:600}
+td.ok{color:var(--good);font-weight:700}td.no{color:var(--bad);font-weight:700}
+tr.pick td{background:var(--goldsoft)}
+tr.sc{cursor:pointer}
+.events{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.taxbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.taxbox{grid-template-columns:1fr 1fr}}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kv div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv span{display:block;font-size:12.5px;color:var(--mute)}.kv b{font-size:18px;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="site"><div class="wrap"><a class="brand" href="/" aria-label="Melius One, home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#14213D"/><circle cx="50" cy="50" r="42" fill="none" stroke="#C9A35E" stroke-width="1.5"/><text x="44" y="69" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="500" fill="#FFFFFF">M</text><text x="73" y="44" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" font-weight="600" fill="#C9A35E">1</text></svg>Melius One</a><nav><a href="/#tools">← All tools</a></nav></div></div>
+<header class="wrap top">
+  <p class="lbl" style="margin:0 0 4px">Freedom Steps 4 and 5</p><h1>Freedom Planner</h1>
+  <p>Income funds and growth funds in one plan. See if your spending is covered every month, how your money grows, and what a bad market or tax would do. Free, and your numbers stay on your device.</p>
+</header>
+
+<div class="sum" aria-live="polite"><div class="wrap" id="sum"></div></div>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-t="plan" aria-selected="true">1. Your plan</button>
+    <button role="tab" data-t="month">2. Monthly and tax</button>
+    <button role="tab" data-t="res">3. Results</button>
+    <button role="tab" data-t="scn">4. Scenarios</button>
+  </nav>
+
+  <section class="pane" id="p-plan">
+    <div class="cols">
+      <div class="card">
+        <h2>What you need</h2>
+        <label class="f">Monthly spending, in today's dollars<input id="spend" type="number" inputmode="decimal" step="100" placeholder="For example 4,000"></label>
+        <div class="row2">
+          <label class="f">Prices rise each year<select id="infl"><option value="0">Ignore inflation</option><option value="2">2%</option><option value="2.5">2.5%</option><option value="3">3%</option><option value="4">4%</option></select></label>
+          <label class="f">Years to plan<select id="yrs"><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+        </div>
+        <h2 style="margin-top:6px">Other money coming in</h2>
+        <p class="hint"><b>Steady</b> income counts toward your spending. A <b>bonus</b> never does: it fills your buffer, then goes to growth.</p>
+        <div id="othList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="btn" id="othAdd" type="button" style="align-self:start">+ Add income</button>
+      </div>
+      <div class="card">
+        <h2>Your money today</h2>
+        <div class="lab">Income funds (Step 5)</div>
+        <div id="incList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="add"><select id="incPick" aria-label="Choose an income fund"></select><button class="btn" id="incAdd" type="button">Add</button></div>
+        <div class="lab" style="margin-top:6px">Growth funds (Step 4)</div>
+        <div id="groList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="add"><select id="groPick" aria-label="Choose a growth fund"></select><button class="btn" id="groAdd" type="button">Add</button></div>
+        <label class="f" style="margin-top:6px">Cash buffer today<input id="cash" type="number" inputmode="decimal" step="1000" placeholder="0"></label>
+        <p class="hint" id="total"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-month" hidden>
+    <div class="cols">
+      <div class="card">
+        <h2>Every month</h2>
+        <div class="row2">
+          <label class="f">Reinvest in income funds<input id="rin" type="number" inputmode="decimal" step="50" placeholder="0"></label>
+          <label class="f">Add to growth funds<input id="gin" type="number" inputmode="decimal" step="50" placeholder="0"></label>
+        </div>
+        <label class="f">Keep a cash buffer of<select id="buf"><option value="0">No buffer</option><option value="3">3 months of spending</option><option value="6">6 months of spending</option><option value="12">12 months of spending</option></select></label>
+        <label class="f">Anything left over goes to<select id="extra"><option value="gro">Growth funds</option><option value="inc">Income funds</option><option value="cash">Stays in cash</option></select></label>
+        <label class="check"><input id="topup" type="checkbox"><span><b>Freedom Steps top-up.</b> Each January, if payouts won't cover the coming year, move up to a quarter of your growth funds into income funds.</span></label>
+        <label class="f">Growth funds earn<select id="grate"><option value="mix">Their own records</option><option value="10">10% a year</option><option value="7">7% a year</option><option value="5">5% a year</option></select></label>
+      </div>
+      <div class="card">
+        <h2>Account and tax</h2>
+        <div class="seg" id="acct"><button type="button" data-v="tfsa">TFSA</button><button type="button" data-v="rrsp">RRSP / RRIF</button><button type="button" data-v="nonreg">Non-registered</button></div>
+        <p class="hint" id="acctHint"></p>
+        <div id="nonreg" style="display:flex;flex-direction:column;gap:12px">
+          <label class="f">Your tax rate on the next dollar of income<select id="rate"><option value="20">About 20%</option><option value="30">About 30%</option><option value="40">About 40%</option><option value="45">About 45%</option><option value="53">About 53% (top Ontario rate)</option></select></label>
+          <div class="row2">
+            <label class="f">Payouts that are return of capital<select id="roc"></select></label>
+            <label class="f">Payouts that are capital gains<select id="cg"></select></label>
+          </div>
+          <p class="hint" id="taxSplit"></p>
+        </div>
+        <label class="f" id="rrspRow">Tax rate when you withdraw<select id="rrate"><option value="20">About 20%</option><option value="30">About 30%</option><option value="40">About 40%</option></select></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-res" hidden>
+    <div id="resEmpty" class="empty" hidden><b>Nothing to show yet</b>Add your spending and at least one fund under “Your plan”.</div>
+    <div id="resBody" style="display:flex;flex-direction:column;gap:16px">
+      <div class="verdict" id="verdict"></div>
+      <div class="card">
+        <div class="seg" id="scnPick"></div>
+        <p class="hint" id="scnHint"></p>
+      </div>
+      <div class="card">
+        <div class="seg" id="chPick"><button type="button" data-v="cover" aria-pressed="true">Income vs spending</button><button type="button" data-v="own">What you own</button></div>
+        <div class="legend" id="lg"></div>
+        <div class="chart"><canvas id="cv" aria-label="Plan chart"></canvas></div>
+        <ul class="events" id="events"></ul>
+      </div>
+      <div class="cols">
+        <div class="card flow"><h2>Your first month</h2><div id="flow"></div></div>
+        <div class="card"><h2>Tax</h2><div class="kv" id="taxKv"></div><p class="note" id="taxNote"></p></div>
+      </div>
+      <div class="card">
+        <button class="btn" id="yrBtn" type="button" style="align-self:start">Show year by year</button>
+        <div class="scroll" id="yrWrap" hidden><table id="tbl"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane" id="p-scn" hidden>
+    <div id="scnEmpty" class="empty" hidden><b>Nothing to compare yet</b>Add your spending and at least one fund under “Your plan”.</div>
+    <div class="card" id="scnBody">
+      <h2>Same plan, four markets</h2>
+      <p class="hint">Tap a row to see it in Results.</p>
+      <div class="scroll"><table id="scnTbl"></table></div>
+      <p class="note">Fund records repeat each income fund's last year: its price change after paying out. Most of these funds have short histories, so treat the bad-market rows as the real test.</p>
+    </div>
+  </section>
+
+  <p class="note" style="padding-bottom:40px">For education, not advice. Yields and returns come from the Melius One fund list, updated every weekday evening (<span id="asof">Dec 16, 2026</span>). Payouts change, and past returns don't promise future ones. Tax is a rough estimate: your T3 slips show the real split of each fund's payouts.</p>
+</div>
+
+<script>
+{
+const DATA={"asof":"Dec 16, 2026","inc":[{"t":"ZWB","n":"BMO Covered Call Canadian Banks ETF","y":7.52,"tr":14.91,"d":6.9,"f":"Monthly","lev":false},{"t":"HMAX","n":"Hamilton Canadian Financials YIELD MAXIMIZER ETF","y":12.67,"tr":11.27,"d":-1.2,"f":"Monthly","lev":false},{"t":"ZWC","n":"BMO Canadian High Dividend Covered Call ETF","y":6.71,"tr":12.42,"d":5.4,"f":"Monthly","lev":false},{"t":"ZWU","n":"BMO Covered Call Utilities ETF","y":7.29,"tr":13.32,"d":5.6,"f":"Monthly","lev":false},{"t":"HHIS","n":"Harvest Diversified High Income Shares ETF","y":34.29,"tr":0.99,"d":-24.8,"f":"Monthly","lev":true},{"t":"HHL","n":"Harvest Healthcare Leaders Income ETF","y":9.74,"tr":6.04,"d":-3.4,"f":"Monthly","lev":false},{"t":"HDIV","n":"Hamilton Enhanced Canadian Covered Call ETF","y":11.06,"tr":13.04,"d":1.8,"f":"Monthly","lev":true},{"t":"UMAX","n":"Hamilton Utilities YIELD MAXIMIZER ETF","y":12.15,"tr":13.04,"d":0.8,"f":"Monthly","lev":false},{"t":"BANK","n":"Evolve Canadian Banks and Lifecos Enhanced Yield Index Fund","y":18.15,"tr":20.09,"d":1.6,"f":"Monthly","lev":true},{"t":"HYLD","n":"Hamilton Enhanced U.S. Covered Call ETF","y":14.39,"tr":5.49,"d":-7.8,"f":"Monthly","lev":true},{"t":"ZWH","n":"BMO US High Dividend Covered Call ETF","y":6.59,"tr":9.4,"d":2.6,"f":"Monthly","lev":false},{"t":"SMAX","n":"Hamilton U.S. Equity YIELD MAXIMIZER ETF","y":11.56,"tr":14.33,"d":2.5,"f":"Monthly","lev":false},{"t":"ZWP","n":"BMO Europe High Dividend Covered Call ETF","y":6.78,"tr":2.93,"d":-3.6,"f":"Monthly","lev":false},{"t":"IMAX","n":"Hamilton International Equity YIELD MAXIMIZER ETF","y":10.48,"tr":null,"d":null,"f":"Monthly","lev":false},{"t":"CMAX","n":"Hamilton Canadian Equity YIELD MAXIMIZER ETF","y":12.3,"tr":null,"d":null,"f":"Monthly","lev":false},{"t":"QMAX","n":"Hamilton Technology YIELD MAXIMIZER ETF","y":12.33,"tr":5.29,"d":-6.3,"f":"Monthly","lev":false},{"t":"HTA","n":"Harvest Tech Leaders Income ETF","y":11.18,"tr":12.5,"d":1.2,"f":"Monthly","lev":false},{"t":"QQCC","n":"Global X NASDAQ-100 Covered Call ETF","y":12.23,"tr":9.29,"d":-2.6,"f":"Monthly","lev":false},{"t":"HBF","n":"Harvest US Equity Leaders Income ETF","y":9.06,"tr":0.23,"d":-8.1,"f":"Monthly","lev":false},{"t":"EMAX","n":"Hamilton Energy YIELD MAXIMIZER ETF","y":11.37,"tr":27.48,"d":14.5,"f":"Monthly","lev":false},{"t":"AMAX","n":"Hamilton Gold Producer YIELD MAXIMIZER ETF","y":12.38,"tr":-11.06,"d":-20.9,"f":"Monthly","lev":false},{"t":"CDAY","n":"Hamilton Enhanced Canadian Equity DayMAX ETF","y":20.28,"tr":19.68,"d":-0.5,"f":"Twice a month","lev":true},{"t":"HUTL","n":"Harvest Utilities Leaders Income ETF","y":8.18,"tr":13.91,"d":5.3,"f":"Monthly","lev":false},{"t":"MSTE","n":"Harvest Strategy Inc. Enhanced High Income Shares ETF","y":73.77,"tr":-62.31,"d":-78.3,"f":"Monthly","lev":true},{"t":"QDAY","n":"Hamilton Enhanced Technology DayMAX ETF","y":21.88,"tr":17.32,"d":-3.7,"f":"Twice a month","lev":true},{"t":"USCC","n":"Global X S&P 500 Covered Call ETF","y":10.45,"tr":9.77,"d":-0.6,"f":"Monthly","lev":false},{"t":"ESPX","n":"Evolve S&P 500 Enhanced Yield Fund","y":11.69,"tr":0.73,"d":-9.8,"f":"Monthly","lev":false},{"t":"SDAY","n":"Hamilton Enhanced U.S. Equity DayMAX ETF","y":18.15,"tr":25.78,"d":6.5,"f":"Twice a month","lev":true},{"t":"BIGY","n":"Evolve US Equity UltraYield ETF","y":37.33,"tr":-21.54,"d":-42.9,"f":"Twice a month","lev":true},{"t":"ZWG","n":"BMO Global High Dividend Covered Call ETF","y":6.55,"tr":10.51,"d":3.7,"f":"Monthly","lev":false},{"t":"ZWK","n":"BMO Covered Call US Banks ETF","y":8.05,"tr":-5.62,"d":-12.7,"f":"Monthly","lev":false},{"t":"HHIC","n":"Harvest Canadian High Income Shares ETF","y":19.56,"tr":9.39,"d":-8.5,"f":"Monthly","lev":true},{"t":"LMAX","n":"Hamilton Healthcare YIELD MAXIMIZER ETF","y":11.98,"tr":14.53,"d":2.3,"f":"Monthly","lev":false},{"t":"HLIF","n":"Harvest Canadian Dividend Leaders Income ETF","y":7.74,"tr":20.26,"d":11.6,"f":"Monthly","lev":false},{"t":"ZWT","n":"BMO Covered Call Technology ETF","y":6.85,"tr":10.84,"d":3.7,"f":"Monthly","lev":false},{"t":"ZWA","n":"BMO Covered Call Dow Jones Industrial Average Hedged to CAD ETF","y":7.09,"tr":-2.78,"d":-9.2,"f":"Monthly","lev":false},{"t":"FMAX","n":"Hamilton U.S. Financials YIELD MAXIMIZER ETF","y":12.85,"tr":-1.05,"d":-12.3,"f":"Monthly","lev":false},{"t":"CNCC","n":"Global X S&P/TSX 60 Covered Call ETF","y":7.07,"tr":11.02,"d":3.7,"f":"Monthly","lev":false},{"t":"RMAX","n":"Hamilton REITs YIELD MAXIMIZER ETF","y":10.76,"tr":8.7,"d":-1.9,"f":"Monthly","lev":false},{"t":"HBND","n":"Hamilton U.S. Bond YIELD MAXIMIZER ETF","y":9.61,"tr":-3.26,"d":-11.7,"f":"Monthly","lev":false},{"t":"SIXY","n":"Evolve Big Six Canadian Banks UltraYield Index ETF","y":26.08,"tr":14.47,"d":-9.2,"f":"Twice a month","lev":true},{"t":"QQQY","n":"Evolve NASDAQ Technology Enhanced Yield Index Fund","y":15.61,"tr":2.42,"d":-11.4,"f":"Monthly","lev":false},{"t":"NXF","n":"CI Energy Giants Covered Call ETF","y":13.62,"tr":26.59,"d":11.4,"f":"Monthly","lev":false},{"t":"CANY","n":"Evolve Canadian Equity UltraYield ETF","y":22.8,"tr":9.13,"d":-11.1,"f":"Twice a month","lev":true},{"t":"EASY","n":"Evolve All-in-One UltraYield ETF","y":32.21,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"TXF.B","n":"CI Tech Giants Covered Call ETF (unhedged units)","y":12.53,"tr":15.12,"d":2.3,"f":"Monthly","lev":false},{"t":"INTY","n":"Evolve International Equity UltraYield ETF","y":35.02,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"BDAY","n":"Hamilton Enhanced Bitcoin DayMAX ETF","y":28.91,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"HONE","n":"Harvest All-In-One High Income Shares ETF","y":23.55,"tr":null,"d":null,"f":"Monthly","lev":true},{"t":"JEPI","n":"JPMorgan Equity Premium Income ETF","y":9.0,"tr":2.73,"d":-5.8,"f":"Monthly","lev":false},{"t":"JEPQ","n":"JPMorgan Nasdaq Equity Premium Income ETF","y":14.56,"tr":2.35,"d":-10.7,"f":"Monthly","lev":false},{"t":"QQQI","n":"NEOS Nasdaq-100 High Income ETF","y":14.75,"tr":1.16,"d":-11.8,"f":"Monthly","lev":false},{"t":"SPYI","n":"NEOS S&P 500 High Income ETF","y":12.88,"tr":3.14,"d":-8.6,"f":"Monthly","lev":false},{"t":"QYLD","n":"Global X NASDAQ 100 Covered Call ETF","y":11.4,"tr":7.43,"d":-3.6,"f":"Monthly","lev":false},{"t":"DIVO","n":"Amplify CWP Enhanced Dividend Income ETF","y":5.02,"tr":1.25,"d":-3.6,"f":"Monthly","lev":false},{"t":"GPIQ","n":"Goldman Sachs Nasdaq-100 Core Premium Income ETF","y":10.85,"tr":5.5,"d":-4.8,"f":"Monthly","lev":false},{"t":"GPIX","n":"Goldman Sachs S&P 500 Core Premium Income ETF","y":8.95,"tr":5.11,"d":-3.5,"f":"Monthly","lev":false},{"t":"XYLD","n":"Global X S&P 500 Covered Call ETF","y":11.69,"tr":5.71,"d":-5.4,"f":"Monthly","lev":false},{"t":"RYLD","n":"Global X Russell 2000 Covered Call ETF","y":11.7,"tr":8.98,"d":-2.4,"f":"Monthly","lev":false},{"t":"ECHI","n":"Ninepoint Enhanced Canadian HighShares ETF","y":18.01,"tr":11.79,"d":-5.3,"f":"Twice a month","lev":true},{"t":"EDHI","n":"Ninepoint Enhanced Aerospace and Defense HighShares ETF","y":15.55,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"EUHI","n":"Ninepoint Enhanced Canadian Utilities HighShares ETF","y":11.81,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"EQHI","n":"Ninepoint Enhanced Global Technology HighShares ETF","y":18.6,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"EPHI","n":"Ninepoint Enhanced Global Commodity Producers HighShares ETF","y":18.44,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"EGHI","n":"Ninepoint Enhanced Global Equity HighShares ETF","y":16.08,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"EBHI","n":"Ninepoint Enhanced U.S. Banks HighShares ETF","y":14.55,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"USHI","n":"Ninepoint Enhanced U.S. Equity HighShares ETF","y":17.24,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"HPYB","n":"Harvest Premium Yield Canadian Bank ETF","y":14.55,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"HPYE","n":"Harvest Premium Yield Enhanced ETF","y":14.93,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"PAYB","n":"Brompton Financials HighPay ETF","y":15.47,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"PAYI","n":"Brompton Utilities & Infrastructure HighPay ETF","y":17.99,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"PAYG","n":"Brompton Global Equity HighPay ETF","y":23.27,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"PAYU","n":"Brompton U.S. Equity HighPay ETF","y":24.3,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"PAYT","n":"Brompton Technology HighPay ETF","y":21.27,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"TECY","n":"Evolve NASDAQ Technology UltraYield ETF","y":22.76,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"CMCL","n":"Global X Enhanced All-In-One Commodity Producers Equity Covered Call ETF","y":19.35,"tr":null,"d":null,"f":"Twice a month","lev":true},{"t":"SVCL","n":"Global X Enhanced Silver Miners Covered Call ETF","y":23.81,"tr":null,"d":null,"f":"Twice a month","lev":true}],"gro":[{"t":"XEQT","n":"iShares Core Equity ETF Portfolio","g":11.6,"l":"5-yr avg","w5":11.26},{"t":"VEQT","n":"Vanguard All-Equity ETF Portfolio","g":11.6,"l":"5-yr avg","w5":9.3},{"t":"XGRO","n":"iShares Core Growth ETF Portfolio","g":9.5,"l":"10-yr avg","w5":-3.6},{"t":"VGRO","n":"Vanguard Growth ETF Portfolio","g":9.2,"l":"5-yr avg","w5":5.63},{"t":"VFV","n":"Vanguard S&P 500 Index ETF","g":14.3,"l":"10-yr avg","w5":8.41},{"t":"ZSP","n":"BMO S&P 500 Index ETF","g":14.3,"l":"10-yr avg","w5":8.4},{"t":"XIC","n":"iShares Core S&P/TSX Capped Composite Index ETF","g":11.4,"l":"10-yr avg","w5":-1.5},{"t":"VCN","n":"Vanguard FTSE Canada All Cap Index ETF","g":11.4,"l":"10-yr avg","w5":0.4},{"t":"XAW","n":"iShares Core MSCI All Country World ex Canada Index ETF","g":11.6,"l":"10-yr avg","w5":4.65},{"t":"XIU","n":"iShares S&P/TSX 60 Index ETF","g":11.7,"l":"10-yr avg","w5":-1.57},{"t":"XQQ","n":"iShares NASDAQ 100 Index ETF (CAD-Hedged)","g":17.2,"l":"10-yr avg","w5":8.63},{"t":"XEF","n":"iShares Core MSCI EAFE IMI Index ETF","g":9.1,"l":"10-yr avg","w5":0.73},{"t":"ZEA","n":"BMO MSCI EAFE Index ETF","g":9.1,"l":"10-yr avg","w5":1.03},{"t":"VIU","n":"Vanguard FTSE Developed All Cap ex North America Index ETF","g":9.3,"l":"10-yr avg","w5":0.45},{"t":"XFN","n":"iShares S&P/TSX Capped Financials Index ETF","g":12.9,"l":"10-yr avg","w5":-3.25},{"t":"CEW","n":"iShares Equal Weight Banc & Lifeco ETF","g":14.2,"l":"10-yr avg","w5":2.8},{"t":"ZEB","n":"BMO Equal Weight Banks Index ETF","g":13.8,"l":"10-yr avg","w5":3.2}]};
+const INC={},GRO={};DATA.inc.forEach(f=>INC[f.t]=f);DATA.gro.forEach(f=>GRO[f.t]=f);
+const KEY='melius-planner';
+const BLANK={spend:0,infl:2.5,yrs:10,inc:[],gro:[],cash:0,oth:[],rin:0,gin:0,buf:6,extra:'gro',topup:true,scn:'flat',grate:'10',acct:'tfsa',rate:30,roc:50,cg:50,rrate:30,tab:'plan',ch:'cover'};
+let S=Object.assign({},BLANK);
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv)S=Object.assign(S,sv)}catch(e){}
+const hot=window.claude&&window.claude.hot;
+try{if(hot&&hot.data&&hot.data.inc)S=Object.assign(S,hot.data);if(hot)hot.snapshot(()=>S)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const money=v=>{const n=Math.round(v);return (n<0?'−$':'$')+Math.abs(n).toLocaleString('en-CA')};
+const kfmt=v=>{const a=Math.abs(v);return a>=1e6?'$'+(v/1e6).toFixed(2)+'M':a>=1e4?'$'+Math.round(v/1e3)+'k':money(v)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const SCN={rec:['Fund records','Each income fund repeats its last year: its price change after paying out.'],flat:['Prices hold steady','Unit prices stay flat; payouts stay at today’s yields.'],slide:['Slide 3% a year','Unit prices fall 3% a year, so payouts shrink with them.'],crash:['Crash in year 1','A 2008-style drop in month 1: payouts cut by a quarter for two years, prices back where they started by year 5.']};
+const ready=()=>S.spend>0&&(S.inc.some(h=>+h.a>0)||S.gro.some(h=>+h.a>0));
+
+function run(scn){
+  const M=S.yrs*12,infl=S.infl/100,rate=S.rate/100;
+  const drift=f=>{if(scn==='flat'||scn==='crash')return 0;if(scn==='slide')return -3;return f.d==null?0:clamp(f.d,-25,8)};
+  const gr=t=>S.grate!=='mix'?+S.grate:(GRO[t]?GRO[t].g:8);
+  const inc=S.inc.filter(h=>INC[h.t]&&+h.a>0).map(h=>({v:+h.a,y:INC[h.t].y/100,d:drift(INC[h.t])/100}));
+  const gro=S.gro.filter(h=>+h.a>0).map(h=>({v:+h.a,g:gr(h.t)/100}));
+  let cash=+S.cash||0,acbI=inc.reduce((s,h)=>s+h.v,0),acbG=gro.reduce((s,h)=>s+h.v,0);
+  const oth=S.oth.map(o=>({a:+o.a||0,k:o.k,fade:(+o.fade||0)/100}));
+  const iv=()=>inc.reduce((s,h)=>s+h.v,0),gv=()=>gro.reduce((s,h)=>s+h.v,0);
+  const addInc=x=>{if(!inc.length){cash+=x;return}const t=iv();inc.forEach(h=>h.v+=t>0?x*h.v/t:x/inc.length);acbI+=x};
+  const addGro=x=>{if(!gro.length){cash+=x;return}const t=gv();gro.forEach(h=>h.v+=t>0?x*h.v/t:x/gro.length);acbG+=x};
+  const take=(arr,x,isInc)=>{const t=arr.reduce((s,h)=>s+h.v,0);const got=Math.min(x,t);if(t>0){arr.forEach(h=>h.v-=got*h.v/t);if(isInc){const a=acbI*got/t;gain+=(got-a);acbI-=a}else{const a=acbG*got/t;gain+=(got-a);acbG-=a}}return got};
+  let gain=0,taxPaid=0,short=0,firstShort=0,sold=0,moved=0,cut=1,first=null;
+  const rows=[],series=[],ev=[];
+  if(scn==='crash'){inc.forEach(h=>h.v*=0.7);gro.forEach(h=>h.v*=0.65);cut=0.75;ev.push('Month 1: markets fall. Income funds drop 30% and cut payouts by a quarter for two years; growth funds drop 35%.')}
+  const taxOn=(pay)=>{ // returns tax this month on income-fund payouts
+    if(S.acct==='tfsa')return 0;
+    if(S.acct==='rrsp')return pay*S.rrate/100;
+    const roc=pay*S.roc/100,cg=pay*S.cg/100,other=Math.max(0,pay-roc-cg);
+    let rocTaxed=0;if(roc>acbI){rocTaxed=roc-acbI;acbI=0}else acbI-=roc;
+    return (cg+rocTaxed)*0.5*rate+other*rate;
+  };
+  for(let m=1;m<=M;m++){
+    if(scn==='crash'&&m===25){cut=1;ev.push('Year 3: payouts return to normal rates.')}
+    let pay=0;inc.forEach(h=>{pay+=h.v*h.y/12*cut;let d=h.d;if(scn==='crash'&&m>12&&m<=60)d=0.074;h.v*=Math.pow(1+d,1/12)});
+    gro.forEach(h=>{let g=h.g;if(scn==='crash'&&m<=24)g=Math.max(g,0.12);h.v*=Math.pow(1+g,1/12)});
+    const tx=taxOn(pay);taxPaid+=tx;const net=pay-tx;
+    let steady=0,bonus=0;oth.forEach(o=>{const v=o.a*Math.pow(1-o.fade,(m-1)/12);if(o.k==='steady')steady+=v;else bonus+=v});
+    const need=S.spend*Math.pow(1+infl,(m-1)/12),core=net+steady,ok=core>=need-0.5;
+    let pool=core+bonus-need;
+    const r=Math.min(+S.rin||0,Math.max(0,pool));addInc(r);pool-=r;
+    const gi=Math.min(+S.gin||0,Math.max(0,pool));addGro(gi);pool-=gi;
+    if(pool>=0){const tc=Math.min(pool,Math.max(0,S.buf*need-cash));cash+=tc;pool-=tc;if(pool>0){S.extra==='inc'?addInc(pool):S.extra==='gro'?addGro(pool):(cash+=pool)}}
+    else{let g=-pool;const c=Math.min(cash,g);cash-=c;g-=c;if(g>0){const a=take(gro,g,false);sold+=a;g-=a}if(g>0){const b=take(inc,g,true);sold+=b;g-=b}}
+    if(!ok){short++;if(!firstShort)firstShort=m}
+    if(S.topup&&m%12===0&&m<M&&iv()+gv()>0){
+      const t=iv(),ay=t>0?inc.reduce((s,h)=>s+h.v*h.y,0)/t:(INC[(S.inc[0]||{}).t]||{y:15}).y/100,wd=t>0?inc.reduce((s,h)=>s+h.v*h.d,0)/t:0;
+      const nextNeed=S.spend*Math.pow(1+infl,m/12)*(1+infl),netY=ay*cut*(1-(S.acct==='tfsa'?0:S.acct==='rrsp'?S.rrate/100:0.25*rate));
+      let st=0;oth.forEach(o=>{if(o.k==='steady')st+=o.a});
+      const gapM=nextNeed-(t*netY/12*(1+Math.min(0,wd))+st);
+      if(gapM>0&&gv()>0&&netY>0&&S.inc.length){const mv=Math.min(gv()*0.25,gapM*12/netY);take(gro,mv,false);addInc(mv);moved+=mv;if(ev.length<8)ev.push('Year '+(m/12+1)+': top-up moves '+kfmt(mv)+' from growth to income funds.')}
+    }
+    if(m===1)first={pay,tx,net,steady,bonus,need,r,gi};
+    series.push({m,core,need,inc:iv(),gro:gv(),cash});
+    if(m%12===0)rows.push({y:m/12,net,core,need,inc:iv(),gro:gv(),cash,ok});
+  }
+  const end=series[series.length-1];
+  let deferred=0;
+  if(S.acct==='nonreg'){deferred=(Math.max(0,end.inc-acbI)+Math.max(0,end.gro-acbG))*0.5*rate}
+  else if(S.acct==='rrsp'){deferred=(end.inc+end.gro)*S.rrate/100}
+  const gainTax=S.acct==='nonreg'?Math.max(0,gain)*0.5*rate:0;
+  return {rows,series,ev,short,firstShort,sold,moved,first,end,taxPaid:taxPaid+gainTax,deferred,acbI};
+}
+
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function hexA(h,a){h=h.replace('#','');const n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function chart(sets,stacked,pts){
+  const cv=$('cv'),box=cv.parentNode,W=box.clientWidth,H=box.clientHeight,dpr=window.devicePixelRatio||1;
+  if(!W)return;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  const ink=css('--mute'),line=css('--line'),n=sets[0].data.length,L=54,R=22,T=10,B=26,pw=W-L-R,ph=H-T-B;
+  const tops=sets.map(s=>s.data.slice());if(stacked)for(let k=1;k<tops.length;k++)for(let i=0;i<n;i++)tops[k][i]+=tops[k-1][i];
+  let mx=1;tops.forEach(a=>a.forEach(v=>{if(v>mx)mx=v}));
+  let step=Math.pow(10,Math.floor(Math.log10(mx/4)));[1,2,2.5,5,10].some(m=>{if(mx/(step*m)<=5){step*=m;return true}});
+  const ymax=Math.ceil(mx/step)*step,X=i=>L+pw*(n<2?0:i/(n-1)),Y=v=>T+ph*(1-v/ymax);
+  c.font='12px Manrope,sans-serif';c.fillStyle=ink;c.strokeStyle=line;c.lineWidth=1;c.textAlign='right';c.textBaseline='middle';
+  for(let v=0;v<=ymax+1e-6;v+=step){const y=Math.round(Y(v))+.5;c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillText(kfmt(v),L-8,y)}
+  c.textAlign='center';c.textBaseline='top';const yrs=Math.round(n/12);let ev=Math.max(1,Math.ceil(yrs*44/pw));if(ev>2&&ev<5)ev=5;else if(ev>5)ev=10;
+  for(let y=ev;y<=yrs;y+=ev)c.fillText('Yr '+y,X(y*12-1),H-B+8);
+  sets.forEach((s,k)=>{
+    if(stacked){c.beginPath();for(let i=0;i<n;i++){i?c.lineTo(X(i),Y(tops[k][i])):c.moveTo(X(i),Y(tops[k][i]))}for(let j=n-1;j>=0;j--)c.lineTo(X(j),Y(k?tops[k-1][j]:0));c.closePath();c.fillStyle=hexA(s.color,.35);c.fill()}
+    c.beginPath();for(let i=0;i<n;i++){i?c.lineTo(X(i),Y(tops[k][i])):c.moveTo(X(i),Y(tops[k][i]))}c.setLineDash(s.dash||[]);c.lineWidth=s.w||2;c.strokeStyle=s.color;c.stroke();c.setLineDash([])});
+  $('lg').innerHTML=sets.map(s=>'<span><i style="background:'+s.color+'"></i>'+s.label+'</span>').join('');
+  let tip=box.querySelector('.tip');if(!tip){tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip)}
+  const show=e=>{const r=cv.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left,i=Math.round((px-L)/pw*(n-1));if(i<0||i>=n){tip.hidden=true;return}
+    const m=pts[i].m;tip.innerHTML='<b>Year '+Math.ceil(m/12)+', month '+(((m-1)%12)+1)+'</b>'+sets.map(s=>'<div>'+s.label+': '+money(s.data[i])+'</div>').join('');
+    tip.hidden=false;let tx=X(i)+12;if(tx+tip.offsetWidth>W)tx=X(i)-tip.offsetWidth-12;tip.style.left=Math.max(0,tx)+'px';tip.style.top='8px'};
+  cv.onmousemove=show;cv.ontouchstart=show;cv.ontouchmove=show;cv.onmouseleave=()=>tip.hidden=true;
+}
+
+let R=null;
+function drawChart(){
+  if(!R||S.tab!=='res')return;
+  const gold=css('--goldf'),bad=css('--bad'),good=css('--good'),navy='#5B7DB8';
+  if(S.ch==='own')chart([{label:'Income funds',color:gold,data:R.series.map(p=>p.inc)},{label:'Growth funds',color:navy,data:R.series.map(p=>p.gro)},{label:'Cash buffer',color:good,data:R.series.map(p=>p.cash)}],true,R.series);
+  else chart([{label:'Income you can count on',color:gold,w:2.5,data:R.series.map(p=>p.core)},{label:'Spending',color:bad,dash:[6,4],data:R.series.map(p=>p.need)}],false,R.series);
+  [...$('chPick').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ch));
+}
+
+function render(){
+  save();
+  const ok=ready();
+  const startInc=S.inc.reduce((s,h)=>s+(+h.a||0),0),startGro=S.gro.reduce((s,h)=>s+(+h.a||0),0),start=startInc+startGro+(+S.cash||0);
+  $('total').innerHTML=start?'Total today: <b>'+money(start)+'</b>':'';
+  if(!ok){
+    $('sum').innerHTML='<div class="v"><b><span class="dot"></span>Start with your spending and one fund</b><span>Your answer shows here as you type.</span></div><div class="k"><span>Spending</span><b>'+(S.spend?money(S.spend):'–')+'</b></div><div class="k"><span>Invested</span><b>'+(start?kfmt(start):'–')+'</b></div><div class="k"><span>Years</span><b>'+S.yrs+'</b></div>';
+    $('resEmpty').hidden=false;$('resBody').hidden=true;$('scnEmpty').hidden=false;$('scnBody').hidden=true;R=null;return;
+  }
+  $('resEmpty').hidden=true;$('resBody').hidden=false;$('scnEmpty').hidden=true;$('scnBody').hidden=false;
+  R=run(S.scn);const f=R.first,e=R.end,cov=R.short===0,endTot=e.inc+e.gro+e.cash;
+  $('sum').innerHTML='<div class="v '+(cov?'ok':'no')+'"><b><span class="dot"></span>'+(cov?'Covered all '+S.yrs+' years':'Short in '+R.short+' of '+S.yrs*12+' months')+'</b><span>'+SCN[S.scn][0]+(S.acct!=='tfsa'?' · after tax':'')+'</span></div>'+
+    '<div class="k"><span>Payouts now</span><b>'+money(f.net)+'/mo</b></div><div class="k"><span>In year '+S.yrs+'</span><b>'+money(R.rows[R.rows.length-1].net)+'/mo</b></div><div class="k"><span>You end with</span><b>'+kfmt(endTot)+'</b></div>';
+  const v=$('verdict');v.className='verdict '+(cov?'ok':'no');
+  v.innerHTML='<h2>'+(cov?'Your '+money(S.spend)+' a month is covered for all '+S.yrs+' years.':'Spending isn’t covered in '+R.short+' of '+S.yrs*12+' months.')+'</h2><p>'+
+    (cov?'Payouts'+(S.acct!=='tfsa'?' after tax':'')+' plus steady income cover every month, even as spending rises to '+money(e.need)+' by year '+S.yrs+'.':'Income first falls short in year '+Math.ceil(R.firstShort/12)+'. '+(R.sold>0?'To pay the bills, the plan sells '+kfmt(R.sold)+' of investments.':'Your buffer and bonus income fill the gap.'))+
+    ' You start with '+kfmt(start)+' and end with <b>'+kfmt(endTot)+'</b>.'+(R.moved>0?' Top-ups moved '+kfmt(R.moved)+' from growth to income.':'')+'</p>';
+  $('scnPick').innerHTML=Object.keys(SCN).map(k=>'<button type="button" data-v="'+k+'" aria-pressed="'+(k===S.scn)+'">'+SCN[k][0]+'</button>').join('');
+  $('scnHint').textContent=SCN[S.scn][1];
+  $('events').innerHTML=R.ev.map(x=>'<li>'+x+'</li>').join('');
+  const inL=[['Income fund payouts',f.pay]];if(f.tx>0)inL.push(['Tax on payouts',-f.tx]);S.oth.forEach(o=>{if(+o.a)inL.push([esc(o.n||'Other')+(o.k==='bonus'?' (bonus)':''),+o.a])});
+  const inT=inL.reduce((s,x)=>s+x[1],0),outL=[['Spending',f.need],['Reinvest in income funds',f.r],['Add to growth funds',f.gi]],outT=outL.reduce((s,x)=>s+x[1],0);
+  $('flow').innerHTML='<div class="lbl">Coming in</div><ul>'+inL.map(x=>'<li><span>'+x[0]+'</span><b>'+money(x[1])+'</b></li>').join('')+'<li class="t"><span>Total</span><span>'+money(inT)+'</span></li></ul><div class="lbl" style="margin-top:10px">Going out</div><ul>'+outL.map(x=>'<li><span>'+x[0]+'</span><b>'+money(x[1])+'</b></li>').join('')+'<li class="t"><span>'+(inT-outT>=0?'Left over':'Short')+'</span><span>'+money(inT-outT)+'</span></li></ul>';
+  const acctN={tfsa:'TFSA',rrsp:'RRSP / RRIF',nonreg:'Non-registered'}[S.acct];
+  $('taxKv').innerHTML='<div><span>Account</span><b>'+acctN+'</b></div><div><span>Tax paid, '+S.yrs+' yrs</span><b>'+kfmt(R.taxPaid)+'</b></div><div><span>Owed if you sold at the end</span><b>'+kfmt(R.deferred)+'</b></div>';
+  $('taxNote').textContent=S.acct==='tfsa'?'No tax on payouts or growth in a TFSA.':S.acct==='rrsp'?'Payouts you withdraw are taxed as income. What stays inside is taxed when it comes out.':'Return of capital isn’t taxed now; it lowers your cost base (now '+kfmt(Math.max(0,R.acbI))+' on the income funds), which raises the gain when you sell. Capital gains are half taxed.';
+  $('tbl').innerHTML='<thead><tr><th>Year</th><th>Payouts/mo</th><th>Count on</th><th>Spending/mo</th><th>Covered</th><th>Income funds</th><th>Growth funds</th><th>Cash</th><th>Total</th></tr></thead><tbody>'+
+    R.rows.map(r=>'<tr><td>'+r.y+'</td><td>'+money(r.net)+'</td><td>'+money(r.core)+'</td><td>'+money(r.need)+'</td><td class="'+(r.ok?'ok':'no')+'">'+(r.ok?'Yes':'No')+'</td><td>'+kfmt(r.inc)+'</td><td>'+kfmt(r.gro)+'</td><td>'+kfmt(r.cash)+'</td><td>'+kfmt(r.inc+r.gro+r.cash)+'</td></tr>').join('')+'</tbody>';
+  if(S.tab==='scn'){
+    $('scnTbl').innerHTML='<thead><tr><th>Market</th><th>Covered</th><th>Payouts now</th><th>In year '+S.yrs+'</th><th>Investments sold</th><th>You end with</th></tr></thead><tbody>'+
+      Object.keys(SCN).map(k=>{const r=k===S.scn?R:run(k),en=r.end;return '<tr class="sc'+(k===S.scn?' pick':'')+'" data-v="'+k+'" tabindex="0"><td>'+SCN[k][0]+'</td><td class="'+(r.short?'no':'ok')+'">'+(r.short?r.short+' months short':'Every month')+'</td><td>'+money(r.first.net)+'</td><td>'+money(r.rows[r.rows.length-1].net)+'</td><td>'+(r.sold?kfmt(r.sold):'–')+'</td><td>'+kfmt(en.inc+en.gro+en.cash)+'</td></tr>'}).join('')+'</tbody>';
+  }
+  drawChart();
+}
+
+function opts(sel,vals,cur,fmt){$(sel).innerHTML=vals.map(v=>'<option value="'+v+'"'+(+cur===v?' selected':'')+'>'+fmt(v)+'</option>').join('')}
+function lists(){
+  $('incList').innerHTML=S.inc.map((h,i)=>{const f=INC[h.t]||{};return '<div class="hold"><div class="tk">'+h.t+' <span class="hint" style="display:inline">'+(f.y?f.y.toFixed(1)+'%':'')+'</span><small>'+esc(f.n||'')+'</small></div><input type="number" inputmode="decimal" step="1000" id="inc-'+h.t+'" data-l="inc" data-i="'+i+'" value="'+(h.a||'')+'" placeholder="Amount" aria-label="'+h.t+' amount"><button class="x" type="button" data-rm="inc" data-i="'+i+'" aria-label="Remove '+h.t+'">×</button></div>'}).join('')||'<p class="hint">None yet. Pick one below.</p>';
+  $('groList').innerHTML=S.gro.map((h,i)=>{const f=GRO[h.t]||{};return '<div class="hold"><div class="tk">'+h.t+' <span class="hint" style="display:inline">'+(f.g!=null?f.g.toFixed(1)+'%/yr':'')+'</span><small>'+esc(f.n||'')+'</small></div><input type="number" inputmode="decimal" step="1000" id="gro-'+h.t+'" data-l="gro" data-i="'+i+'" value="'+(h.a||'')+'" placeholder="Amount" aria-label="'+h.t+' amount"><button class="x" type="button" data-rm="gro" data-i="'+i+'" aria-label="Remove '+h.t+'">×</button></div>'}).join('')||'<p class="hint">None yet. Pick one below.</p>';
+  $('othList').innerHTML=S.oth.map((o,i)=>'<div class="other"><input id="oth-n-'+i+'" data-o="n" data-i="'+i+'" value="'+esc(o.n)+'" placeholder="Source" aria-label="Source"><input id="oth-a-'+i+'" type="number" inputmode="decimal" step="100" data-o="a" data-i="'+i+'" value="'+(o.a||'')+'" placeholder="$/mo" aria-label="Monthly amount"><select data-o="k" data-i="'+i+'" aria-label="Type"><option value="steady"'+(o.k==='steady'?' selected':'')+'>Steady</option><option value="bonus"'+(o.k==='bonus'?' selected':'')+'>Bonus</option></select><button class="x" type="button" data-rm="oth" data-i="'+i+'" aria-label="Remove">×</button></div>'+
+    (o.k==='bonus'?'<label class="f" style="flex-direction:row;align-items:center;gap:8px">Shrinks each year by<select data-o="fade" data-i="'+i+'" style="width:auto">'+[0,10,25,50,75].map(p=>'<option value="'+p+'"'+(+o.fade===p?' selected':'')+'>'+p+'%</option>').join('')+'</select></label>':'')).join('')||'<p class="hint">Rent, a pension, side income… or nothing.</p>';
+  const ui={};S.inc.forEach(h=>ui[h.t]=1);
+  $('incPick').innerHTML='<option value="">Choose an income fund…</option>'+DATA.inc.filter(f=>!ui[f.t]).sort((a,b)=>a.t<b.t?-1:1).map(f=>'<option value="'+f.t+'">'+f.t+' · '+f.y.toFixed(1)+'% · '+esc(f.n)+'</option>').join('');
+  const ug={};S.gro.forEach(h=>ug[h.t]=1);
+  $('groPick').innerHTML='<option value="">Choose a growth fund…</option>'+DATA.gro.filter(f=>!ug[f.t]).map(f=>'<option value="'+f.t+'">'+f.t+' · '+f.g.toFixed(1)+'%/yr · '+esc(f.n)+'</option>').join('');
+}
+function acctUI(){
+  [...$('acct').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.acct));
+  $('nonreg').hidden=S.acct!=='nonreg';$('rrspRow').hidden=S.acct!=='rrsp';
+  $('acctHint').textContent={tfsa:'No tax on payouts or growth.',rrsp:'Withdrawals are taxed as income.',nonreg:'Payouts are taxed by type. Check each fund’s T3 slip for the real split.'}[S.acct];
+  opts('roc',[0,25,50,75,100],S.roc,v=>v+'%');opts('cg',[0,25,50,75,100].filter(v=>v<=100-S.roc),Math.min(S.cg,100-S.roc),v=>v+'%');
+  const other=Math.max(0,100-S.roc-Math.min(S.cg,100-S.roc));
+  $('taxSplit').textContent=other?'The other '+other+'% is taxed like regular income.':'Nothing taxed like regular income.';
+}
+function tab(t){S.tab=t;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['plan','month','res','scn'].forEach(k=>$('p-'+k).hidden=k!==t);render()}
+
+$('spend').value=S.spend||'';$('infl').value=String(S.infl);$('yrs').value=String(S.yrs);$('cash').value=S.cash||'';$('rin').value=S.rin||'';$('gin').value=S.gin||'';$('buf').value=String(S.buf);$('extra').value=S.extra;$('topup').checked=!!S.topup;$('grate').value=String(S.grate);$('rate').value=String(S.rate);$('rrate').value=String(S.rrate);
+[['spend',1],['infl',1],['yrs',1],['cash',1],['rin',1],['gin',1],['buf',1],['extra',0],['grate',0],['rate',1],['rrate',1]].forEach(([k,n])=>$(k).addEventListener('input',e=>{S[k]=n?(+e.target.value||0):e.target.value;render()}));
+$('roc').addEventListener('input',e=>{S.roc=+e.target.value;S.cg=Math.min(S.cg,100-S.roc);acctUI();render()});
+$('cg').addEventListener('input',e=>{S.cg=+e.target.value;acctUI();render()});
+$('topup').addEventListener('change',e=>{S.topup=e.target.checked;render()});
+$('acct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.acct=b.dataset.v;acctUI();render()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('scnPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.scn=b.dataset.v;render()});
+$('chPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ch=b.dataset.v;drawChart()});
+$('yrBtn').addEventListener('click',()=>{const w=$('yrWrap');w.hidden=!w.hidden;$('yrBtn').textContent=w.hidden?'Show year by year':'Hide year by year'});
+const pickScn=e=>{const tr=e.target.closest('tr.sc');if(!tr)return;S.scn=tr.dataset.v;tab('res')};
+$('scnTbl').addEventListener('click',pickScn);$('scnTbl').addEventListener('keydown',e=>{if(e.key==='Enter')pickScn(e)});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.l){S[t.dataset.l][+t.dataset.i].a=+t.value||0;render()}
+  if(t.dataset.o){const o=S.oth[+t.dataset.i],k=t.dataset.o;o[k]=(k==='a'||k==='fade')?(+t.value||0):t.value;if(k==='k'){if(t.value==='steady')o.fade=0;lists()}render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S[b.dataset.rm].splice(+b.dataset.i,1);lists();render()});
+$('incAdd').addEventListener('click',()=>{const t=$('incPick').value;if(!t)return;S.inc.push({t,a:0});lists();render();const el=$('inc-'+t);if(el)el.focus()});
+$('groAdd').addEventListener('click',()=>{const t=$('groPick').value;if(!t)return;S.gro.push({t,a:0});lists();render();const el=$('gro-'+t);if(el)el.focus()});
+$('othAdd').addEventListener('click',()=>{S.oth.push({n:'',a:0,k:'steady',fade:0});lists();render();const el=$('oth-n-'+(S.oth.length-1));if(el)el.focus()});
+addEventListener('resize',drawChart);
+const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',drawChart);
+new MutationObserver(drawChart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+function recG(r){if(!r)return null;if(r.y10!=null)return [r.y10,'10-yr avg'];if(r.y5!=null)return [r.y5,'5-yr avg'];if(r.si!=null&&r.start&&(Date.now()-Date.parse(r.start))>3*365.25*864e5)return [r.si,'since launch'];return null}
+fetch('/data/funds-live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.funds)return;
+  DATA.inc.forEach(f=>{const L=j.funds[f.t];if(!L)return;if(L.y)f.y=+L.y;const tr=L.r&&L.r.y1;if(tr!=null&&f.y)f.d=Math.round(((1+tr/100)/(1+f.y/100)-1)*1000)/10});
+  DATA.gro.forEach(f=>{const L=j.funds[f.t];const g=recG(L&&L.r);if(g){f.g=Math.round(g[0]*10)/10;f.l=g[1]}});
+  const ts=j.asOf;if(ts){const dd=new Date(ts);if(!isNaN(dd))$('asof').textContent=dd.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}
+  lists();render()}).catch(()=>{});
+(function(){const q=new URLSearchParams(location.search).get('from');if(!q)return;
+  try{
+    if(q==='income'){const o=JSON.parse(localStorage.getItem('melius-income-v2')||'null');if(o&&o.sel){const inc=Object.keys(o.sel).filter(t=>INC[t]&&+o.sel[t]>0).map(t=>({t,a:Math.round(+o.sel[t])}));if(inc.length)S.inc=inc}}
+    if(q==='grow'){const o=JSON.parse(localStorage.getItem('melius-grow')||'null');if(o){const st=+o.gcStart||0,mix=(o.mix||[]).filter(m=>GRO[m.t]&&+m.p>0);const tp=mix.reduce((s,m)=>s+(+m.p),0);
+      if(st>0)S.gro=mix.length?mix.map(m=>({t:m.t,a:Math.round(st*(+m.p)/tp)})):[{t:'XEQT',a:st}];if(+o.gcAdd>0)S.gin=+o.gcAdd;if(!S.spend&&+o.gcSpend>0)S.spend=+o.gcSpend}}
+  }catch(e){}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  $('spend').value=S.spend||'';$('gin').value=S.gin||'';
+})();
+lists();acctUI();tab(S.tab||'plan');
+}
+</script>
+</body></html>
