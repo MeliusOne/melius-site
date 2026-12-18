@@ -2547,6 +2547,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
         <p class="mk-say" id="mkSay" aria-live="polite"></p>
         <div class="mk-stats" id="mkStats"></div>
         <p class="gc-note" id="mkSrc"></p>
+        <p class="gc-note"><a id="mkLink" href="/markets/#sp">Open this on its own page to share it →</a></p>
       </div>
       <p class="tool-note"><b>For education only.</b> Not investment advice. Past returns are not a promise of future returns, and no fund can guarantee growth. Read each fund’s ETF Facts before you invest. <a href="#funds">See these funds in the fund directory →</a></p>
     </div>
@@ -3879,7 +3880,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     if(mkPick==null){s.innerHTML='Even with crashes, the market rose in most years. Down years were usually followed by strong ones.';return}
     var y=mkPick,v=(y===thisYear&&D[y]==null)?ytd:D[y],n=D[y+1];
     s.innerHTML='<b>'+y+(y===thisYear?' so far':'')+': '+pct(v)+'.</b> '+(NOTE[y]&&v<0?esc(NOTE[y])+' ':NOTE2[y]&&v<0?esc(NOTE2[y])+' ':'')+(n!=null?'The next year: <b>'+pct(n)+'</b>.':(y+1===thisYear&&ytd!=null?thisYear+' so far: <b>'+pct(ytd)+'</b>.':''))}
-  document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#mkSeg button');if(!s)return;mkM=s.dataset.m;mkPick=null;[].forEach.call($('mkSeg').children,function(x){x.setAttribute('aria-pressed',x===s)});mkRender()});
+  document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#mkSeg button');if(!s)return;mkM=s.dataset.m;mkPick=null;var ml=$('mkLink');if(ml)ml.href='/markets/#'+({sp:'sp',ndx:'nasdaq',tsx:'tsx',intl:'international'})[mkM];[].forEach.call($('mkSeg').children,function(x){x.setAttribute('aria-pressed',x===s)});mkRender()});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#mkGrid button');if(!b)return;var y=+b.dataset.y;mkPick=(mkPick===y?null:y);mkRender()});
 
   /* ---------- Income funds in bad years ---------- */
