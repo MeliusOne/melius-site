@@ -1601,6 +1601,12 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .ib-tbl td.c.part{opacity:.75}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mk-grid button{background:#173528;color:#7FD3A8} :root:not([data-theme="light"]) .mk-grid button.dn{background:#41201D;color:#F08A7F} :root:not([data-theme="light"]) .ib-tbl td.up{background:#173528;color:#7FD3A8} :root:not([data-theme="light"]) .ib-tbl td.dn{background:#41201D;color:#F08A7F} :root:not([data-theme="light"]) .ib-tbl th.mdn{background:#41201D;color:#F08A7F} :root:not([data-theme="light"]) .ib-tbl td.c i.cut{color:#F08A7F} :root:not([data-theme="light"]) .ib-tbl td.c i.rise{color:#7FD3A8} :root:not([data-theme="light"]) .mk-stats div{background:#1B2A4A}}
 :root[data-theme="dark"] .mk-grid button{background:#173528;color:#7FD3A8} :root[data-theme="dark"] .mk-grid button.dn{background:#41201D;color:#F08A7F} :root[data-theme="dark"] .ib-tbl td.up{background:#173528;color:#7FD3A8} :root[data-theme="dark"] .ib-tbl td.dn{background:#41201D;color:#F08A7F} :root[data-theme="dark"] .ib-tbl th.mdn{background:#41201D;color:#F08A7F} :root[data-theme="dark"] .ib-tbl td.c i.cut{color:#F08A7F} :root[data-theme="dark"] .ib-tbl td.c i.rise{color:#7FD3A8} :root[data-theme="dark"] .mk-stats div{background:#1B2A4A}
+.ic-lh{margin:10px 4px 4px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.ic-more{display:block;width:100%;margin-top:8px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--amber);font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.ic-more:hover{border-style:solid}
+.ic-cur{display:inline-flex;margin-left:6px;border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.ic-cur button{font:inherit;font-size:11.5px;font-weight:700;padding:3px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:26px}
+.ic-cur button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
@@ -3458,11 +3464,22 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   function provName(f){try{return (FD_PROV[f.p]&&FD_PROV[f.p].name)||f.p}catch(e){return f.p}}
   var FLT=[['all','All'],['m','Pays monthly'],['tm','Twice a month'],['ca','Canadian'],['us','U.S.'],['tech','Tech'],['nolev','No leverage'],['uslist','U.S.-listed'],['usd','Has .U'],['mine','In my mix']];
   function fltOk(f){var k=st.flt;if(k==='m')return f.f==='Monthly';if(k==='tm')return f.f==='Twice a month';if(k==='ca')return f.lst!=='US'&&/Canad|Banks/.test(f.x||'');if(k==='us')return /U\.S\./.test(f.x||'');if(k==='tech')return f.x==='Technology';if(k==='nolev')return !f.lev;if(k==='uslist')return f.lst==='US';if(k==='usd')return hasU(f.t);if(k==='mine')return st.sel[f.t]!=null||st.sel[f.t+'.U']!=null;return true}
+  var showAll=false;
   function list(){var q=($('icQ').value||'').trim().toLowerCase().replace(/[.\-\s]u$/,'');
     $('icFlt').innerHTML=FLT.map(function(x){return '<button type="button" data-flt="'+x[0]+'" aria-pressed="'+(st.flt===x[0])+'">'+x[1]+'</button>'}).join('');
     var rows=FUNDS.filter(function(f){return !f.base&&!f.gro&&fltOk(f)&&(!q||(f.t+' '+f.n+' '+provName(f)+' '+(f.x||'')).toLowerCase().indexOf(q)>=0)});
-    $('icList').innerHTML=rows.length?rows.map(function(f){var on=st.sel[f.t]!=null,i=info(f.t);
-      return '<button type="button" class="ic-opt" data-ic="'+f.t+'" aria-pressed="'+on+'"><span class="ic-box" aria-hidden="true">'+(on?'✓':'')+'</span><span><b>'+f.t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+'<small>'+esc(f.n)+'</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'+(hasU(f.t)?(function(){var k=f.t+'.U',uo=st.sel[k]!=null;mkU(f.t);var i=info(k);return '<button type="button" class="ic-opt ic-optu" data-ic="'+k+'" aria-pressed="'+uo+'"><span class="ic-box" aria-hidden="true">'+(uo?'✓':'')+'</span><span><b>'+k+'</b><span class="ic-lev ic-us">US$</span><small>'+esc(f.t)+' in U.S. dollars, same fund</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'})():'')}).join(''):'<p class="ic-empty" style="padding:14px 4px">No funds match.</p>';
+    var picked=function(f){return st.sel[f.t]!=null||st.sel[f.t+'.U']!=null};
+    var on1=rows.filter(picked),rest=rows.filter(function(f){return !picked(f)});
+    var full=!!q||st.flt!=='all'||showAll;
+    if(!full)rest=rest.slice().sort(function(a,b){return ((a.lst==='US')-(b.lst==='US'))||((+b.a||0)-(+a.a||0))});
+    var total=rest.length,shownRest=full?rest:rest.slice(0,8);
+    function opt(f){var on=picked(f),u=st.sel[f.t+'.U']!=null,i=info(u?f.t+'.U':f.t);if(u)mkU(f.t);
+      return '<button type="button" class="ic-opt" data-ic="'+f.t+'" aria-pressed="'+on+'"><span class="ic-box" aria-hidden="true">'+(on?'✓':'')+'</span><span><b>'+f.t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':'')+(u?'<span class="ic-lev ic-us">US$</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+'<small>'+esc(f.n)+'</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'}
+    var h='';
+    if(on1.length)h+='<p class="ic-lh">In your mix</p>'+on1.map(opt).join('');
+    if(shownRest.length)h+=(on1.length?'<p class="ic-lh">'+(full?'More funds':'Largest Canadian funds')+'</p>':(full?'':'<p class="ic-lh">Largest Canadian funds</p>'))+shownRest.map(opt).join('');
+    if(!q&&st.flt==='all'&&total>8)h+='<button type="button" class="ic-more" id="icMore">'+(showAll?'Show fewer':'Show all '+(total+on1.length)+' funds')+'</button>';
+    $('icList').innerHTML=h||'<p class="ic-empty" style="padding:14px 4px">No funds match.</p>';
   }
   var FQ={52:'a week',26:'every two weeks',24:'twice a month',12:'a month',4:'a quarter',2:'twice a year',1:'a year'};
   function rowHtml(t){var f=BY[t],i=info(t),a=+st.sel[t]||0,y=a*i.y/100,Lr=longRun(f),Mk=MK[st.mkt],k=keepYr(a,rate(t)[0],y),n=i.n||12,det='';
@@ -3472,7 +3489,7 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
     return {pay:'<b>'+cm(y/n,t,1)+' <span style="font-weight:500;font-size:13px;color:var(--muted)">'+(FQ[n]||'')+'</span></b><small><span class="w">withdraw '+cm(k/n,t,1)+'</span> · <span class="r">reinvest '+cm(Math.max(0,y-k)/n,t,1)+'</span></small>',det:det}}
   function mix(){
     $('icMix').innerHTML=st.order.map(function(t){var f=BY[t],i=info(t),a=+st.sel[t]||0,r=rowHtml(t);
-      return '<div class="ic-row"><span class="ic-rn"><span class="ic-sw" data-sw="'+t+'"></span><b>'+t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':f.base?'<span class="ic-lev ic-us">US$</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+'<small>'+i.yg.toFixed(2)+'%'+(usL(t)&&wh(t)<1?' ('+i.y.toFixed(2)+'% after U.S. tax)':'')+' · pays '+(FREQ[i.n]||'')+'</small>'+vdBadge(t)+'</span>'+
+      return '<div class="ic-row"><span class="ic-rn"><span class="ic-sw" data-sw="'+t+'"></span><b>'+t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':f.base&&!hasU(f.base)?'<span class="ic-lev ic-us">US$</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+(function(){var bb=f.base||t;if(!hasU(bb))return '';var u=!!f.base;return '<span class="ic-cur" role="group" aria-label="Units"><button type="button" data-cur="'+bb+'" aria-pressed="'+(!u)+'">CA$</button><button type="button" data-cur="'+bb+'.U" aria-pressed="'+u+'">US$</button></span>'})()+'<small>'+i.yg.toFixed(2)+'%'+(usL(t)&&wh(t)<1?' ('+i.y.toFixed(2)+'% after U.S. tax)':'')+' · pays '+(FREQ[i.n]||'')+'</small>'+vdBadge(t)+'</span>'+
         '<span class="ic-in"><label class="ic-amt'+(isUSD(t)?' usd':'')+'"><span>'+(isUSD(t)?'US$':'$')+'</span><input type="number" inputmode="decimal" min="0" step="100" data-amt="'+t+'" value="'+(a?r2(shown(t,a)):'')+'" placeholder="0" aria-label="Amount in '+t+'"></label>'+
         '<label class="ic-pct"><input type="number" inputmode="decimal" min="0" max="100" step="1" data-pct="'+t+'" value="'+pctStr(t)+'" placeholder="0" aria-label="Percent of total in '+t+'"><span>%</span></label></span>'+
         '<span class="ic-rp" data-rp="'+t+'">'+r.pay+'</span>'+
@@ -3665,9 +3682,13 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   $('icProj').addEventListener('click',function(e){var b=e.target.closest('[data-yrs],[data-take],[data-buf]');if(!b)return;if(b.dataset.yrs)st.yrs=+b.dataset.yrs;if(b.dataset.take)st.take=b.dataset.take;if(b.dataset.buf!=null)st.buf=+b.dataset.buf;save();proj();try{gtag('event','income_projection',{years:st.yrs,take:st.take})}catch(x){}});
   $('icMkt').addEventListener('click',function(e){var ac=e.target.closest('[data-acct]');if(ac){st.acct=ac.dataset.acct;save();mix();calc();try{gtag('event','income_account',{account:st.acct})}catch(x){}return}
     var b=e.target.closest('[data-mk]');if(!b)return;st.mkt=b.dataset.mk;save();st.order.forEach(rowUpdate);calc();try{gtag('event','income_market',{market:st.mkt})}catch(x){}});
-  $('icList').addEventListener('click',function(e){var b=e.target.closest('[data-ic]');if(!b)return;var t=b.dataset.ic;if(/\.U$/.test(t))mkU(t.slice(0,-2));
+  $('icList').addEventListener('click',function(e){if(e.target.closest('#icMore')){showAll=!showAll;list();return}var b=e.target.closest('[data-ic]');if(!b)return;var t=b.dataset.ic;if(st.sel[t+'.U']!=null)t=t+'.U';if(/\.U$/.test(t))mkU(t.slice(0,-2));
     if(st.sel[t]!=null){delete st.sel[t];delete st.pct[t];st.order=st.order.filter(function(x){return x!==t})}else{st.sel[t]=0;st.order.push(t);try{gtag('event','income_add_fund',{fund:t})}catch(x){}}
     save();list();mix();calc();if(st.sel[t]!=null){var inp=document.querySelector('[data-amt="'+t+'"]');if(inp&&matchMedia('(min-width:1101px)').matches){try{inp.focus({preventScroll:true})}catch(x){}}}});
+  $('icMix').addEventListener('click',function(e){var c=e.target.closest('[data-cur]');if(!c)return;var to=c.dataset.cur,base=to.replace(/\.U$/,''),from=to===base?base+'.U':base;
+    if(st.sel[to]!=null||st.sel[from]==null)return;if(/\.U$/.test(to))mkU(base);
+    st.sel[to]=st.sel[from];delete st.sel[from];if(st.pct[from]!=null){st.pct[to]=st.pct[from];delete st.pct[from]}st.order=st.order.map(function(x){return x===from?to:x});
+    save();list();mix();calc()});
   $('icMix').addEventListener('input',function(e){var t=e.target.dataset.amt,q=e.target.dataset.pct;
     if(t){st.sel[t]=Math.max(0,+e.target.value||0)*(isUSD(t)?fx():1);if(st.total>0)st.pct[t]=st.sel[t]/st.total*100;else delete st.pct[t];save();rowUpdate(t);syncPct();calc();return}
     if(q){var v=Math.max(0,Math.min(100,+e.target.value||0));if(!(st.total>0)){var S=sum();if(S>0){st.total=S;st.order.forEach(function(x){st.pct[x]=(+st.sel[x]||0)/S*100})}}
