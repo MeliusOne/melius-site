@@ -1407,13 +1407,14 @@ main{min-height:calc(100vh - 260px)}
 .ic-search input{width:100%;box-sizing:border-box;height:44px;border-radius:999px;padding:10px 16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic-flt{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:700px){.ic-flt{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% + 8px);min-width:0;width:auto;scrollbar-width:none;margin-inline:-4px;padding:2px 4px 4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.ic-flt::-webkit-scrollbar{display:none}.ic-flt button{flex:none;white-space:nowrap}}
 .ic-flt button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);color:var(--muted);cursor:pointer}
 .ic-flt button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ic-flt button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .ic-builder .ic-list{max-height:340px;margin:0;padding:0;border:1px solid var(--line);border-radius:14px}
 .ic-builder .ic-opt{padding:10px 12px}
 .ic-foot{margin-top:8px;max-width:900px}
-@media (max-width:1100px){.ic-layout{grid-template-columns:1fr}.ic-builder{position:static;max-height:none;overflow:visible}.ic-results{display:contents}.ic-hero{order:-1}.ic-layout{display:flex;flex-direction:column}}
+@media (max-width:1100px){.ic-layout{grid-template-columns:1fr}.ic-builder{position:static;max-height:none;overflow:visible}.ic-results{display:contents}.ic-hero{order:-1}.ic-layout{display:flex;flex-direction:column;align-items:stretch}}
 @media (max-width:520px){.ic-builder .ic-row{grid-template-columns:minmax(0,1fr) 28px;grid-template-areas:'n x' 'a a' 'p p' 'd d'}.ic-builder .ic-rp{text-align:left}.ic-builder .ic-rd{white-space:normal}.ic-builder{padding:18px}.ic-hero.ic-top{padding:16px}.ic-app{padding-block:20px 40px}}
 
 /* phone: tabbed calculator */
@@ -1607,6 +1608,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .ic-cur{display:inline-flex;margin-left:6px;border:1px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
 .ic-cur button{font:inherit;font-size:11.5px;font-weight:700;padding:3px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:26px}
 .ic-cur button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ic-builder,.ic-add,.ic-layout>*{min-width:0}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
@@ -3462,23 +3464,23 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   function rate(t){var m=MK[st.mkt];return m?[fr(t,m[0]),m[1]]:longRun(BY[t])}
   function keepYr(a,rate,payYr){if(rate<=INFL)return 0;var m=Math.pow((1+rate/100)/(1+INFL/100),1/12)-1;return Math.min(a*m*12,payYr)}
   function provName(f){try{return (FD_PROV[f.p]&&FD_PROV[f.p].name)||f.p}catch(e){return f.p}}
-  var FLT=[['all','All'],['m','Pays monthly'],['tm','Twice a month'],['ca','Canadian'],['us','U.S.'],['tech','Tech'],['nolev','No leverage'],['uslist','U.S.-listed'],['usd','Has .U'],['mine','In my mix']];
+  var FLT=[['all','All'],['m','Pays monthly'],['tm','Twice a month'],['ca','Canadian'],['us','U.S.'],['tech','Tech'],['nolev','No leverage'],['uslist','U.S.-listed'],['mine','In my mix']];
   function fltOk(f){var k=st.flt;if(k==='m')return f.f==='Monthly';if(k==='tm')return f.f==='Twice a month';if(k==='ca')return f.lst!=='US'&&/Canad|Banks/.test(f.x||'');if(k==='us')return /U\.S\./.test(f.x||'');if(k==='tech')return f.x==='Technology';if(k==='nolev')return !f.lev;if(k==='uslist')return f.lst==='US';if(k==='usd')return hasU(f.t);if(k==='mine')return st.sel[f.t]!=null||st.sel[f.t+'.U']!=null;return true}
   var showAll=false;
-  function list(){var q=($('icQ').value||'').trim().toLowerCase().replace(/[.\-\s]u$/,'');
+  function list(){if(st.flt==='usd')st.flt='all';var q=($('icQ').value||'').trim().toLowerCase().replace(/[.\-\s]u$/,'');
     $('icFlt').innerHTML=FLT.map(function(x){return '<button type="button" data-flt="'+x[0]+'" aria-pressed="'+(st.flt===x[0])+'">'+x[1]+'</button>'}).join('');
     var rows=FUNDS.filter(function(f){return !f.base&&!f.gro&&fltOk(f)&&(!q||(f.t+' '+f.n+' '+provName(f)+' '+(f.x||'')).toLowerCase().indexOf(q)>=0)});
     var picked=function(f){return st.sel[f.t]!=null||st.sel[f.t+'.U']!=null};
     var on1=rows.filter(picked),rest=rows.filter(function(f){return !picked(f)});
-    var full=!!q||st.flt!=='all'||showAll;
+    var full=!!q||showAll;
     if(!full)rest=rest.slice().sort(function(a,b){return ((a.lst==='US')-(b.lst==='US'))||((+b.a||0)-(+a.a||0))});
     var total=rest.length,shownRest=full?rest:rest.slice(0,8);
     function opt(f){var on=picked(f),u=st.sel[f.t+'.U']!=null,i=info(u?f.t+'.U':f.t);if(u)mkU(f.t);
       return '<button type="button" class="ic-opt" data-ic="'+f.t+'" aria-pressed="'+on+'"><span class="ic-box" aria-hidden="true">'+(on?'✓':'')+'</span><span><b>'+f.t+'</b>'+(f.lst==='US'?'<span class="ic-lev ic-us">U.S.</span>':'')+(u?'<span class="ic-lev ic-us">US$</span>':'')+(f.lev?'<span class="ic-lev">Leverage</span>':'')+'<small>'+esc(f.n)+'</small></span><span class="ic-y">'+i.yg.toFixed(2)+'%<small>'+(FREQ[i.n]||'')+'</small></span></button>'}
     var h='';
     if(on1.length)h+='<p class="ic-lh">In your mix</p>'+on1.map(opt).join('');
-    if(shownRest.length)h+=(on1.length?'<p class="ic-lh">'+(full?'More funds':'Largest Canadian funds')+'</p>':(full?'':'<p class="ic-lh">Largest Canadian funds</p>'))+shownRest.map(opt).join('');
-    if(!q&&st.flt==='all'&&total>8)h+='<button type="button" class="ic-more" id="icMore">'+(showAll?'Show fewer':'Show all '+(total+on1.length)+' funds')+'</button>';
+    if(shownRest.length)h+=(on1.length?'<p class="ic-lh">'+(full?'More funds':(st.flt==='all'?'Largest Canadian funds':'Largest funds'))+'</p>':(full?'':'<p class="ic-lh">'+(st.flt==='all'?'Largest Canadian funds':'Largest funds')+'</p>'))+shownRest.map(opt).join('');
+    if(!q&&total>8)h+='<button type="button" class="ic-more" id="icMore">'+(showAll?'Show fewer':'Show all '+(total+on1.length)+(st.flt==='all'?' funds':' matching funds'))+'</button>';
     $('icList').innerHTML=h||'<p class="ic-empty" style="padding:14px 4px">No funds match.</p>';
   }
   var FQ={52:'a week',26:'every two weeks',24:'twice a month',12:'a month',4:'a quarter',2:'twice a year',1:'a year'};
@@ -3670,7 +3672,7 @@ mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag(
   tab(st.tab||(st.order.length?'income':'mix'));
   function hdr(){var h=document.querySelector('header.top'),pg=$('income');if(h&&pg)pg.style.setProperty('--ic-hdr',h.offsetHeight+'px')}
   hdr();addEventListener('resize',hdr);addEventListener('hashchange',function(){setTimeout(hdr,50)});try{new ResizeObserver(hdr).observe(document.querySelector('header.top'))}catch(e){}
-  $('icFlt').addEventListener('click',function(e){var b=e.target.closest('[data-flt]');if(!b)return;st.flt=b.dataset.flt;save();list()});
+  $('icFlt').addEventListener('click',function(e){var b=e.target.closest('[data-flt]');if(!b)return;st.flt=b.dataset.flt;showAll=false;save();list()});
   $('icProj').addEventListener('input',function(e){var d=e.target.dataset;if(d.rin!=null)st.rin=Math.max(0,+e.target.value||0);else if(d.need!=null)st.need=Math.max(0,+e.target.value||0);else return;save();proj(1)});
   $('icProj').addEventListener('click',function(e){var v=e.target.closest('[data-fv]');if(v){st.fv=v.dataset.fv;save();proj();try{gtag('event','income_view',{view:st.fv})}catch(x){}return}
     var b=e.target.closest('[data-cmp]');if(!b)return;var a=b.dataset.cmp;
