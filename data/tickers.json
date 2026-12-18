@@ -484,5 +484,17 @@
   "y": "SPY",
   "f": "Quarterly",
   "lst": "US"
+ },
+ {
+  "t": "QQQ",
+  "y": "QQQ",
+  "f": "Quarterly",
+  "lst": "US"
+ },
+ {
+  "t": "EFA",
+  "y": "EFA",
+  "f": "Quarterly",
+  "lst": "US"
  }
 ]
