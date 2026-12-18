@@ -116,11 +116,9 @@ def returns(symbol):
         if dv is not None and not dv.empty:
             py = {}
             for d, a in dv.items():
-                k = str(d.year)
-                py.setdefault(k, [0.0, 0])
-                py[k][0] += float(a)
-                py[k][1] += 1
-            out["py"] = {k: [round(v[0], 5), v[1]] for k, v in py.items()}
+                py.setdefault(str(d.year), []).append(float(a))
+            # [total paid per unit, number of payments, median payment (ignores one-off specials)]
+            out["py"] = {k: [round(sum(v), 5), len(v), round(statistics.median(v), 5)] for k, v in py.items()}
     except Exception:
         pass
     out["asof"] = end.date().isoformat()
