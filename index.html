@@ -1579,6 +1579,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
 .mk-grid button.dn{background:#F6DEDA;color:#A3332A}
 .mk-grid button.ytd{outline:2px dashed #C9A76B;outline-offset:-2px}
 .mk-grid button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink,#14213D)}
+.mk-seg{margin:4px 0 8px}.mk-seg button{white-space:nowrap}
+@media (max-width:560px){.mk-seg{display:grid!important;grid-template-columns:1fr 1fr}.mk-seg button{font-size:14px;padding:9px 6px}}
 .mk-say{min-height:2.6em;margin:8px 0;font-size:15px}
 .mk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 10px}
 .mk-stats div{background:#14213D;color:#F4EEE2;border-radius:12px;padding:12px 14px}
@@ -2539,7 +2541,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       </div>
       <div class="card mk-card" id="mkCard">
         <h2>How often does the market go down?</h2>
-        <p class="gc-note">The S&amp;P 500, every year since 1970: total return with dividends reinvested. Red years were down. Tap any year.</p>
+        <div class="seg mk-seg" id="mkSeg" role="group" aria-label="Choose a market"><button type="button" data-m="sp" aria-pressed="true">S&amp;P 500</button><button type="button" data-m="ndx" aria-pressed="false">Nasdaq-100</button><button type="button" data-m="tsx" aria-pressed="false">TSX 60</button><button type="button" data-m="intl" aria-pressed="false">International</button></div>
+        <p class="gc-note" id="mkLede">The S&amp;P 500, every year since 1970: total return with dividends reinvested. Red years were down. Tap any year.</p>
         <div class="mk-scroll"><table class="mk-grid" id="mkGrid"></table></div>
         <p class="mk-say" id="mkSay" aria-live="polite"></p>
         <div class="mk-stats" id="mkStats"></div>
@@ -3840,6 +3843,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 /* Market down years (growth page) and income funds in bad years (income page + fund pages) */
 (function(){
   var SP={1970:4.01,1971:14.31,1972:18.98,1973:-14.66,1974:-26.47,1975:37.20,1976:23.84,1977:-7.18,1978:6.56,1979:18.44,1980:32.42,1981:-4.91,1982:21.55,1983:22.56,1984:6.27,1985:31.73,1986:18.67,1987:5.25,1988:16.61,1989:31.69,1990:-3.10,1991:30.47,1992:7.62,1993:10.08,1994:1.32,1995:37.58,1996:22.96,1997:33.36,1998:28.58,1999:21.04,2000:-9.10,2001:-11.89,2002:-22.10,2003:28.68,2004:10.88,2005:4.91,2006:15.79,2007:5.49,2008:-37.00,2009:26.46,2010:15.06,2011:2.11,2012:16.00,2013:32.39,2014:13.69,2015:1.38,2016:11.96,2017:21.83,2018:-4.38,2019:31.49,2020:18.40,2021:28.71,2022:-18.11,2023:26.29,2024:25.02,2025:17.88};
+  var NOTE2={2011:'The European debt crisis.',2014:'A strong U.S. dollar and a slow European economy.',2015:'Oil prices collapsed, hitting Canadian energy companies.',2016:'Brexit and slow growth abroad.'};
   var NOTE={1973:'Oil crisis and high inflation.',1974:'The 1973–74 bear market, one of the worst on record.',1977:'High inflation and rising rates.',1981:'Interest rates near 20%.',1990:'Recession and the Gulf War.',2000:'The dot-com bust begins.',2001:'Dot-com bust and 9/11.',2002:'Third straight down year of the dot-com bust.',2008:'The global financial crisis.',2018:'A sharp drop late in the year as rates rose.',2022:'Inflation and fast rate hikes.'};
   var LV=null,ytd=null,ytdAsof=null,thisYear=new Date().getFullYear();
   function $(i){return document.getElementById(i)}
@@ -3848,26 +3852,34 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   function fdate(s){var d=new Date(s+'T12:00:00');return isNaN(d)?s:d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}
 
   /* ---------- S&P 500 down years ---------- */
-  var mkPick=null;
-  function mkData(){var d={};for(var k in SP)d[k]=SP[k];
-    if(LV&&LV.SPY&&LV.SPY.r){var cy=LV.SPY.r.cy||{};for(var y in cy){if(+y>2025&&+y<thisYear)d[y]=cy[y]}if(LV.SPY.r.ytd!=null){ytd=LV.SPY.r.ytd;ytdAsof=LV.SPY.r.asof}}
+  var mkPick=null,mkM='sp';
+  var MK={sp:{t:'SPY',name:'The S&P 500',lede:'500 large U.S. companies',cur:'U.S. dollars',src:'S&amp;P 500 total returns 1970–2025; later years from SPY'},
+    ndx:{t:'QQQ',name:'The Nasdaq-100',lede:'100 large U.S. companies, heavy in tech',cur:'U.S. dollars',src:'QQQ, which tracks the Nasdaq-100'},
+    tsx:{t:'XIU',name:'The TSX 60',lede:'Canada’s 60 largest companies',cur:'Canadian dollars',src:'XIU, which tracks the S&amp;P/TSX 60'},
+    intl:{t:'EFA',name:'International stocks',lede:'large companies in Europe, Japan and Australia',cur:'U.S. dollars',src:'EFA, which tracks the MSCI EAFE index'}};
+  function mkData(){var d={},m=MK[mkM],r=LV&&LV[m.t]&&LV[m.t].r;ytd=null;ytdAsof=null;
+    if(mkM==='sp'){for(var k in SP)d[k]=SP[k]}
+    if(r){var cy=r.cy||{};for(var y in cy){if(+y===+r.cyp)continue;if(mkM==='sp'&&+y<=2025)continue;if(+y<thisYear)d[y]=cy[y]}if(r.ytd!=null){ytd=r.ytd;ytdAsof=r.asof}}
     return d}
   function mkRender(){var g=$('mkGrid');if(!g)return;var D=mkData(),yrs=Object.keys(D).map(Number),last=Math.max.apply(null,yrs);
     var h='<thead><tr><th class="dl"></th>'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return '<th>'+i+'</th>'}).join('')+'</tr></thead><tbody>';
-    for(var dec=1970;dec<=thisYear;dec+=10){h+='<tr><th class="dl">'+dec+'s</th>';
+    var first=Math.min.apply(null,yrs);if(!isFinite(first)){g.innerHTML='';$('mkStats').innerHTML='';$('mkSay').textContent='Loading this market’s history…';return}
+    $('mkLede').innerHTML=MK[mkM].name+' ('+MK[mkM].lede+'), every year since '+first+': total return with dividends reinvested, in '+MK[mkM].cur+'. Red years were down. Tap any year.';
+    for(var dec=Math.floor(first/10)*10;dec<=thisYear;dec+=10){h+='<tr><th class="dl">'+dec+'s</th>';
       for(var i=0;i<10;i++){var y=dec+i,v=D[y],isY=(y===thisYear&&ytd!=null&&v==null);if(isY)v=ytd;
         h+='<td>'+(v==null?'':'<button type="button" class="'+(v<0?'dn':'up')+(isY?' ytd':'')+'" data-y="'+y+'" aria-pressed="'+(mkPick===y)+'" aria-label="'+y+': '+pct(v)+'">'+(v<0?'−':'+')+Math.round(Math.abs(v))+'</button>')+'</td>'}
       h+='</tr>'}
     g.innerHTML=h+'</tbody>';
     var full=yrs.filter(function(y){return y<thisYear}),down=full.filter(function(y){return D[y]<0}),up=full.length-down.length;
     var worst=full.reduce(function(a,y){return D[y]<D[a]?y:a},full[0]);
-    $('mkStats').innerHTML='<div><b>'+up+' of '+full.length+'</b><span>full years were up ('+Math.round(up/full.length*100)+'%)</span></div><div><b>'+down.length+'</b><span>down years since 1970</span></div><div><b>'+pct(D[worst],0)+'</b><span>worst year ('+worst+'); the next: '+pct(D[worst+1],0)+'</span></div>';
-    $('mkSrc').innerHTML='Source: S&amp;P 500 total returns (1970–2025). '+(ytd!=null?thisYear+' is year to date through '+fdate(ytdAsof)+', from SPY with dividends, updated every weekday evening.':'')+' Past returns don’t promise future ones.';
+    $('mkStats').innerHTML='<div><b>'+up+' of '+full.length+'</b><span>full years were up ('+Math.round(up/full.length*100)+'%)</span></div><div><b>'+down.length+'</b><span>down years since '+first+'</span></div><div><b>'+pct(D[worst],0)+'</b><span>worst year ('+worst+'); the next: '+pct(D[worst+1],0)+'</span></div>';
+    $('mkSrc').innerHTML='Source: '+MK[mkM].src+', from Yahoo Finance. '+(ytd!=null?thisYear+' (dashed) is year to date through '+fdate(ytdAsof)+', updated every weekday evening.':'')+' Past returns don’t promise future ones.';
     mkSay(D)}
   function mkSay(D){var s=$('mkSay');if(!s)return;D=D||mkData();
     if(mkPick==null){s.innerHTML='Even with crashes, the market rose in most years. Down years were usually followed by strong ones.';return}
     var y=mkPick,v=(y===thisYear&&D[y]==null)?ytd:D[y],n=D[y+1];
-    s.innerHTML='<b>'+y+(y===thisYear?' so far':'')+': '+pct(v)+'.</b> '+(NOTE[y]?esc(NOTE[y])+' ':'')+(n!=null?'The next year: <b>'+pct(n)+'</b>.':(y+1===thisYear&&ytd!=null?thisYear+' so far: <b>'+pct(ytd)+'</b>.':''))}
+    s.innerHTML='<b>'+y+(y===thisYear?' so far':'')+': '+pct(v)+'.</b> '+(NOTE[y]&&v<0?esc(NOTE[y])+' ':NOTE2[y]&&v<0?esc(NOTE2[y])+' ':'')+(n!=null?'The next year: <b>'+pct(n)+'</b>.':(y+1===thisYear&&ytd!=null?thisYear+' so far: <b>'+pct(ytd)+'</b>.':''))}
+  document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('#mkSeg button');if(!s)return;mkM=s.dataset.m;mkPick=null;[].forEach.call($('mkSeg').children,function(x){x.setAttribute('aria-pressed',x===s)});mkRender()});
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#mkGrid button');if(!b)return;var y=+b.dataset.y;mkPick=(mkPick===y?null:y);mkRender()});
 
   /* ---------- Income funds in bad years ---------- */
