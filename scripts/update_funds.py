@@ -88,6 +88,41 @@ def returns(symbol):
             out["n5"] = len(rolls)
     except Exception:
         pass
+    # calendar-year total returns (payouts reinvested); the first year may be partial (launch to Dec 31)
+    try:
+        try:
+            ye = c.resample("YE").last().dropna()
+        except Exception:
+            ye = c.resample("A").last().dropna()
+        cy = {}
+        first = c.index[0]
+        if first.year < end.year:
+            v = (float(ye.iloc[0]) / float(c.iloc[0]) - 1) * 100
+            cy[str(first.year)] = round(v, 2)
+            if not (first.month == 1 and first.day <= 7):
+                out["cyp"] = first.year  # first year is partial
+        for i in range(1, len(ye)):
+            y = ye.index[i].year
+            if y >= end.year:
+                break
+            cy[str(y)] = round((float(ye.iloc[i]) / float(ye.iloc[i - 1]) - 1) * 100, 2)
+        if cy:
+            out["cy"] = cy
+    except Exception:
+        pass
+    # payouts per calendar year: total paid per unit and number of payments
+    try:
+        dv = yf.Ticker(symbol).dividends
+        if dv is not None and not dv.empty:
+            py = {}
+            for d, a in dv.items():
+                k = str(d.year)
+                py.setdefault(k, [0.0, 0])
+                py[k][0] += float(a)
+                py[k][1] += 1
+            out["py"] = {k: [round(v[0], 5), v[1]] for k, v in py.items()}
+    except Exception:
+        pass
     out["asof"] = end.date().isoformat()
     out["start"] = c.index[0].date().isoformat()
     return out

@@ -478,5 +478,11 @@
   "t": "SVCL",
   "y": "SVCL.TO",
   "f": "Twice a month"
+ },
+ {
+  "t": "SPY",
+  "y": "SPY",
+  "f": "Quarterly",
+  "lst": "US"
  }
 ]
