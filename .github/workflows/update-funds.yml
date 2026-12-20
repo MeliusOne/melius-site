@@ -26,5 +26,5 @@ jobs:
         run: |
           git config user.name "fund-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/funds-live.json data/series
+          git add data/funds-live.json data/series data/fund-names.json
           if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update fund data" && git push; fi

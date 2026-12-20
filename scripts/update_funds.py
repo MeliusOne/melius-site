@@ -291,4 +291,23 @@ data = {
     "funds": funds,
 }
 OUT.write_text(json.dumps(data, indent=1))
+
+# fund names for the compare tool, read from the site's fund list
+try:
+    import re as _re
+    html = (ROOT / "index.html").read_text()
+    a, b = html.index("var FUNDS=["), html.index("];", html.index("var FUNDS=["))
+    names = []
+    for line in html[a:b].splitlines():
+        m = _re.match(r"\s*\{t:'([A-Z0-9.]+)'", line)
+        if not m:
+            continue
+        n = _re.search(r",n:'((?:[^'\\]|\\.)*)'", line)
+        pv = _re.search(r",p:'([^']*)'", line)
+        names.append({"t": m.group(1), "n": n.group(1).replace("\\'", "'") if n else m.group(1),
+                      "p": pv.group(1) if pv else "", "lev": 1 if "lev:1" in line else 0,
+                      "gro": 1 if "gro:1" in line else 0, "us": 1 if "lst:'US'" in line else 0})
+    (ROOT / "data" / "fund-names.json").write_text(json.dumps(names, separators=(",", ":")))
+except Exception as e:
+    print("fund names skipped:", e)
 print(f"Updated {ok} of {len(TICKERS)} funds. Kept last good data for: {', '.join(failed) or 'none'}")

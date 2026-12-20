@@ -547,5 +547,145 @@
   "y": "USSL.TO",
   "f": "Annual",
   "g": 1
+ },
+ {
+  "t": "CNDX",
+  "y": "CNDX.TO",
+  "f": "Quarterly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "CNCL",
+  "y": "CNCL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "CANL",
+  "y": "CANL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "EAFX",
+  "y": "EAFX.TO",
+  "f": "Quarterly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "EACC",
+  "y": "EACC.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "EACL",
+  "y": "EACL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "HEQT",
+  "y": "HEQT.TO",
+  "f": "Annual",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "EQCC",
+  "y": "EQCC.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "EQCL",
+  "y": "EQCL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "HEQL",
+  "y": "HEQL.TO",
+  "f": "Annual",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "NRGY",
+  "y": "NRGY.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "ENCC",
+  "y": "ENCC.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "ENCL",
+  "y": "ENCL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "GLDX",
+  "y": "GLDX.TO",
+  "f": "Quarterly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "GLCC",
+  "y": "GLCC.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "GLCL",
+  "y": "GLCL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "HBNK",
+  "y": "HBNK.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "BKCC",
+  "y": "BKCC.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "BKCL",
+  "y": "BKCL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
+ },
+ {
+  "t": "BNKL",
+  "y": "BNKL.TO",
+  "f": "Monthly",
+  "g": 1,
+  "ref": 1
  }
 ]
