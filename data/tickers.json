@@ -307,87 +307,104 @@
  {
   "t": "XEQT",
   "y": "XEQT.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "VEQT",
   "y": "VEQT.TO",
-  "f": "Annual"
+  "f": "Annual",
+  "g": 1
  },
  {
   "t": "XGRO",
   "y": "XGRO.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "VGRO",
   "y": "VGRO.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "VFV",
   "y": "VFV.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "ZSP",
   "y": "ZSP.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "XIC",
   "y": "XIC.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "VCN",
   "y": "VCN.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "XAW",
   "y": "XAW.TO",
-  "f": "Semi-annual"
+  "f": "Semi-annual",
+  "g": 1
  },
  {
   "t": "XIU",
   "y": "XIU.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "XQQ",
   "y": "XQQ.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "XEF",
   "y": "XEF.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "ZEA",
   "y": "ZEA.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "VIU",
   "y": "VIU.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "XFN",
   "y": "XFN.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "CEW",
   "y": "CEW.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "ZEB",
   "y": "ZEB.TO",
-  "f": "Quarterly"
+  "f": "Quarterly",
+  "g": 1
  },
  {
   "t": "ECHI",
@@ -496,5 +513,39 @@
   "y": "EFA",
   "f": "Quarterly",
   "lst": "US"
+ },
+ {
+  "t": "QQCL",
+  "y": "QQCL.TO",
+  "f": "Monthly"
+ },
+ {
+  "t": "USCL",
+  "y": "USCL.TO",
+  "f": "Monthly"
+ },
+ {
+  "t": "QQQX",
+  "y": "QQQX.TO",
+  "f": "Annual",
+  "g": 1
+ },
+ {
+  "t": "USSX",
+  "y": "USSX.TO",
+  "f": "Quarterly",
+  "g": 1
+ },
+ {
+  "t": "QQQL",
+  "y": "QQQL.TO",
+  "f": "Annual",
+  "g": 1
+ },
+ {
+  "t": "USSL",
+  "y": "USSL.TO",
+  "f": "Annual",
+  "g": 1
  }
 ]

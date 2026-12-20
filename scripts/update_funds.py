@@ -165,6 +165,30 @@ def summarize(t, price, price_date, div, freq_label):
     }
 
 
+SERIES = ROOT / "data" / "series"
+SERIES.mkdir(parents=True, exist_ok=True)
+
+
+def write_series(t, symbol):
+    """Weekly closes for the compare tool: total return (payouts reinvested) and price only."""
+    tr = yf.Ticker(symbol).history(period="max", auto_adjust=True)["Close"].dropna()
+    px = yf.Ticker(symbol).history(period="max", auto_adjust=False)["Close"].dropna()
+    if len(tr) < 30:
+        return
+    try:
+        wt = tr.resample("W-FRI").last().ffill()
+        wp = px.resample("W-FRI").last().ffill().reindex(wt.index).ffill()
+    except Exception:
+        return
+    sig = lambda v: float(f"{float(v):.5g}")
+    (SERIES / f"{t}.json").write_text(json.dumps({
+        "t": t, "d0": wt.index[0].date().isoformat(), "step": 7,
+        "last": tr.index[-1].date().isoformat(),
+        "tr": [sig(v) for v in wt.values],
+        "px": [sig(v) if v == v else None for v in wp.values],
+    }, separators=(",", ":")))
+
+
 funds, failed = {}, []
 for row in TICKERS:
     t = row["t"]
@@ -178,7 +202,18 @@ for row in TICKERS:
         except Exception as e:  # try the next exchange suffix
             err = str(e)
         time.sleep(0.6)
+    if not got and row.get("g"):
+        # growth funds that pay little or nothing: keep price and returns anyway
+        try:
+            lp = last_price(row["y"])
+            got = {"p": lp["p"], "pd": lp["pd"], "y": 0, "n": 0, "sym": row["y"]} if lp else None
+        except Exception:
+            got = None
     if got:
+        try:
+            write_series(t, got["sym"])
+        except Exception:
+            pass
         # total returns, from the full price history
         try:
             r = returns(got["sym"])
