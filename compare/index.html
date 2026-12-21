@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="light"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M2SXL2Y84K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M2SXL2Y84K');</script>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compare funds: total returns side by side | Melius One</title>
+<meta name="description" content="Compare up to five Canadian and U.S. funds side by side: total return with payouts reinvested, price-only return, yearly return, worst drop and yield. Free, updated every weekday.">
+<link rel="canonical" href="https://meliusoneconsulting.com/compare/">
+<meta property="og:title" content="Compare funds: total returns side by side">
+<meta property="og:description" content="Up to five funds on one chart: total return, price only, worst drop and yield.">
+<meta property="og:url" content="https://meliusoneconsulting.com/compare/">
+<meta property="og:image" content="https://meliusoneconsulting.com/compare/share.png?v=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Melius Money"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F5F0">
+<script src="/pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#E4DFD3;--gold:#9A7536;--goldf:#C9A76B;--goldsoft:#F3EBDA;--good:#2E7D5B;--goodsoft:#E3F2EA;--bad:#A3332A;--badsoft:#F8E3E0;--field:#FBFAF7;--bar:#14213D;--barink:#F4EEE2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+</style>
+<style>
+.site{border-bottom:1px solid var(--line);background:var(--card)}.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600}.brand svg{width:34px;height:34px}
+.site nav a{color:var(--gold);font-weight:700;font-size:15px;text-decoration:none;padding:10px 0}
+.top{padding-block:24px 4px}.eye{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--gold)}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06}
+.top p.lede{color:var(--mute);margin:8px 0 0;max-width:64ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:4px}
+.note{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.pick{position:relative}
+.pick input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+.pick input:focus-visible{outline:2px solid var(--goldf);outline-offset:1px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px rgba(20,33,61,.14);z-index:5;max-height:320px;overflow:auto}
+.sug button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.sug button:hover,.sug button.on{background:var(--goldsoft)}
+.sug b{flex:none;min-width:64px}.sug span{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 12px;font-weight:700;font-size:14px;background:var(--bg)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip button{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;width:28px;height:28px;border-radius:50%}
+.chip button:hover{background:var(--line)}
+.pre{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding-bottom:2px}
+.pre::-webkit-scrollbar{display:none}
+.pre button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font:600 13.5px Manrope,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;min-height:38px}
+.pre button[aria-pressed="true"]{border-color:var(--goldf);background:var(--goldsoft)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;font:700 14px Manrope,sans-serif;color:var(--mute);padding:9px 13px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:#14213D;color:#F4EEE2}
+.chart{position:relative;height:340px;margin-top:12px}
+@media (max-width:600px){.chart{height:270px}.seg button{padding:9px 10px;font-size:13px}}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}
+.tip{position:absolute;top:6px;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 8px 20px rgba(20,33,61,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:3px}.tip div{display:flex;gap:8px;align-items:center;justify-content:space-between}.tip i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.scroll{overflow-x:auto}
+table.st{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums;margin-top:6px}
+.st th,.st td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:14.5px}
+.st th{font-size:12.5px;color:var(--mute);font-weight:600}
+.st th:first-child,.st td:first-child{text-align:left}
+.st td:first-child b{display:inline-flex;align-items:center;gap:8px}.st td:first-child i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.st td:first-child small{display:block;color:var(--mute);font-size:12px;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){table.st{min-width:0}.st thead{display:none}.st tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.st td{border:0;padding:0;text-align:left;white-space:normal;font-size:15px}.st td:first-child{grid-column:1/-1}.st td:not(:first-child)::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-weight:600}.st td:first-child small{max-width:none}}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--gold);border:1px solid var(--goldf);border-radius:999px;padding:1px 6px;margin-left:4px;letter-spacing:.04em}
+.btn{font:700 14px Manrope,sans-serif;border:1px solid var(--goldf);background:var(--goldf);color:#14213D;border-radius:10px;padding:10px 15px;cursor:pointer;min-height:42px}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14213D;color:#F4EEE2;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:640px){.more{grid-template-columns:1fr}}
+.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.more a b{display:block;font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:500}.more a span{color:var(--mute);font-size:14px}.more a i{font-style:normal;color:var(--gold);font-weight:700;font-size:14px}
+</style>
+</head><body>
+<div class="site"><div class="wrap"><a class="brand" href="/" aria-label="Melius One, home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#14213D"/><circle cx="50" cy="50" r="42" fill="none" stroke="#C9A35E" stroke-width="1.5"/><text x="44" y="69" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="500" fill="#FFFFFF">M</text><text x="73" y="44" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" font-weight="600" fill="#C9A35E">1</text></svg>Melius One</a><nav><a href="/#tools">← All tools</a></nav></div></div>
+<main class="wrap">
+  <header class="top">
+    <p class="eye">Fund comparison</p>
+    <h1>Compare funds side by side</h1>
+    <p class="lede">Up to five funds on one chart. Total return counts the payouts as if you reinvested them, so you can see what each fund really earned, not just its price.</p>
+  </header>
+
+  <section class="card">
+    <div class="pick">
+      <input id="q" type="search" placeholder="Add a fund: type a ticker or name, like QQCL or banks" autocomplete="off" aria-label="Add a fund" aria-controls="sug">
+      <div class="sug" id="sug" hidden></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="note" style="margin-top:12px">Or try a set: the same index four ways (plain, with covered calls, covered calls plus 25% leverage, leverage only).</p>
+    <div class="pre" id="pre"></div>
+  </section>
+
+  <section class="card">
+    <div class="ctl">
+      <div class="seg" id="per" role="group" aria-label="Time period"><button data-v="3m">3M</button><button data-v="1y">1Y</button><button data-v="3y">3Y</button><button data-v="5y">5Y</button><button data-v="10y">10Y</button><button data-v="max">Max</button></div>
+      <div class="seg" id="mode" role="group" aria-label="What to measure"><button data-v="tr">Total return</button><button data-v="px">Price only</button></div>
+    </div>
+    <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Growth comparison chart"></svg></div>
+    <p class="note" id="range"></p>
+    <div class="scroll"><table class="st" id="tbl"></table></div>
+    <div class="ctl" style="margin-top:12px"><p class="note" style="margin:0;max-width:62ch">Funds trade in their own currency: Canadian funds in C$, U.S. funds in US$. “Worst drop” is the biggest fall from a high, week by week.</p><button class="btn" id="share" type="button">Share this comparison</button></div>
+  </section>
+
+  <div class="more">
+    <a href="/#funds"><b>See every fund’s details</b><span>Yield, cost, size, holdings and launch date.</span><br><i>Fund list →</i></a>
+    <a href="/markets/"><b>How often do markets go down?</b><span>The S&amp;P 500, Nasdaq-100, TSX 60 and international, every year.</span><br><i>Market history →</i></a>
+  </div>
+  <p class="note" style="padding-block:18px 40px">From Yahoo Finance weekly closes, updated every weekday evening. Fund managers’ own websites have the official returns. For education only, not investment advice. Past returns don’t promise future ones.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const COL=['#C08A2E','#14213D','#2E7D5B','#B3362B','#6B4FA0'];
+const REF={SPY:'SPDR S&P 500 ETF (the S&P 500, US$)',QQQ:'Invesco QQQ (the Nasdaq-100, US$)',EFA:'iShares MSCI EAFE ETF (international, US$)',
+ CNDX:'Global X S&P/TSX 60 Index ETF',CNCL:'Global X Enhanced S&P/TSX 60 Covered Call ETF',CANL:'Global X Enhanced S&P/TSX 60 Index ETF',
+ EAFX:'Global X MSCI EAFE Index ETF',EACC:'Global X MSCI EAFE Covered Call ETF',EACL:'Global X Enhanced MSCI EAFE Covered Call ETF',
+ HEQT:'Global X All-Equity Asset Allocation ETF',EQCC:'Global X All-Equity Asset Allocation Covered Call ETF',EQCL:'Global X Enhanced All-Equity Asset Allocation Covered Call ETF',HEQL:'Global X Enhanced All-Equity Asset Allocation ETF',
+ NRGY:'Global X Equal Weight Canadian Oil & Gas Index ETF',ENCC:'Global X Canadian Oil and Gas Equity Covered Call ETF',ENCL:'Global X Enhanced Canadian Oil and Gas Equity Covered Call ETF',
+ GLDX:'Global X Gold Producers Index ETF',GLCC:'Global X Gold Producer Equity Covered Call ETF',GLCL:'Global X Enhanced Gold Producer Equity Covered Call ETF',
+ HBNK:'Global X Equal Weight Canadian Banks Index ETF',BKCC:'Global X Equal Weight Canadian Bank Covered Call ETF',BKCL:'Global X Enhanced Equal Weight Canadian Banks Covered Call ETF',BNKL:'Global X Enhanced Equal Weight Banks Index ETF'};
+const PRE=[['Nasdaq-100, four ways',['QQQX','QQCC','QQCL','QQQL']],['S&P 500, four ways',['USSX','USCC','USCL','USSL']],['TSX 60, four ways',['CNDX','CNCC','CNCL','CANL']],['International',['EAFX','EACC','EACL']],['All-in-one',['HEQT','EQCC','EQCL','HEQL']],['Canadian banks',['HBNK','BKCC','BKCL','BNKL']],['Oil and gas',['NRGY','ENCC','ENCL']],['Gold producers',['GLDX','GLCC','GLCL']],['Bank income funds',['ZWB','HMAX','HPYB','BKCL']],['Daymax vs the S&P 500',['CDAY','SDAY','QDAY','VFV']]];
+const LEVSET=new Set(['CNCL','CANL','EACL','EQCL','HEQL','ENCL','GLCL','BKCL','BNKL']);
+let NAMES={},LIVE={},S={sel:['QQQX','QQCC','QQCL','QQQL'],per:'max',mode:'tr'},CACHE={},seq=0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(v,d=2)=>v==null||!isFinite(v)?'–':(v<0?'−':'+')+Math.abs(v).toFixed(d)+'%';
+const DAY=864e5,toD=s=>new Date(s+'T12:00:00');
+const fdate=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+function nameOf(t){return (NAMES[t]&&NAMES[t].n)||REF[t]||t}
+function isLev(t){return (NAMES[t]&&NAMES[t].lev)||LEVSET.has(t)}
+function readHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const [a,b,c]=h.split('/');const sel=a.split(/[+,]/).map(x=>x.trim().toUpperCase()).filter(Boolean).slice(0,5);if(sel.length)S.sel=sel;if(b&&['3m','1y','3y','5y','10y','max'].includes(b))S.per=b;if(c&&['tr','px'].includes(c))S.mode=c}
+function writeHash(){const h='#'+S.sel.join('+')+'/'+S.per+'/'+S.mode;if(location.hash!==h)history.replaceState(null,'',h)}
+function load(t){if(CACHE[t])return CACHE[t];const srcs=['/data/series/'+t+'.json','https://raw.githubusercontent.com/MeliusOne/melius-site/main/data/series/'+t+'.json'];
+  const go=k=>k>=srcs.length?Promise.resolve(null):fetch(srcs[k],{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>go(k+1));
+  return CACHE[t]=go(0)}
+function chips(){$('chips').innerHTML=S.sel.map((t,i)=>'<span class="chip"><i style="background:'+COL[i]+'"></i>'+esc(t)+(isLev(t)?'<span class="tag">LEV</span>':'')+'<button type="button" data-rm="'+esc(t)+'" aria-label="Remove '+esc(t)+'">×</button></span>').join('')+(S.sel.length<5?'':'<span class="note" style="align-self:center">Five is the most at once.</span>');
+  $('pre').innerHTML=PRE.map((p,i)=>'<button type="button" data-p="'+i+'" aria-pressed="'+(p[1].join()===S.sel.join())+'">'+esc(p[0])+'</button>').join('');
+  [...$('per').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.per));[...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.mode))}
+async function render(){const my=++seq;chips();writeHash();
+  if(!S.sel.length){$('svg').innerHTML='';$('tbl').innerHTML='';$('range').innerHTML='<span class="empty">Add a fund above to start.</span>';return}
+  const data=await Promise.all(S.sel.map(load));if(my!==seq)return;
+  const ok=S.sel.map((t,i)=>({t,i,d:data[i]})).filter(x=>x.d&&x.d.tr&&x.d.tr.length>2);
+  const missing=S.sel.filter((t,i)=>!data[i]);
+  if(!ok.length){$('svg').innerHTML='';$('tbl').innerHTML='';$('range').textContent='No price history yet for '+missing.join(', ')+'. It fills in after the next evening update.';return}
+  // align on dates
+  ok.forEach(x=>{x.t0=toD(x.d.d0).getTime();x.n=x.d.tr.length;x.tEnd=x.t0+(x.n-1)*7*DAY});
+  const end=Math.min(...ok.map(x=>x.tEnd)),first=Math.max(...ok.map(x=>x.t0));
+  const back={'3m':91,'1y':365,'3y':1096,'5y':1826,'10y':3652}[S.per];
+  let start=back?Math.max(first,end-back*DAY):first;
+  const idx=(x,tm)=>Math.max(0,Math.min(x.n-1,Math.round((tm-x.t0)/(7*DAY))));
+  const weeks=Math.max(1,Math.round((end-start)/(7*DAY)));
+  const key=S.mode==='px'?'px':'tr';
+  ok.forEach(x=>{const a=x.d[key],i0=idx(x,start);let b=a[i0];for(let k=i0;b==null&&k<x.n;k++)b=a[k];x.pts=[];let peak=-1e9,dd=0,last=b;
+    for(let w=0;w<=weeks;w++){let v=a[Math.min(x.n-1,i0+w)];if(v==null)v=last;last=v;const g=(v/b-1)*100;x.pts.push(g);const lv=1+g/100;if(lv>peak)peak=lv;dd=Math.min(dd,lv/peak-1)}
+    x.ret=x.pts[x.pts.length-1];x.dd=dd*100;
+    const trA=x.d.tr,pxA=x.d.px||[],j0=idx(x,start),j1=idx(x,end);x.trR=(trA[j1]/trA[j0]-1)*100;x.pxR=pxA[j0]&&pxA[j1]?(pxA[j1]/pxA[j0]-1)*100:null});
+  const yrs=(end-start)/(365.25*DAY);
+  $('range').textContent=fdate(new Date(start))+' to '+fdate(new Date(end))+(yrs>=1?' ('+yrs.toFixed(1)+' years)':' ('+Math.round(yrs*12)+' months)')+'. '+(first>((back?end-back*DAY:first)+7*DAY)&&S.per!=='max'?'Starts when the newest fund here began. ':'')+(missing.length?'No history yet for '+missing.join(', ')+'.':'');
+  draw(ok,start,weeks);
+  const ann=v=>yrs>=1?(Math.pow(1+v/100,1/yrs)-1)*100:null;
+  $('tbl').innerHTML='<thead><tr><th>Fund</th><th>Total return</th><th>A year</th><th>Price only</th><th>Worst drop</th><th>Yield now</th></tr></thead><tbody>'+
+   ok.slice().sort((a,b)=>b.trR-a.trR).map(x=>{const L=LIVE[x.t]||{};return '<tr><td><b><i style="background:'+COL[x.i]+'"></i>'+esc(x.t)+(isLev(x.t)?'<span class="tag">LEV</span>':'')+'</b><small>'+esc(nameOf(x.t))+'</small></td><td data-l="Total return" class="'+(x.trR<0?'neg':'pos')+'"><b>'+pct(x.trR)+'</b></td><td data-l="A year">'+(yrs>=1?pct(ann(x.trR),1):'–')+'</td><td data-l="Price only" class="'+(x.pxR<0?'neg':'')+'">'+pct(x.pxR,1)+'</td><td data-l="Worst drop" class="neg">'+pct(x.dd,1)+'</td><td data-l="Yield now">'+(L.y?L.y.toFixed(2)+'%':'–')+'</td></tr>'}).join('')+'</tbody>';
+}
+function draw(ok,start,weeks){const box=$('chart'),W=box.clientWidth,H=box.clientHeight,L=48,R=70,T=12,B=26,pw=W-L-R,ph=H-T-B;
+  let lo=0,hi=0;ok.forEach(x=>x.pts.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v}));const pad=(hi-lo)*0.06||5;lo-=pad;hi+=pad;
+  let step=Math.pow(10,Math.floor(Math.log10((hi-lo)/4)));[1,2,2.5,5,10].some(m=>{if((hi-lo)/(step*m)<=5){step*=m;return true}});
+  const X=w=>L+pw*w/weeks,Y=v=>T+ph*(1-(v-lo)/(hi-lo));
+  let g='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){const y=Y(v).toFixed(1);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+(Math.abs(v)<1e-9?'#9AA3B5':'#E4DFD3')+'" stroke-width="1"/><text x="'+(L-8)+'" y="'+y+'" text-anchor="end" dominant-baseline="middle" font-size="12" fill="#56607A">'+(v>0?'+':'')+Math.round(v)+'%</text>'}
+  const yrsN=weeks/52;const tick=yrsN>8?2:yrsN>2.5?1:yrsN>1?0.5:0.25;
+  for(let yy=tick;yy<yrsN;yy+=tick){const w=Math.round(yy*52),d=new Date(start+w*7*DAY);g+='<text x="'+X(w).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="#56607A">'+d.toLocaleDateString('en-CA',tick<1?{month:'short',year:'2-digit'}:{year:'numeric'})+'</text>'}
+  ok.forEach(x=>{g+='<path d="'+x.pts.map((v,w)=>(w?'L':'M')+X(w).toFixed(1)+','+Y(v).toFixed(1)).join('')+'" fill="none" stroke="'+COL[x.i]+'" stroke-width="2.2" stroke-linejoin="round"/>'});
+  const ends=ok.map(x=>({x,y:Y(x.ret)})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<18)ends[k].y=ends[k-1].y+18;
+  ends.forEach(e=>{g+='<rect x="'+(W-R+6)+'" y="'+(e.y-10)+'" width="'+(R-8)+'" height="20" rx="6" fill="'+COL[e.x.i]+'"/><text x="'+(W-R+6+(R-8)/2)+'" y="'+(e.y+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="#fff">'+pct(e.x.ret,1)+'</text>'});
+  g+='<line id="hx" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="#14213D" stroke-dasharray="3 3" opacity="0"/>';
+  $('svg').setAttribute('viewBox','0 0 '+W+' '+H);$('svg').innerHTML=g;
+  let tip=box.querySelector('.tip');if(!tip){tip=document.createElement('div');tip.className='tip';tip.hidden=true;box.appendChild(tip)}
+  const show=e=>{const r=box.getBoundingClientRect(),px=(e.touches?e.touches[0].clientX:e.clientX)-r.left;const w=Math.round((px-L)/pw*weeks);if(w<0||w>weeks){tip.hidden=true;return}
+    const hx=$('hx');hx.setAttribute('x1',X(w));hx.setAttribute('x2',X(w));hx.setAttribute('opacity','.5');
+    tip.innerHTML='<b>'+fdate(new Date(start+w*7*DAY))+'</b>'+ok.slice().sort((a,b)=>b.pts[w]-a.pts[w]).map(x=>'<div><span><i style="background:'+COL[x.i]+'"></i>'+esc(x.t)+'</span><span>'+pct(x.pts[w],1)+'</span></div>').join('');
+    tip.hidden=false;let tx=X(w)+12;if(tx+tip.offsetWidth>W)tx=X(w)-tip.offsetWidth-12;tip.style.left=Math.max(0,tx)+'px'};
+  box.onmousemove=show;box.ontouchstart=show;box.ontouchmove=show;box.onmouseleave=()=>{tip.hidden=true;const hx=$('hx');if(hx)hx.setAttribute('opacity','0')};
+}
+// search
+let opts=[],act=-1;
+function all(){const m={};Object.keys(REF).forEach(t=>m[t]={t,n:REF[t]});Object.values(NAMES).forEach(f=>{if(!/\.U$/.test(f.t))m[f.t]={t:f.t,n:f.n}});return Object.values(m)}
+function suggest(){const q=$('q').value.trim().toLowerCase();if(!q){$('sug').hidden=true;return}
+  opts=all().filter(f=>!S.sel.includes(f.t)&&(f.t.toLowerCase().startsWith(q)||(f.t+' '+f.n).toLowerCase().includes(q))).sort((a,b)=>(b.t.toLowerCase().startsWith(q))-(a.t.toLowerCase().startsWith(q))||a.t.localeCompare(b.t)).slice(0,8);act=opts.length?0:-1;
+  $('sug').innerHTML=opts.length?opts.map((f,i)=>'<button type="button" data-t="'+esc(f.t)+'" class="'+(i===act?'on':'')+'"><b>'+esc(f.t)+'</b><span>'+esc(f.n)+'</span></button>').join(''):'<div class="empty" style="padding:14px">No fund matches “'+esc(q)+'”.</div>';$('sug').hidden=false}
+function add(t){if(!t||S.sel.includes(t))return;if(S.sel.length>=5){toast('Five funds at most. Remove one first.');return}S.sel.push(t);$('q').value='';$('sug').hidden=true;render()}
+$('q').addEventListener('input',suggest);
+$('q').addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length;[...$('sug').children].forEach((b,i)=>b.classList&&b.classList.toggle('on',i===act))}else if(e.key==='Enter'){e.preventDefault();const t=opts[act]?opts[act].t:$('q').value.trim().toUpperCase();if(t)add(t)}else if(e.key==='Escape')$('sug').hidden=true});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)add(b.dataset.t)});
+document.addEventListener('click',e=>{if(!e.target.closest('.pick'))$('sug').hidden=true});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S.sel=S.sel.filter(t=>t!==b.dataset.rm);render()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.sel=PRE[+b.dataset.p][1].slice();render()});
+$('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.per=b.dataset.v;render()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;render()});
+let tt;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2600)}
+$('share').addEventListener('click',async()=>{const url=location.origin+'/compare/'+location.hash,title='Compare '+S.sel.join(', ');
+  try{if(navigator.share){await navigator.share({title,text:title+': total returns side by side',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){toast(url)}});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+addEventListener('hashchange',()=>{readHash();render()});
+readHash();chips();
+Promise.all([fetch('/data/fund-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('/data/funds-live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([n,l])=>{(n||[]).forEach(f=>NAMES[f.t]=f);LIVE=(l&&l.funds)||{};render()});
+render();
+}
+</script>
+</body></html>

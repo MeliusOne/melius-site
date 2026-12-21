@@ -288,6 +288,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fd-detail .fd-links{margin:0;display:flex;flex-wrap:wrap;gap:8px 18px}
 .fd-detail .fd-links a{font-size:14px;font-weight:600;color:var(--accent)}
 .fd-new{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 8px}
+.fd-cmp{margin:10px 0 14px;font-weight:700;font-size:15px}.fd-cmp a{color:var(--accent);text-decoration:none}.fd-cmp a:hover{text-decoration:underline}
 .fd-calc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
 .fd-calc-in{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-size:14px;color:var(--muted)}
 .fd-calc-in input{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:150px;max-width:100%}
@@ -1720,6 +1721,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <a class="nx-tool" href="#grow"><span class="tag">Step 4</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#income"><span class="tag">Step 5</span><h3>Income calculator</h3><p>What your funds would pay you, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="/planner/"><span class="tag">Steps 4–5</span><h3>Freedom Planner</h3><p>Income and growth funds in one plan: is your spending covered, month after month?</p><span class="go">Try it →</span></a>
+      <a class="nx-tool" href="/compare/"><span class="tag">Research</span><h3>Compare funds</h3><p>Up to five funds on one chart: total returns with payouts reinvested, worst drops and yields.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#funds"><span class="tag">Steps 4–5</span><h3>Fund directory</h3><p>Growth and income ETFs, side by side, with real returns.</p><span class="go">Browse funds →</span></a>
       <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
       <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
@@ -2342,6 +2344,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <a class="nx-tool" href="#grow"><span class="tag">Grow</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#income"><span class="tag">Income</span><h3>Income calculator</h3><p>What your funds would pay, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="/planner/"><span class="tag">Plan</span><h3>Freedom Planner</h3><p>Income and growth funds together, with tax and bad-market tests.</p><span class="go">Try it →</span></a>
+    <a class="nx-tool" href="/compare/"><span class="tag">Research</span><h3>Compare funds</h3><p>Total returns side by side, with payouts reinvested.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Income and growth ETFs: yields, costs and real returns.</p><span class="go">Browse funds →</span></a>
     <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
     <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
@@ -3075,6 +3078,13 @@ var FUNDS=[
       (r.w5!=null?'<p class="fd-split">Worst 5-year stretch since '+esc(String(f.st||f.inc).slice(0,4))+': <b class="'+retCls(r.w5)+'">'+sgn(r.w5)+' a year</b>. Best: <b class="'+retCls(r.b5)+'">'+sgn(r.b5)+' a year</b>. <span>Every 5-year window, month by month, with payouts reinvested. The past is not a promise.</span></p>':'')+
     '</div>';
   }
+  var CMP_FAM=[['QQQX','QQCC','QQCL','QQQL'],['USSX','USCC','USCL','USSL'],['CNDX','CNCC','CNCL','CANL'],['HBNK','BKCC','BKCL','BNKL'],['CDAY','SDAY','QDAY','VFV'],['ZWB','HMAX','HPYB','BKCL']];
+  function cmpLink(f){
+    var t=f.t.replace(/\.U$/,''),fam=null;
+    CMP_FAM.some(function(g){if(g.indexOf(t)>=0){fam=g;return true}});
+    var set=fam||[t,f.lst==='US'?'SPY':'XIU'];
+    return '<p class="fd-cmp"><a href="/compare/#'+set.join('+')+'/max/tr" data-track="fund_to_compare">Compare '+esc(t)+'’s total return with '+(fam?'similar funds':(f.lst==='US'?'the S&amp;P 500':'the TSX 60'))+' →</a></p>';
+  }
   function detail(f){
     var prov=FD_PROV[f.p]||{name:f.p,url:'#'};
     return '<div class="fd-detail">'+
@@ -3091,6 +3101,7 @@ var FUNDS=[
         '<dt>Size</dt><dd>'+aum(f.a,f)+(f.aa?' <span class="fd-asof">('+esc(f.aa)+')</span>':'')+'</dd>'+
       '</dl>'+
       retTable(f)+
+      cmpLink(f)+
       calcHtml(f)+
       '<p class="fd-about">'+esc(STRAT_INFO[f.s]||'')+(f.lev?' Leverage means the fund borrows to invest a little more than it holds, which raises the payout and the risk.':'')+(f.note?' '+esc(f.note):'')+(f.uu?' Also trades in U.S. dollars as '+f.t+'.U: the same fund, priced and paid in U.S. dollars.':'')+(f.base?' These are the U.S.-dollar units of '+f.base+': the same fund and holdings, priced and paid in U.S. dollars. Its returns are in U.S. dollars, so they include changes in the exchange rate. Size is for the whole fund, in Canadian dollars.':'')+(f.lst==='US'?' Listed in the U.S. and priced in U.S. dollars. In a TFSA, the U.S. keeps 15% of every payout. In an RRSP it doesn’t. In a non-registered account the 15% is withheld, and you can usually claim it back as a foreign tax credit.':'')+'</p>'+
       '<p class="fd-links"><a href="'+tmx(f.t)+'" target="_blank" rel="noopener">Live quote, payouts and dates (TMX Money) ↗</a><a href="'+(f.u||prov.url)+'" target="_blank" rel="noopener">'+(f.u?'Fund page':esc(prov.name))+' ↗</a></p>'+
@@ -3814,6 +3825,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 (function(){
   var $=function(i){return document.getElementById(i)},log=$('maLog'),opened=false;
   var KB=[
+    {q:'How do I compare the total returns of funds?',k:['compare','comparison','total return','versus','vs','which fund did better','stock analysis','leverage vs','covered call vs','qqcl','qqql','side by side'],a:'<p>Use <b>Compare funds</b>. Pick up to five funds and see them on one chart.</p><ul><li><b>Total return</b> counts the payouts as if you reinvested them, so a high-yield fund and a growth fund can be compared fairly.</li><li>The table shows return per year, price change, worst drop and yield.</li><li>Try the ready-made sets: the same index four ways (plain, covered call, covered call with 25% leverage, leverage only).</li></ul><p>Past returns don’t promise future ones.</p>',go:['/compare/','Open Compare funds']},
     {q:'Will my income and growth funds cover my spending?',k:['planner','freedom planner','full plan','both','income and growth','cover my spending','return of capital','roc','non-registered','tax on payouts','bear market','will it last','run out'],a:'<p>The <b>Freedom Planner</b> puts your income funds and growth funds in one month-by-month plan.</p><ul><li>Enter your spending, what you own and any other income (rent, a pension).</li><li>It shows if payouts cover your spending every month, as prices rise.</li><li>Test four markets, including a crash, and see tax for a TFSA, RRSP or non-registered account, with return of capital.</li></ul><p>Free, and your numbers stay on your device.</p>',go:['/planner/','Open the Freedom Planner']},
     {q:'What is a freedom number?',k:['freedom number','freedom','retire','how much do i need','enough'],a:'<p>Your <b>freedom number</b> is how much you need invested for the payouts to cover your monthly expenses.</p><p><b>Monthly expenses × 12 ÷ yield.</b> $5,000 a month at 10% → <b>$600,000</b>. Plan with 10%; if your funds pay more, treat the extra as buffer.</p><p>You grow toward it in <b>Step 4</b>, then start switching to income at about <b>75%</b> of it in <b>Step 5</b>. It’s a moving target: update it every January.</p>',go:['#grow','See how long it could take']},
     {q:'Should I invest for growth or income?',k:['growth or income','income or growth','growth vs income','income vs growth','why not income','why growth first','start with income','covered calls now'],a:'<p>It depends on where you are on the steps:</p><ul><li><b>Step 4, grow your money:</b> plain, low-cost index funds, every payout reinvested. Total growth matters more than monthly payouts when you’re years away.</li><li><b>Step 5, turn it into income:</b> from about 75% of your freedom number, move gradually into income funds such as covered-call ETFs, and build a 6–12 month cash buffer.</li></ul><p>Income funds give up some growth in exchange for payouts, so they fit best when you’re close to living on them.</p>',go:['#grow','Open the growth calculator']},
