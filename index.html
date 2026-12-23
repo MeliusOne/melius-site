@@ -19,7 +19,7 @@
   Sign-ups are handled by Netlify Forms. In Netlify: Site configuration > Forms > enable form detection,
   then Forms > Form notifications > Email notification to send each sign-up to your inbox.
 -->
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("melius-verses")!=="on")document.documentElement.classList.add("no-verses")}catch(e){document.documentElement.classList.add("no-verses")}
+<script>document.documentElement.classList.add("js");
 /* PRE-LAUNCH MODE: true shows the "coming soon" home page and hides About, Coaching, Learn and booking. Set to false at launch. */
 window.PRELAUNCH=true;if(window.PRELAUNCH)document.documentElement.classList.add("prelaunch");
 /* COACHING: false hides coaching, prices, booking, referral links and the Melius Circle, and shows the free-tools wording instead. Set to true when coaching opens. */
@@ -484,8 +484,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .why p b{color:var(--ink)}
 .why .why-q{font-family:var(--display);font-size:clamp(22px,2.4vw,27px);line-height:1.3;color:var(--ink);margin-top:14px;text-wrap:balance}
 .why .why-end{font-size:18px;color:var(--ink);font-weight:600;border-left:3px solid var(--amber);padding-left:16px;margin-top:10px}
-.why .why-verse{font-family:var(--display);font-style:italic;font-size:18px;line-height:1.45;color:var(--amber);margin-top:6px}
-.why .why-verse small{display:block;font-family:var(--body,inherit);font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
 @media (max-width:620px){.why-sec{padding-block:44px 12px}.why p{font-size:16px}}
 .hfs-sec{padding-block:24px 72px}
 .hfs-sec h2{margin:0}
@@ -666,48 +664,6 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fstep h3{font-size:20px;margin:0}
 .fstep p{margin:0;color:var(--muted);font-size:15px}
 .fs-num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
-/* ---- scripture bar (shared by site and app) ---- */
-:root{--ws-bg:#14213D;--ws-ink:#F5EFE2;--ws-gold:#D4B072;--ws-soft:rgba(245,239,226,.14);--wsh-bg:#FBF8F1;--wsh-ink:#14213D;--wsh-muted:#5A6474;--wsh-gold:#A8803F;--wsh-line:#E6DFD0;--wsh-veil:rgba(14,22,38,.55)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ws-bg:#0E1A30;--ws-ink:#EFE8DA;--ws-gold:#D4B072;--ws-soft:rgba(239,232,218,.12);--wsh-bg:#142036;--wsh-ink:#EEF1F6;--wsh-muted:#A9B3C4;--wsh-gold:#D4B072;--wsh-line:#26344D;--wsh-veil:rgba(3,7,15,.7)}}
-:root[data-theme="dark"]{--ws-bg:#0E1A30;--ws-ink:#EFE8DA;--ws-gold:#D4B072;--ws-soft:rgba(239,232,218,.12);--wsh-bg:#142036;--wsh-ink:#EEF1F6;--wsh-muted:#A9B3C4;--wsh-gold:#D4B072;--wsh-line:#26344D;--wsh-veil:rgba(3,7,15,.7)}
-.ws{background:var(--ws-bg);color:var(--ws-ink);border-top:1px solid var(--ws-soft);position:relative}
-.ws::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--ws-gold),transparent);opacity:.55}
-.ws-in{display:flex;align-items:center;gap:10px;min-height:52px;padding-block:7px}
-.ws-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:4px 0}
-.ws-mark{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--ws-gold);display:grid;place-items:center;color:var(--ws-gold)}
-.ws-mark svg{width:12px;height:16px}
-.ws-body{min-width:0;flex:1;display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;transition:opacity .35s ease,transform .35s ease}
-.ws-body.out{opacity:0;transform:translateY(-6px)}
-.ws-body.pre{opacity:0;transform:translateY(6px);transition:none}
-.ws-k{display:none;font:700 11px/1 var(--body,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ws-gold);white-space:nowrap}
-.ws-q{font-family:var(--display,Georgia,serif);font-style:italic;font-size:16.5px;line-height:1.35;min-width:0}
-.ws-r{font:700 12px/1.2 var(--body,system-ui,sans-serif);letter-spacing:.04em;color:var(--ws-gold);white-space:nowrap}
-.ws-open:hover .ws-q{text-decoration:underline;text-decoration-color:var(--ws-gold);text-underline-offset:4px;text-decoration-thickness:1px}
-.ws-open:focus-visible,.ws-nav button:focus-visible{outline:2px solid var(--ws-gold);outline-offset:3px;border-radius:8px}
-.ws-nav{flex:none;display:flex;gap:4px}
-.ws-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ws-soft);background:transparent;color:var(--ws-ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.ws-nav button:hover{border-color:var(--ws-gold);color:var(--ws-gold)}
-@media (min-width:760px){.ws-k{display:inline}.ws-q{font-size:18px}}
-@media (max-width:420px){.ws-nav .ws-prev{display:none}.ws-mark{display:none}.ws-q{font-size:15.5px}}
-/* full passage sheet */
-.wsh{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--wsh-veil);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
-.wsh.on{opacity:1}
-.wsh-p{position:relative;width:100%;max-width:580px;max-height:100%;overflow:auto;background:var(--wsh-bg);color:var(--wsh-ink);border-radius:22px;padding:34px 30px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);border-top:4px solid var(--wsh-gold);transform:translateY(14px);transition:transform .3s ease}
-.wsh.on .wsh-p{transform:none}
-.wsh-k{margin:0;font:700 12px/1 var(--body,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--wsh-gold);display:flex;align-items:center;gap:10px}
-.wsh-k::after{content:"";flex:1;height:1px;background:var(--wsh-line)}
-.wsh-q{margin:18px 0 0;font-family:var(--display,Georgia,serif);font-size:clamp(22px,4.6vw,28px);line-height:1.45;color:var(--wsh-ink);text-wrap:pretty}
-.wsh-r{margin:14px 0 0;font:700 14px/1.2 var(--body,system-ui,sans-serif);color:var(--wsh-gold);letter-spacing:.03em;clear:both}
-.wsh-l{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--wsh-line);font-size:16px;line-height:1.55;color:var(--wsh-muted)}
-.wsh-l b{display:block;margin-bottom:4px;font:700 11px/1 var(--body,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--wsh-ink)}
-.wsh-f{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.wsh-f button{font:600 14px/1 var(--body,system-ui,sans-serif);border:1.5px solid var(--wsh-line);background:transparent;color:var(--wsh-ink);border-radius:999px;padding:11px 16px;cursor:pointer}
-.wsh-f button:hover{border-color:var(--wsh-gold)}
-.wsh-n{font-size:12px;color:var(--wsh-muted)}
-.wsh-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--wsh-muted);font-size:24px;cursor:pointer}
-.wsh-x:hover{color:var(--wsh-ink)}
-@media (max-width:560px){.wsh{align-items:flex-end;padding:0}.wsh-p{border-radius:22px 22px 0 0;max-height:88vh;padding:30px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(40px)}}
-@media (prefers-reduced-motion:reduce){.ws-body,.wsh,.wsh-p{transition:opacity .2s ease!important;transform:none!important}}
 /* ---- pre-launch mode ---- */
 .pl-home{display:none}
 .prelaunch [data-pl="hide"]{display:none!important}
@@ -870,8 +826,6 @@ html:not(.prelaunch) .pl-keep{display:none!important}
 .hw-s p{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
 .hw-s p b{color:var(--ink)}
 .hw-s .hw-end{color:var(--ink);font-weight:600;border-left:3px solid var(--amber);padding-left:14px}
-.hw-s .hw-v{font-family:var(--display);font-style:italic;color:var(--amber);font-size:16px}
-.hw-s .hw-v small{display:block;font-family:var(--body);font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
 .hw-nav{display:flex;align-items:center;gap:10px}
 .hw-b{height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
 .hw-b:disabled{opacity:.35;cursor:default}
@@ -895,8 +849,6 @@ html:not(.prelaunch) .pl-keep{display:none!important}
 .hs-panel{background:var(--band);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .hs-panel h3{margin:0;font-size:21px}
 .hs-panel p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
-.hs-panel .hs-v{font-family:var(--display);font-style:italic;color:var(--amber);font-size:15.5px}
-.hs-panel .hs-v small{display:block;font-family:var(--body);font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
 .hs-panel .fs-tool{margin-top:4px}
 @media (max-width:520px){.hs-path .nm{font-size:11px}.hs-path .dot{width:40px;height:40px;font-size:17px}.hs-path::before{top:19px}.hs-path .you{right:-10px}}
 @media (prefers-reduced-motion:reduce){.hw-s{animation:none}.hg-meter i{transition:none}}
@@ -1018,11 +970,6 @@ html:not(.prelaunch) .pl-keep{display:none!important}
 .faith-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;margin-top:22px;align-items:start}
 .faith-txt p{margin:0 0 14px;font-size:17px;color:var(--muted);max-width:62ch}
 .faith-txt p:first-child{color:var(--ink)}
-.faith-themes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.faith-themes li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
-.faith-themes .eyebrow{font-size:11px}
-.faith-themes q{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.35;color:var(--ink);quotes:'“' '”'}
-.faith-themes small{font-weight:700;color:var(--amber);font-size:13px}
 @media (max-width:820px){.faith-grid{grid-template-columns:1fr;gap:24px}}
 
 /* iPhone zooms into any box under 16px and stays zoomed; keep form text at 16px on phones */
@@ -1121,8 +1068,6 @@ html:not(.prelaunch) .pl-keep{display:none!important}
 .nm-w{font-family:var(--display);font-size:30px;line-height:1;color:var(--ink)}
 .nm-m{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .nm-sum{margin:0;font-family:var(--display);font-style:italic;font-size:22px;color:var(--ink)}
-.nm-verse{margin:0;display:grid;gap:4px}.nm-verse q{font-family:var(--display);font-style:italic;font-size:17px;line-height:1.4;quotes:'“' '”';color:var(--muted)}
-.nm-verse small{font-weight:700;color:var(--amber);font-size:13px}
 .ab-me{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:44px;align-items:center}
 .ab-photo{max-width:260px}
 .ab-me-txt{display:grid;gap:14px;max-width:60ch;min-width:0}.ab-me-txt p{margin:0;line-height:1.7}.ab-me-txt h2{margin:0}.ab-me-txt .eyebrow{margin:0}
@@ -1146,8 +1091,6 @@ html:not(.prelaunch) .pl-keep{display:none!important}
 .ab-motto{margin:44px 0 0;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(26px,3.4vw,36px);color:var(--ab-ink)}
 .ab-motto small{display:block;margin-top:6px;font-family:var(--body);font-style:normal;font-size:14px;letter-spacing:.06em;color:var(--ab-mute)}
 @media (max-width:820px){.nm-grid,.ab-me{grid-template-columns:1fr;gap:24px}.abq-grid,.abn-grid{grid-template-columns:1fr}.ab-photo{max-width:200px}.abq p{padding-left:22px}.ab-hero{padding-block:60px 56px}}
-.fs-verse{font-family:var(--display);font-style:italic;font-size:15px;line-height:1.4;color:var(--amber)}
-.fs-verse small{display:block;margin-top:3px;font-family:var(--body,inherit);font-style:normal;font-weight:700;font-size:12px}
 .fs-mod{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
 .fs-foot{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .fs-foot p{margin:0;max-width:60ch;color:var(--muted)}
@@ -1497,9 +1440,7 @@ section{padding-block:60px}
 @media (max-width:640px){.ap-tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;width:100%}.ap-tabs button{border-radius:12px;padding:10px 8px;font-size:14px;line-height:1.25}.ap-tabs button small{display:block;margin:2px 0 0}}
 
 header.top.menu-open .ws{display:none}
-html.no-verses .ws,html.no-verses .fs-verse,html.no-verses .faith-themes,html.no-verses [data-verse]{display:none!important}
-html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{max-width:70ch}
-.ws-nav .ws-hide{font-size:15px}
+.faith-grid{grid-template-columns:1fr}.faith-txt p{max-width:70ch}
 .v-toggle{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .m-only-nav{display:none}
 .tool-note{margin:0;font-size:13px;line-height:1.55;color:var(--muted);max-width:90ch}
@@ -1634,10 +1575,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <li data-coach="hide" data-pl="hide"><a href="#coaching" data-nav="coaching">Coaching</a></li>
       <li><a href="#about" data-nav="about">About</a></li>
       <li data-coach="hide" data-pl="hide"><a class="btn navbtn" href="#book" data-nav="book">Book a free call</a></li>
-      <li class="m-only-nav"><button type="button" class="v-toggle">Hide Bible verses</button></li>
     </ul></nav>
   </div>
-  <div class="ws" id="ws" role="region" aria-label="Scripture"></div>
 </header>
 
 <main id="top">
@@ -1886,7 +1825,6 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
           <div class="nm-row"><span class="nm-w" lang="la">Melius</span><span class="nm-m">Better</span></div>
           <div class="nm-row"><span class="nm-w">One</span><span class="nm-m">One step at a time</span></div>
           <p class="nm-sum">Better, one step at a time.</p>
-          <p class="nm-verse" data-verse><q>Your word is a lamp to my feet and a light to my path.</q><small>Psalm 119:105 · BSB</small></p>
         </div>
       </div>
     </div>
@@ -1927,7 +1865,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
       <p class="eyebrow">Faith and money</p>
       <h2>Money is a tool. Christ is the treasure.</h2>
       <p>Faith shapes how I think about money: count the cost before you build, stay out of debt, work hard, give gladly, and be faithful with a little before you’re trusted with much. It also keeps money in its place. The goal was never just to be rich. It’s to provide, to be generous, and to be free for what matters.</p>
-      <p class="ab-faith-note">You don’t have to share my faith to use anything here. Everyone is welcome. Turn on the Bible verses at the bottom of any page if you’d like a passage each day.</p>
+      <p class="ab-faith-note">You don’t have to share my faith to use anything here. Everyone is welcome.</p>
     </div>
   </section>
 
@@ -2010,14 +1948,8 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
         <div class="faith-txt">
           <p data-coach="hide">I’m a Christian, and my faith shapes how I teach money. The Bible has a lot to say about it: count the cost before you build, stay out of debt, work hard with your own hands, give gladly, and be faithful with a little before you’re trusted with much.</p><p data-coach="show">I’m a Christian, and my faith shapes how I think about money. The Bible has a lot to say about it: count the cost before you build, stay out of debt, work hard with your own hands, give gladly, and be faithful with a little before you’re trusted with much.</p>
           <p>It also keeps money in its place. Life is a mist, and we carry nothing out of this world. So the goal was never just to be rich. It is to provide for our families, to be generous, and to be free to spend our days on what matters.</p>
-          <p data-coach="hide">You don’t have to share my faith to work with me. Everyone is welcome, and the coaching is the same for every client. If you’d like, turn on the Bible verses at the bottom of any page, and you’ll find a passage from Scripture on this site and in the app every day.</p><p data-coach="show">You don’t have to share my faith to use anything here. Everyone is welcome. If you’d like, turn on the Bible verses at the bottom of any page, and you’ll find a passage from Scripture on this site and in the app every day.</p>
+          <p data-coach="hide">You don’t have to share my faith to work with me. Everyone is welcome, and the coaching is the same for every client.</p><p data-coach="show">You don’t have to share my faith to use anything here. Everyone is welcome.</p>
         </div>
-        <ul class="faith-themes">
-          <li><span class="eyebrow">Money</span><q>The rich rule over the poor, and the borrower is slave to the lender.</q><small>Proverbs 22:7 · BSB</small></li>
-          <li><span class="eyebrow">Hard work</span><q>Whatever you do, work at it with your whole being, as for the Lord and not for men, because you know that you will receive an inheritance from the Lord as your reward. It is the Lord Christ you are serving.</q><small>Colossians 3:23–24 · BSB</small></li>
-          <li><span class="eyebrow">The love of Christ</span><q>We love because He first loved us.</q><small>1 John 4:19 · BSB</small></li>
-          <li><span class="eyebrow">Life is short</span><q>You do not even know what will happen tomorrow! What is your life? You are a mist that appears for a little while and then vanishes.</q><small>James 4:14 · BSB</small></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -2269,14 +2201,13 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <p class="why-q">So what would you choose to do with your time?</p>
     <p>That’s the real goal. Not money for its own sake, and not chasing the biggest gain. The goal is a harvest that covers your life, so your days are free for what you were made for.</p>
     <p class="why-end">That’s what financial freedom means. The Freedom Steps are how you get there, one step at a time.</p>
-    <p class="why-verse" data-verse>“Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.”<small>Galatians 6:9 · BSB</small></p>
   </div></div></section>
 
   <section id="steps" class="fs-sec"><div class="wrap">
     <p class="eyebrow">The method</p>
     <h2>The Freedom Steps</h2>
     <p data-coach="hide" class="lede" style="margin-top:12px;max-width:62ch">Five steps, in order. Every client starts wherever they are today, and the coaching modules walk you through each one.</p><p data-coach="show" class="lede" style="margin-top:12px;max-width:62ch">Five steps, in order. Start wherever you are today, and take them one at a time.</p>
-    <ol class="fsteps"><li class="fstep"><span class="fs-num">1</span><h3>Close your gap</h3><p>Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.</p><span class="fs-verse">“Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?”<small>Luke 14:28 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Use Payday Planner →</a></li><li class="fstep"><span class="fs-num">2</span><h3>Keep a cushion</h3><p>One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.</p><span class="fs-verse">“The prudent see danger and take cover, but the simple keep going and suffer the consequences.”<small>Proverbs 22:3 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Set your target in Payday Planner →</a></li><li class="fstep"><span class="fs-num">3</span><h3>Attack your debt</h3><p>Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.</p><span class="fs-verse">“The rich rule over the poor, and the borrower is slave to the lender.”<small>Proverbs 22:7 · BSB</small></span><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Plan your payoff in Payday Planner →</a></li><li class="fstep"><span class="fs-num">4</span><h3>Grow your money</h3><p>Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.</p><span class="fs-verse">“Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.”<small>Proverbs 13:11 · BSB</small></span><span class="fs-mod">Covered in M2 and M3</span><a class="fs-tool" href="#grow">Try the growth calculator →</a></li><li class="fstep"><span class="fs-num">5</span><h3>Turn it into income</h3><p>Near your number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.</p><span class="fs-verse">“A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.”<small>Proverbs 13:22 · BSB</small></span><span class="fs-mod">Covered in M4 to M6</span><a class="fs-tool" href="#invest">The two income strategies ↓</a></li></ol>
+    <ol class="fsteps"><li class="fstep"><span class="fs-num">1</span><h3>Close your gap</h3><p>Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.</p><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Use Payday Planner →</a></li><li class="fstep"><span class="fs-num">2</span><h3>Keep a cushion</h3><p>One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.</p><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Set your target in Payday Planner →</a></li><li class="fstep"><span class="fs-num">3</span><h3>Attack your debt</h3><p>Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.</p><span class="fs-mod">Covered in M1</span><a class="fs-tool" href="#tools">Plan your payoff in Payday Planner →</a></li><li class="fstep"><span class="fs-num">4</span><h3>Grow your money</h3><p>Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.</p><span class="fs-mod">Covered in M2 and M3</span><a class="fs-tool" href="#grow">Try the growth calculator →</a></li><li class="fstep"><span class="fs-num">5</span><h3>Turn it into income</h3><p>Near your number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.</p><span class="fs-mod">Covered in M4 to M6</span><a class="fs-tool" href="#invest">The two income strategies ↓</a></li></ol>
     <div class="fs-foot">
       <p><b>One rule overrides the order: never refuse free money.</b> Even while you pay off debt, take a full employer RRSP or pension match.</p>
       <a class="btn" href="#tools">Track your steps in Payday Planner</a>
@@ -2383,7 +2314,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
         <li><b>Left to spend this month</b>, and about how much a day, from one quick balance check.</li>
         <li><b>Freedom money this month:</b> what’s left after bills and spending, and which step it goes to next.</li>
         <li><b>At this pace:</b> the month your payouts could cover your bills.</li>
-        <li>An optional daily Bible passage, if you turn it on.</li></ul></div>
+</ul></div>
       <div class="card apf"><p class="eyebrow">Spending</p><h3>See where it went</h3><ul>
         <li><b>Log a purchase</b> in a few taps, or <b>import a bank or card statement</b> to skip the typing.</li>
         <li>This month’s spending against your plan, by category.</li>
@@ -2696,8 +2627,7 @@ html.no-verses .faith-grid{grid-template-columns:1fr}html.no-verses .faith-txt{m
     <p><a href="mailto:obi@meliusoneconsulting.com">obi@meliusoneconsulting.com</a><span data-pl="hide" data-coach="hide"> · <a href="https://calendar.app.google/Njkvmqf26i2frhhg9" target="_blank" rel="noopener">Book a free intro session</a></span> · <a href="#tools">Payday Planner</a><span data-coach="hide"> · <a href="https://wealthsimple.com/invite/JHWVAG" target="_blank" rel="noopener sponsored">Wealthsimple</a> · <a href="https://link.blossomsocial.com/7uYa/ogse4c4w" target="_blank" rel="noopener sponsored">Blossom</a> (referral links)</span> · <a href="#policies">Privacy and policies</a></p>
     <p><span class="f-motto" lang="la" title="As long as you live, do better">Dum vivas, fac melius</span> · As long as you live, do better</p>
     <p data-coach="hide">© 2026 Melius One Consulting Inc. · Website by Obi Oji</p><p data-coach="show">© 2026 Melius One · Website by Obi Oji</p>
-    <p data-verse>Scripture quotations are from the Berean Standard Bible (BSB), public domain.</p>
-    <p><button type="button" class="v-pill" data-install="footer" hidden>Install the Melius Money app</button> <button type="button" class="v-toggle v-pill">Hide Bible verses</button></p>
+    <p><button type="button" class="v-pill" data-install="footer" hidden>Install the Melius Money app</button></p>
   </div>
 </footer>
 
@@ -3192,15 +3122,6 @@ var FUNDS=[
 
 </script>
 <script>
-var WORD=[["m", "Proverbs 21:5", "The plans of the diligent bring plenty, as surely as haste leads to poverty.", "Slow and steady beats get-rich-quick. A plan followed every payday is how plenty is built.", "The plans of the diligent bring plenty, as surely as haste leads to poverty."], ["w", "Proverbs 6:6–8", "Walk in the manner of the ant, O slacker; observe its ways and become wise. Without a commander, without an overseer or ruler, it prepares its provisions in summer; it gathers its food at harvest.", "The ant has no boss and still prepares. Work and save in the good season for the lean one.", "Walk in the manner of the ant, O slacker; observe its ways and become wise.…"], ["c", "John 3:16", "For God so loved the world that He gave His one and only Son, that everyone who believes in Him shall not perish but have eternal life.", "The greatest gift was given, not earned. Everything else we hold is on loan.", "For God so loved the world that He gave His one and only Son…"], ["l", "Ecclesiastes 1:2–3", "“Futility of futilities,” says the Teacher, “futility of futilities! Everything is futile!” What does a man gain from all his labor, at which he toils under the sun?", "Wealth without God is chasing the wind. Money is a tool, never the goal.", "…What does a man gain from all his labor, at which he toils under the sun?"], ["m", "Proverbs 22:7", "The rich rule over the poor, and the borrower is slave to the lender.", "Debt makes you a slave. That is why we attack debt before we invest.", "The rich rule over the poor, and the borrower is slave to the lender."], ["w", "Colossians 3:23–24", "Whatever you do, work at it with your whole being, as for the Lord and not for men, because you know that you will receive an inheritance from the Lord as your reward. It is the Lord Christ you are serving.", "Whatever your job is today, do it as if Christ were the one you work for, because He is.", "Whatever you do, work at it with your whole being, as for the Lord and not for men…"], ["c", "Romans 5:8", "But God proves His love for us in this: While we were still sinners, Christ died for us.", "You were loved before you got anything right, your money included.", "But God proves His love for us in this: While we were still sinners, Christ died for us."], ["l", "Ecclesiastes 5:10", "He who loves money is never satisfied by money, and he who loves wealth is never satisfied by income. This too is futile.", "There is always a bigger number. Decide what is enough.", "He who loves money is never satisfied by money…"], ["m", "Proverbs 13:11", "Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.", "Shortcuts dwindle. Money earned through steady work grows.", "Dishonest wealth will dwindle, but what is earned through hard work will be multiplied."], ["w", "2 Thessalonians 3:10", "For even while we were with you, we gave you this command: “If anyone is unwilling to work, he shall not eat.”", "Work is God's design, not a punishment. Provide with your own hands.", "…If anyone is unwilling to work, he shall not eat.…"], ["c", "Romans 8:38–39", "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord.", "No debt, job loss or market crash can separate you from His love.", "…neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God…"], ["l", "Ecclesiastes 5:15", "As a man came from his mother’s womb, so he will depart again, naked as he arrived. He takes nothing for his labor to carry in his hands.", "You can't take it with you. Use it well while you are here.", "As a man came from his mother’s womb, so he will depart again, naked as he arrived.…"], ["m", "Luke 14:28", "Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?", "Count the cost before you build. That is all a spending plan is.", "Which of you, wishing to build a tower, does not first sit down and count the cost…"], ["w", "Proverbs 10:4", "Idle hands make one poor, but diligent hands bring wealth.", "Diligence, not luck, is what builds wealth.", "Idle hands make one poor, but diligent hands bring wealth."], ["c", "John 15:13", "Greater love has no one than this, that he lay down his life for his friends.", "Love gives itself away. Let generosity mark how you handle money.", "Greater love has no one than this, that he lay down his life for his friends."], ["l", "Ecclesiastes 2:11", "Yet when I considered all the works that my hands had accomplished and what I had toiled to achieve, I found everything to be futile, a pursuit of the wind; there was nothing to be gained under the sun.", "Even Solomon, the richest of kings, found that achievement alone leaves you empty.", "…I found everything to be futile, a pursuit of the wind; there was nothing to be gained under the sun."], ["m", "Proverbs 27:23–24", "Be sure to know the state of your flocks, and pay close attention to your herds; for riches are not forever, nor does a crown endure to every generation.", "Know your numbers. Check your balance now and then, because riches are not forever.", "Be sure to know the state of your flocks, and pay close attention to your herds…"], ["w", "Proverbs 14:23", "There is profit in all labor, but mere talk leads only to poverty.", "Talking about a plan is not a plan. Do the work.", "There is profit in all labor, but mere talk leads only to poverty."], ["c", "Ephesians 3:19", "…to know this love that surpasses knowledge, that you may be filled with all the fullness of God.", "The love of Christ is the one wealth no one can measure.", "…to know this love that surpasses knowledge, that you may be filled with all the fullness of God."], ["l", "James 4:14", "You do not even know what will happen tomorrow! What is your life? You are a mist that appears for a little while and then vanishes.", "Plan for tomorrow, but hold your plans loosely.", "…What is your life? You are a mist that appears for a little while and then vanishes."], ["m", "Romans 13:8", "Be indebted to no one, except to one another in love. For he who loves his neighbor has fulfilled the law.", "The only debt worth carrying is love.", "Be indebted to no one, except to one another in love.…"], ["w", "Ecclesiastes 9:10", "Whatever you find to do with your hands, do it with all your might, for in Sheol, where you are going, there is no work or planning or knowledge or wisdom.", "Sheol is the grave. Your time to work is now, so give it your full strength.", "Whatever you find to do with your hands, do it with all your might…"], ["c", "1 John 4:19", "We love because He first loved us.", "We give and serve in answer to His love, not to earn it.", "We love because He first loved us."], ["l", "Psalm 39:6", "Surely every man goes about like a phantom; surely he bustles in vain; he heaps up riches not knowing who will haul them away.", "Don't just heap it up. Know what your money is for.", "…he heaps up riches not knowing who will haul them away."], ["m", "Proverbs 21:20", "Precious treasures and oil are in the dwelling of the wise, but a foolish man consumes them.", "The wise keep something in store. The foolish spend it all. Build your cushion.", "Precious treasures and oil are in the dwelling of the wise, but a foolish man consumes them."], ["w", "Proverbs 22:29", "Do you see a man skilled in his work? He will be stationed in the presence of kings; he will not stand before obscure men.", "Get excellent at what you do. Skill opens doors that money can't.", "Do you see a man skilled in his work? He will be stationed in the presence of kings…"], ["c", "Matthew 11:28–29", "Come to Me, all you who are weary and burdened, and I will give you rest. Take My yoke upon you and learn from Me, for I am gentle and humble in heart, and you will find rest for your souls.", "If money worries weigh on you, bring them to Him first.", "Come to Me, all you who are weary and burdened, and I will give you rest.…"], ["l", "Luke 12:15", "And He said to them, “Watch out! Guard yourselves against every form of greed, for one’s life does not consist in the abundance of his possessions.”", "Your life is more than what you own.", "…one’s life does not consist in the abundance of his possessions.…"], ["m", "Proverbs 22:3", "The prudent see danger and take cover, but the simple keep going and suffer the consequences.", "A cushion is not fear. It is prudence: seeing trouble coming and getting ready.", "The prudent see danger and take cover, but the simple keep going and suffer the consequences."], ["w", "Proverbs 12:24", "The hand of the diligent will rule, but laziness ends in forced labor.", "The diligent lead. The lazy end up working for someone else.", "The hand of the diligent will rule, but laziness ends in forced labor."], ["c", "Philippians 4:19", "And my God will supply all your needs according to His glorious riches in Christ Jesus.", "Need, not greed. He supplies what you need.", "And my God will supply all your needs according to His glorious riches in Christ Jesus."], ["l", "Luke 12:20–21", "But God said to him, “You fool! This very night your life will be required of you. Then who will own what you have accumulated?” This is how it will be for anyone who stores up treasure for himself but is not rich toward God.", "Saving is wise. Hoarding for yourself alone is foolish. Be rich toward God.", "…This very night your life will be required of you. Then who will own what you have accumulated?…"], ["m", "Luke 16:10", "Whoever is faithful with very little will also be faithful with much, and whoever is dishonest with very little will also be dishonest with much.", "Handle $20 well and you will handle $20,000 well. Faithfulness starts small.", "Whoever is faithful with very little will also be faithful with much…"], ["w", "Galatians 6:9", "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.", "Results come in due time. Keep going when progress feels slow.", "Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up."], ["c", "Matthew 6:33", "But seek first the kingdom of God and His righteousness, and all these things will be added unto you.", "Get the order right: God first, then the plan.", "But seek first the kingdom of God and His righteousness…"], ["l", "Mark 8:36", "What does it profit a man to gain the whole world, yet forfeit his soul?", "No freedom number is worth your soul.", "What does it profit a man to gain the whole world, yet forfeit his soul?"], ["m", "1 Timothy 6:10", "For the love of money is the root of all kinds of evil. By craving it, some have wandered away from the faith and pierced themselves with many sorrows.", "Money is not evil. Loving it is. Make money serve you, and never serve it.", "For the love of money is the root of all kinds of evil.…"], ["w", "1 Timothy 5:8", "If anyone does not provide for his own, and especially his own household, he has denied the faith and is worse than an unbeliever.", "Providing for your family is part of your faith, not separate from it.", "If anyone does not provide for his own, and especially his own household, he has denied the faith…"], ["c", "2 Corinthians 8:9", "For you know the grace of our Lord Jesus Christ, that though He was rich, yet for your sake He became poor, so that you through His poverty might become rich.", "Christ gave up riches for us. Our truest wealth is in Him.", "…though He was rich, yet for your sake He became poor…"], ["l", "Psalm 90:12", "So teach us to number our days, that we may present a heart of wisdom.", "We count our dollars carefully. Count your days even more carefully.", "So teach us to number our days, that we may present a heart of wisdom."], ["m", "Hebrews 13:5", "Keep your lives free from the love of money and be content with what you have, for God has said: “Never will I leave you, never will I forsake you.”", "Contentment is the cheapest way to be rich, and you are never alone in the lean months.", "Keep your lives free from the love of money and be content with what you have…"], ["w", "Proverbs 13:4", "The slacker craves yet has nothing, but the soul of the diligent is fully satisfied.", "Wanting is not working. Desire without effort leaves you with nothing.", "The slacker craves yet has nothing, but the soul of the diligent is fully satisfied."], ["c", "Philippians 4:11–13", "I am not saying this out of need, for I have learned to be content regardless of my circumstances. I know how to live humbly, and I know how to abound. I am accustomed to any and every situation—to being filled and being hungry, to having plenty and having need. I can do all things through Christ who gives me strength.", "Contentment is learned, in lean months and good ones, through Christ.", "…I have learned to be content regardless of my circumstances.…"], ["l", "1 Timothy 6:7–8", "For we brought nothing into the world, so we cannot carry anything out of it. But if we have food and clothing, we will be content with these.", "We arrive with nothing and leave with nothing. Everything in between is stewardship.", "For we brought nothing into the world, so we cannot carry anything out of it.…"], ["m", "Matthew 6:19–21", "Do not store up for yourselves treasures on earth, where moth and rust destroy, and where thieves break in and steal. But store up for yourselves treasures in heaven, where moth and rust do not destroy, and where thieves do not break in and steal. For where your treasure is, there your heart will be also.", "Build wealth, but never let it own your heart.", "…For where your treasure is, there your heart will be also."], ["w", "Proverbs 12:11", "The one who works his land will have plenty of food, but whoever chases fantasies lacks judgment.", "Tend your own field. Chasing get-rich schemes leaves you empty.", "The one who works his land will have plenty of food, but whoever chases fantasies lacks judgment."], ["c", "Galatians 2:20", "I have been crucified with Christ, and I no longer live, but Christ lives in me. The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me.", "He loved me and gave Himself for me. Everything else grows from that.", "…I live by faith in the Son of God, who loved me and gave Himself up for me."], ["l", "Ecclesiastes 12:13", "When all has been heard, the conclusion of the matter is this: Fear God and keep His commandments, because this is the whole duty of man.", "After all the searching, this is what matters.", "…Fear God and keep His commandments, because this is the whole duty of man."], ["m", "Proverbs 13:22", "A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.", "Think past yourself. What you invest today can bless your grandchildren.", "A good man leaves an inheritance to his children’s children…"], ["l", "Proverbs 23:4–5", "Do not wear yourself out to get rich; be wise enough to restrain yourself. When you glance at wealth, it disappears, for it makes wings for itself and flies like an eagle to the sky.", "Work hard, but don't wear yourself out chasing riches. They can fly away overnight.", "Do not wear yourself out to get rich; be wise enough to restrain yourself.…"], ["m", "Proverbs 3:9–10", "Honor the LORD with your wealth and with the firstfruits of all your crops; then your barns will be filled with plenty, and your vats will overflow with new wine.", "Give first, not last. Put giving in your spending plan before the extras.", "Honor the LORD with your wealth and with the firstfruits of all your crops…"], ["m", "2 Corinthians 9:7", "Each one should give what he has decided in his heart to give, not out of regret or compulsion. For God loves a cheerful giver.", "Give on purpose, and give gladly.", "…For God loves a cheerful giver."], ["m", "Matthew 25:21", "His master replied, “Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Enter into the joy of your master!”", "The servants who put their money to work were praised. Money buried in the ground does nothing.", "…Well done, good and faithful servant! You have been faithful with a few things…"], ["m", "Matthew 25:27", "Then you should have deposited my money with the bankers, and on my return I would have received it back with interest.", "Even the master said it: at the very least, put your money where it earns. Don't let it sit idle.", "…you should have deposited my money with the bankers, and on my return I would have received it back with interest."]];
-var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
-/* Bible verses on or off (off by default), remembered on this device and shared with the Melius Money app */
-(function(){function on(){return !document.documentElement.classList.contains('no-verses')}
-  function paint(){var v=on();document.querySelectorAll('.v-toggle').forEach(function(b){b.textContent=v?'Hide Bible verses':'Show Bible verses';b.setAttribute('aria-pressed',String(!v))})}
-  function set(v){document.documentElement.classList.toggle('no-verses',!v);try{localStorage.setItem('melius-verses',v?'on':'off')}catch(e){}paint();try{gtag('event','verses_'+(v?'shown':'hidden'))}catch(e){}}
-  document.addEventListener('click',function(e){if(e.target.closest('.ws-hide'))return set(false);if(e.target.closest('.v-toggle'))return set(!on())});
-  window.addEventListener('storage',function(e){if(e.key==='melius-verses'){document.documentElement.classList.toggle('no-verses',e.newValue==='off');paint()}});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',paint);else paint();})();
 (function(){function n(){var c=0;try{FUNDS.forEach(function(f){if(!f.base&&!f.gro)c++})}catch(e){return}document.querySelectorAll('[data-fund-count]').forEach(function(el){el.textContent=c})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',n);else n()})();
 (function(){var f=document.getElementById('upForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('upMsg'),b=f.querySelector('button');if(!f.email.value||!f.email.checkValidity()){m.textContent='Please enter a valid email address.';return}b.disabled=true;m.textContent='Sending…';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thank you. You’re on the list.';try{gtag('event','updates_signup')}catch(x){}}).catch(function(){m.textContent='That didn’t go through. Check your connection and try again.'}).then(function(){b.disabled=false})})})();
@@ -3220,16 +3141,15 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
 
   /* steps data */
   var STEPS=[
-    {t:'Close your gap',d:'Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.',v:['Which of you, wishing to build a tower, does not first sit down and count the cost to see if he has the resources to complete it?','Luke 14:28'],h:'#tools',l:'Find your gap in Payday Planner →'},
-    {t:'Keep a cushion',d:'One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.',v:['The prudent see danger and take cover, but the simple keep going and suffer the consequences.','Proverbs 22:3'],h:'#tools',l:'Set your target in Payday Planner →'},
-    {t:'Attack your debt',d:'Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.',v:['The rich rule over the poor, and the borrower is slave to the lender.','Proverbs 22:7'],h:'#tools',l:'Plan your payoff in Payday Planner →'},
-    {t:'Grow your money',d:'Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.',v:['Dishonest wealth will dwindle, but what is earned through hard work will be multiplied.','Proverbs 13:11'],h:'#grow',l:'Try the growth calculator →'},
-    {t:'Turn it into income',d:'Near your freedom number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.',v:['A good man leaves an inheritance to his children’s children, but the sinner’s wealth is passed to the righteous.','Proverbs 13:22'],h:'#income',l:'Try the income calculator →'}];
+    {t:'Close your gap',d:'Track every dollar. If more goes out than comes in, fix that first: cut what you can, earn more where you can, and stop adding new debt.',h:'#tools',l:'Find your gap in Payday Planner →'},
+    {t:'Keep a cushion',d:'One month of your monthly budget, kept in cash, so a surprise never goes on a card. It’s the only cash you hold.',h:'#tools',l:'Set your target in Payday Planner →'},
+    {t:'Attack your debt',d:'Pay off every debt except your mortgage, snowball or avalanche. The mortgage stays on schedule.',h:'#tools',l:'Plan your payoff in Payday Planner →'},
+    {t:'Grow your money',d:'Work out your freedom number, then invest every freed-up dollar toward it: TFSA first, then RRSP, diversified, low-cost, everything reinvested. Update your number every January. You’re done at about 75% of it.',h:'#grow',l:'Try the growth calculator →'},
+    {t:'Turn it into income',d:'Near your freedom number, move gradually into income funds. Build a 6–12 month cash buffer, live only on what’s safe to withdraw, and reinvest the rest. When payouts cover your expenses, work becomes a choice.',h:'#income',l:'Try the income calculator →'}];
   var mine=ls('melius-step'),sel=mine&&mine.s?mine.s-1:0;
-  function verse(v,cls){return '<p class="'+cls+'" data-verse>“'+v[0]+'”<small>'+v[1]+' · BSB</small></p>'}
   function path(){
     $('hsPath').innerHTML=STEPS.map(function(s,i){return '<li><button type="button" role="tab" aria-selected="'+(i===sel)+'" data-st="'+i+'"><span class="dot">'+(i+1)+(mine&&mine.s===i+1?'<span class="you">You</span>':'')+'</span><span class="nm">'+s.t+'</span></button></li>'}).join('');
-    var s=STEPS[sel];$('hsPanel').innerHTML='<h3>Step '+(sel+1)+': '+s.t+'</h3><p>'+s.d+'</p>'+verse(s.v,'hs-v')+'<a class="fs-tool" href="'+s.h+'">'+s.l+'</a>';
+    var s=STEPS[sel];$('hsPanel').innerHTML='<h3>Step '+(sel+1)+': '+s.t+'</h3><p>'+s.d+'</p>'+'<a class="fs-tool" href="'+s.h+'">'+s.l+'</a>';
   }
   $('hsPath').addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;sel=+b.dataset.st;path();ev('home_step_view',{step:sel+1})});
   path();
@@ -3253,7 +3173,7 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
     '<h2>Think about a farmer. Does he gamble everything on one miracle crop?</h2><p>Or does he plant, tend and harvest, season after season, then plant part of the harvest again so next year’s field is bigger?</p>',
     '<h2>What if your money worked the same way?</h2><p>What if your savings didn’t sit still, waiting to be spent? What if they paid you every month, the way a field yields a harvest? And what if you planted every one of those payouts again, so each month’s harvest grew a little larger than the last?</p>',
     '<h2>How big would that harvest need to be to cover your month?</h2><p>Your rent, your groceries, your bills. That number has a name. It’s your <b>freedom number</b>. The day your payouts reach it, work becomes a choice.</p><a class="fs-tool" href="#fnum" data-to="fnum">Find yours ↑</a>',
-    '<h2>So what would you choose to do with your time?</h2><p>That’s the real goal. Not money for its own sake, and not chasing the biggest gain. The goal is a harvest that covers your life, so your days are free for what you were made for.</p><p class="hw-end">That’s what financial freedom means. The Freedom Steps are how you get there, one step at a time.</p><p class="hw-v" data-verse>“Let us not grow weary in well-doing, for in due time we will reap a harvest if we do not give up.”<small>Galatians 6:9 · BSB</small></p>'],wi=0;
+    '<h2>So what would you choose to do with your time?</h2><p>That’s the real goal. Not money for its own sake, and not chasing the biggest gain. The goal is a harvest that covers your life, so your days are free for what you were made for.</p><p class="hw-end">That’s what financial freedom means. The Freedom Steps are how you get there, one step at a time.</p>'],wi=0;
   $('hwSlides').innerHTML=W.map(function(h,i){return '<div class="hw-s'+(i?'':' on')+'">'+h+'</div>'}).join('');
   $('hwDots').innerHTML=W.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('');
   function why(n){wi=(n+W.length)%W.length;document.querySelectorAll('#hwSlides .hw-s').forEach(function(s,i){s.classList.toggle('on',i===wi)});document.querySelectorAll('#hwDots i').forEach(function(d,i){d.classList.toggle('on',i===wi)});
@@ -3334,31 +3254,6 @@ var WORD_T={m:'Money',w:'Hard work',c:'The love of Christ',l:'Life is short'};
   document.addEventListener('focusout',function(){if(!h.classList.contains('ic-kb'))return;setTimeout(function(){if(typ(document.activeElement))return;var y=window.scrollY,pg=document.getElementById('income');h.classList.remove('ic-kb');if(pg&&pg.classList.contains('on')){window.scrollTo(0,0);h.classList.add('ic-lock');document.body.scrollTop=y}},80)});
   /* keyboard closed (Enter/Go, or tapping away) but the box kept focus: let go of it so the bottom bar comes back */
   var vv=window.visualViewport,full=vv?vv.height:0;if(vv)vv.addEventListener('resize',function(){if(!h.classList.contains('ic-kb')){full=Math.max(full,vv.height);return}if(vv.height>full*0.85&&typ(document.activeElement))document.activeElement.blur()})})();
-function wordIdx(d){d=d||new Date();var n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return ((n%WORD.length)+WORD.length)%WORD.length}
-/* scripture bar: rotates key lines, tap for the full passage */
-function mountWord(host,opt){opt=opt||{};if(!host)return null;
-  var cross='<svg viewBox="0 0 12 16" aria-hidden="true"><path d="M5 0h2v4.5h5v2H7V16H5V6.5H0v-2h5z" fill="currentColor"/></svg>';
-  host.innerHTML='<div class="ws-in'+(opt.wrap?' '+opt.wrap:'')+'"><button class="ws-open" type="button" aria-haspopup="dialog"><span class="ws-mark">'+cross+'</span><span class="ws-body" aria-live="polite"><span class="ws-k"></span><span class="ws-q"></span><span class="ws-r"></span></span></button><div class="ws-nav"><button class="ws-prev" type="button" aria-label="Previous passage">‹</button><button class="ws-next" type="button" aria-label="Next passage">›</button><button class="ws-hide" type="button" aria-label="Hide Bible verses" title="Hide Bible verses">×</button></div></div>';
-  var LIST=WORD.filter(function(p){return p[2].length<=140});var i=wordIdx()%LIST.length,body=host.querySelector('.ws-body'),timer=null,paused=false,sheet=null,last=null;
-  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function P(){return LIST[(i%LIST.length+LIST.length)%LIST.length]}
-  function fill(){var p=P();host.querySelector('.ws-k').textContent=WORD_T[p[0]];host.querySelector('.ws-q').textContent='“'+p[2]+'”';host.querySelector('.ws-r').textContent=p[1];host.querySelector('.ws-open').setAttribute('aria-label','Read '+p[1]+' in full')}
-  function go(d){i+=d;body.classList.add('out');setTimeout(function(){fill();body.classList.remove('out');body.classList.add('pre');void body.offsetWidth;body.classList.remove('pre')},RM?0:330);if(sheet)fillSheet()}
-  function tick(){clearInterval(timer);timer=setInterval(function(){if(!paused&&!sheet&&!document.hidden)go(1)},16000)}
-  host.addEventListener('mouseenter',function(){paused=true});host.addEventListener('mouseleave',function(){paused=false});
-  host.addEventListener('focusin',function(){paused=true});host.addEventListener('focusout',function(){paused=false});
-  host.querySelector('.ws-prev').onclick=function(){go(-1);tick();opt.track&&opt.track('word_prev')};
-  host.querySelector('.ws-next').onclick=function(){go(1);tick();opt.track&&opt.track('word_next')};
-  function fillSheet(){var p=P();sheet.querySelector('.wsh-k').textContent=WORD_T[p[0]];sheet.querySelector('.wsh-q').textContent=p[2];sheet.querySelector('.wsh-r').textContent=p[1]+' · Berean Standard Bible';sheet.querySelector('.wsh-lt').textContent=p[3];sheet.querySelector('.wsh-n').textContent=((i%LIST.length+LIST.length)%LIST.length+1)+' of '+LIST.length}
-  function close(){if(!sheet)return;var s=sheet;sheet=null;s.classList.remove('on');document.removeEventListener('keydown',key);setTimeout(function(){s.remove()},RM?0:260);if(last)try{last.focus()}catch(e){}}
-  function key(e){if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
-  host.querySelector('.ws-open').onclick=function(){last=this;sheet=document.createElement('div');sheet.className='wsh';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label','Scripture passage');
-    sheet.innerHTML='<div class="wsh-p"><button class="wsh-x" type="button" aria-label="Close">×</button><p class="wsh-k"></p><blockquote class="wsh-q"></blockquote><p class="wsh-r"></p><p class="wsh-l"><b>For your money</b><span class="wsh-lt"></span></p><div class="wsh-f"><button type="button" data-d="-1">‹ Previous</button><span class="wsh-n"></span><button type="button" data-d="1">Next ›</button></div></div>';
-    document.body.appendChild(sheet);fillSheet();requestAnimationFrame(function(){sheet&&sheet.classList.add('on')});
-    sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.closest('.wsh-x'))return close();var b=e.target.closest('[data-d]');if(b){go(+b.dataset.d);tick()}});
-    document.addEventListener('keydown',key);sheet.querySelector('.wsh-x').focus();opt.track&&opt.track('word_open')};
-  fill();tick();return host}
-mountWord(document.getElementById('ws'),{wrap:'wrap',track:function(n){try{gtag('event',n)}catch(e){}}});
 </script>
 <script>
 /* Growth calculator (Step 4): compound growth to 75% and 100% of the freedom number */
