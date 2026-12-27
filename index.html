@@ -3834,6 +3834,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     if(!list.length){t.innerHTML='';$('ibNote').textContent=ibView==='mine'?'None of the funds in your mix have a full year of history yet, or your mix is empty.':'No funds to show.';return}
     var y0=Math.min.apply(null,list.map(function(f){return Math.min.apply(null,Object.keys(f.cy).map(Number))})),cols=[];for(var y=Math.max(y0,2011);y<=thisYear;y++)cols.push(y);
     var spy=LV.SPY&&LV.SPY.r?{t:'S&P 500',n:'SPY, for comparison',cy:LV.SPY.r.cy||{},ytd:LV.SPY.r.ytd,ref:1}:null;
+    var ndx=LV.QQQ&&LV.QQQ.r?{t:'Nasdaq-100',n:'QQQ, for comparison',cy:LV.QQQ.r.cy||{},ytd:LV.QQQ.r.ytd,ref:1}:null;
     var h='<thead><tr><th>Fund</th>'+cols.map(function(y){return '<th'+(dn[y]?' class="mdn" title="The S&amp;P 500 fell this year"':'')+'>'+y+(y===thisYear?'*':'')+'</th>'}).join('')+'</tr></thead><tbody>';
     function row(f){var c='<tr'+(f.ref?' class="ref"':'')+'><td><b>'+esc(f.t)+'</b><small>'+esc(f.ref?f.n:('Since '+fdate(f.start).replace(/^\w+ \d+, /,'')))+'</small></td>';
       cols.forEach(function(y){var v=f.cy[y];if(y===thisYear&&v==null)v=f.ytd;
@@ -3842,7 +3843,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
         if(pc!=null&&Math.abs(pc)<100&&!part&&+Object.keys(f.py||{})[0]!==y&&+f.cyp!==y-1){if(pc<-10)mk='<i class="cut">▼'+Math.round(-pc)+'%</i>';else if(pc>10)mk='<i class="rise">▲'+Math.round(pc)+'%</i>'}
         c+='<td class="c '+(v<0?'dn':'up')+(part?' part':'')+'" title="'+y+(part?' (from launch)':'')+(y===thisYear?' (so far)':'')+': '+pct(v)+(mk?'; payout per payment '+pct(pc,0):'')+'">'+(v<0?'−':'+')+Math.round(Math.abs(v))+mk+'</td>'});
       return c+'</tr>'}
-    if(spy)h+=row(spy);list.forEach(function(f){h+=row(f)});
+    if(spy)h+=row(spy);if(ndx)h+=row(ndx);list.forEach(function(f){h+=row(f)});
     t.innerHTML=h+'</tbody>';
     $('ibNote').innerHTML='Total return in % with payouts reinvested, in each fund’s own currency. Faded cells are the launch year (partial). *'+thisYear+' is year to date. Payout changes compare each year’s typical (median) payment with the year before. From Yahoo Finance, updated every weekday evening. Past results don’t promise future ones.'}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ibSeg button');if(!b)return;ibView=b.dataset.v;[].forEach.call($('ibSeg').children,function(x){x.setAttribute('aria-pressed',x===b)});ibRender()});
