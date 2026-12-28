@@ -52,6 +52,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--bg);border-radius:12px;padding:12px}
+@media (max-width:600px){.stat{padding:10px}.stat b{font-size:18px}}
 .stat small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}.stat b{font-size:20px;font-variant-numeric:tabular-nums}
 .form{display:grid;grid-template-columns:1.3fr 1.1fr 1fr 1fr .8fr auto;gap:8px;align-items:end;margin-top:12px}
 .form label{font-size:12.5px;color:var(--mute);font-weight:600;display:grid;gap:4px}
@@ -162,7 +163,7 @@ const $=i=>document.getElementById(i);
 const KEY='melius-acb';
 let S={funds:{},cur:null};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.funds)S=o}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let NAMES={},SER={},err='',showAll=false;
+let NAMES={},SER={},LIVE={},err='',showAll=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,d=2)=>v==null||!isFinite(v)?'–':(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
 const num=v=>(+v).toLocaleString('en-CA',{maximumFractionDigits:4});
@@ -170,6 +171,16 @@ const today=()=>new Date().toISOString().slice(0,10);
 const yr=d=>+d.slice(0,4);
 const TYPES={buy:'Buy',sell:'Sell',dist:'Payout (manual)',nc:'Non-cash distribution',split:'Split / consolidation'};
 function F(){return S.cur&&S.funds[S.cur]}
+function livePrice(t){const l=LIVE[t];return l&&l.p?{p:+l.p,d:l.pd}:null}
+function priceOn(t,d){const ser=SER[t],lv=livePrice(t);if(lv&&(!d||d>=lv.d))return lv;
+  if(ser&&ser.dly&&ser.dly.o&&d){const D=ser.dly,t0=new Date(D.d0+'T12:00:00'),off=Math.round((new Date(d+'T12:00:00')-t0)/864e5);
+    if(off>=0){let lo=0,hi=D.o.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(D.o[m]<=off){k=m;lo=m+1}else hi=m-1}
+      if(k>=0&&D.o[k]>=off-7){const dd=new Date(t0.getTime()+D.o[k]*864e5).toISOString().slice(0,10);return {p:+D.c[k],d:dd,day:1}}}}
+  if(ser&&ser.px&&ser.d0){const t0=new Date(ser.d0+'T12:00:00'),i=Math.floor((new Date(d+'T12:00:00')-t0)/(7*864e5));
+    if(i>=0&&i<ser.px.length){for(let k=i;k>=0;k--)if(ser.px[k]!=null){const dd=new Date(t0.getTime()+k*7*864e5);return {p:+ser.px[k],d:dd.toISOString().slice(0,10),wk:1}}}}
+  return lv}
+function lastPay(t,f){const ser=SER[t];const l=(ser&&ser.dv&&ser.dv.length)?ser.dv[ser.dv.length-1]:null;return l?{a:+l[1],d:l[0]}:null}
+const fmtP=v=>v.toFixed(v<1?4:2);
 function loadSer(t){if(SER[t]!==undefined)return Promise.resolve(SER[t]);
   return fetch('/data/series/'+t+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{SER[t]=d&&d.dv?d:null;return SER[t]})}
 function rocPct(f,y,perUnitPaid){const v=(f.roc||{})[y];if(v==null||v==='')return null;const s=String(v).trim();
@@ -222,13 +233,15 @@ function fundBtns(){const ts=Object.keys(S.funds);$('funds').innerHTML=ts.length
 function render(){fundBtns();const f=F();if(!f){$('main').innerHTML='';return}const t=S.cur,L=ledger(t,f),cy=new Date().getFullYear();
   const yc=L.years[cy]||{roc:0,gain:0,deemed:0};
   let h='<section class="card"><div class="row"><h2>'+esc(t)+' <span class="note" style="font-family:Manrope,sans-serif;font-size:14px">'+esc((NAMES[t]&&NAMES[t].n)||'')+'</span></h2></div>'+
-   '<div class="stats"><div class="stat"><small>Units you hold</small><b>'+num(L.units)+'</b></div><div class="stat"><small>Your ACB (total)</small><b>'+money(L.acb)+'</b></div><div class="stat"><small>ACB per unit</small><b>'+(L.units>0?money(L.acb/L.units,4):'–')+'</b></div><div class="stat"><small>RoC lowering your ACB in '+cy+'</small><b>'+money(yc.roc)+'</b></div></div>'+
+   (()=>{const lv=livePrice(t),mv=lv&&L.units>0?lv.p*L.units:null,ug=mv!=null?mv-L.acb:null;
+   return '<div class="stats"><div class="stat"><small>Units you hold</small><b>'+num(L.units)+'</b></div><div class="stat"><small>Your ACB (total)</small><b>'+money(L.acb)+'</b></div><div class="stat"><small>ACB per unit</small><b>'+(L.units>0?money(L.acb/L.units,4):'–')+'</b></div><div class="stat"><small>RoC lowering your ACB in '+cy+'</small><b>'+money(yc.roc)+'</b></div>'+
+   '<div class="stat"><small>Price now'+(lv?' · '+new Date(lv.d+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'}):'')+'</small><b>'+(lv?money(lv.p,2):'–')+'</b></div><div class="stat"><small>Market value</small><b>'+(mv!=null?money(mv):'–')+'</b></div><div class="stat"><small>Gain if you sold now</small><b class="'+(ug<0?'neg':ug>0?'pos':'')+'">'+(ug!=null?money(ug):'–')+'</b></div><div class="stat"><small>Payout now</small><b>'+(lastPay(t,f)?money(lastPay(t,f).a,4)+'<span class="note" style="font-size:12px;font-weight:500"> /unit</span>':'–')+'</b></div></div>'})()+
    '<form class="form" id="form" autocomplete="off"><label>Type<select id="ty">'+Object.keys(TYPES).map(k=>'<option value="'+k+'">'+TYPES[k]+'</option>').join('')+'</select></label>'+
    '<label>Date<input id="d" type="date" value="'+today()+'" max="'+today()+'"></label>'+
    '<label id="lu">Units<input id="u" inputmode="decimal" placeholder="100"></label>'+
    '<label id="lp">Price per unit<input id="p" inputmode="decimal" placeholder="16.25"></label>'+
-   '<label id="lf">Commission<input id="fee" inputmode="decimal" placeholder="0"></label>'+
-   '<div class="go"><button class="btn" type="submit" style="width:100%">Add</button></div></form><p class="err" id="err">'+esc(err)+'</p>'+
+   '<label id="lf">Commission<input id="fee" inputmode="decimal" value="'+esc(S.fee!=null?S.fee:0)+'"></label>'+
+   '<div class="go"><button class="btn" type="submit" style="width:100%">Add</button></div></form><p class="note" id="phint"></p><p class="err" id="err">'+esc(err)+'</p>'+
    (SER[t]?'<label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="auto" style="width:18px;min-height:18px" '+(f.auto!==false?'checked':'')+'> Fill in payouts from '+esc(t)+'’s payout history ('+SER[t].dv.length+' payouts on file)</label>':'<p class="note">No payout history on file for '+esc(t)+'. Add each payout as “Payout (manual)” with the amount per unit.</p>')+
    '</section>'+zeroCard(t,project(t,f,L));
   // RoC per year
@@ -250,7 +263,15 @@ function render(){fundBtns();const f=F();if(!f){$('main').innerHTML='';return}co
     const tags=(r.deemed?'<span class="tag t-gain">ACB below zero: '+money(r.deemed)+' gain</span>':'')+(r.warn?'<span class="tag t-warn">Superficial loss?</span>':'')+(r.unk?'<span class="tag t-roc">RoC not set</span>':'');
     return '<tr class="'+(auto?'auto':'')+'"><td class="h">'+e.d+'</td><td class="h">'+what+tags+'</td><td data-l="Amount">'+(r.amt==null?'–':money(r.amt))+'</td><td data-l="RoC">'+(r.roc?'−'+money(r.roc):'')+'</td><td data-l="Gain / loss" class="'+(r.gain<0?'neg':'pos')+'">'+(r.gain!=null?money(r.gain):'')+'</td><td data-l="Units after">'+num(r.units)+'</td><td data-l="ACB after">'+money(r.acb)+'</td><td data-l="ACB / unit">'+(r.units>0?money(r.acb/r.units,4):'–')+'</td><td class="xx">'+(auto?'':'<button class="x" type="button" data-del="'+e.id+'" aria-label="Delete this entry">×</button>')+'</td></tr>'}).join('')+'</tbody></table></div>'+(L.rows.length>15?'<button class="btn ghost sm more" type="button" id="more">'+(showAll?'Show the latest 15 only':'Show all '+L.rows.length+' entries')+'</button>':'');
   h+='</section>';$('main').innerHTML=h;wireForm()}
-function wireForm(){const ty=$('ty');const set=()=>{const v=ty.value;
+function wireForm(){const ty=$('ty'),t=S.cur,f=F(),pi=$('p'),di=$('d');let touched=false;
+  pi.addEventListener('input',()=>{touched=true;$('phint').textContent=''});
+  const fill=()=>{if(touched)return;const v=ty.value;let h='';
+    if(v==='buy'||v==='sell'){const q=priceOn(t,di.value);if(q){pi.value=fmtP(q.p);h=(q.day?'Price filled in from the close on '+q.d+(q.d!==di.value?' (the last trading day before your date)':''):q.wk?'Price filled in from the closing price the week of '+q.d:'Price filled in from the latest close ('+q.d+')')+'. Change it to what you actually '+(v==='buy'?'paid':'sold for')+'.'}else pi.value=''}
+    else if(v==='dist'){const lp=lastPay(t,f);if(lp){pi.value=fmtP(lp.a);h='Filled in with the latest payout per unit ('+lp.d+'). Change it if yours was different.'}else pi.value=''}
+    else pi.value='';
+    $('phint').textContent=h};
+  di.addEventListener('change',fill);
+  const set=()=>{const v=ty.value;touched=false;fill();
   $('lu').firstChild.textContent=v==='split'?'New units per old unit':'Units';
   $('lp').firstChild.textContent=v==='dist'?'Payout per unit':v==='nc'?'Total amount ($)':'Price per unit';
   $('lu').hidden=(v==='dist'||v==='nc');$('lp').hidden=v==='split';$('lf').hidden=!(v==='buy'||v==='sell')};ty.onchange=set;set();
@@ -260,7 +281,7 @@ function wireForm(){const ty=$('ty');const set=()=>{const v=ty.value;
     else if((v==='dist'||v==='nc')&&!(p>0))err='Enter the amount.';
     if(!err&&v==='sell'){const L=ledger(S.cur,{...f,tx:(f.tx||[]).filter(x=>x.d<=d)});if(u>L.units+1e-9)err='You held '+num(L.units)+' units on '+d+'. You can’t sell more than that.'}
     if(err){render();return}
-    const x={id:Date.now().toString(36),type:v,d};if(v==='buy'||v==='sell'){x.u=u;x.p=p;x.fee=fee}else if(v==='split')x.u=u;else x.a=p;
+    const x={id:Date.now().toString(36),type:v,d};if(v==='buy'||v==='sell'){x.u=u;x.p=p;x.fee=fee;S.fee=fee}else if(v==='split')x.u=u;else x.a=p;
     f.tx=(f.tx||[]).concat(x);save();render();toast('Added')}
   const m=$('more');if(m)m.onclick=()=>{showAll=!showAll;render()};
   const a=$('auto');if(a)a.onchange=()=>{F().auto=a.checked;save();render()}}
@@ -288,7 +309,7 @@ $('csv').onclick=()=>{const lines=[['Fund','Date','Type','Units','Price or per u
 $('bak').onclick=()=>dl('acb-backup-'+today()+'.json',JSON.stringify(S,null,1),'application/json');
 $('imp').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||!o.funds)throw 0;S=o;save();return S.cur?loadSer(S.cur):null}).then(()=>{render();toast('Backup restored')}).catch(()=>toast('That file isn’t an ACB backup.'));e.target.value=''};
 let tt;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200)}
-fetch('/data/fund-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(n=>{(n||[]).forEach(f=>NAMES[f.t]=f);if(S.cur&&!S.funds[S.cur])S.cur=null;if(!S.cur)S.cur=Object.keys(S.funds)[0]||null;return S.cur?loadSer(S.cur):null}).then(render);
+Promise.all([fetch('/data/fund-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('/data/funds-live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([n,l])=>{LIVE=(l&&l.funds)||{};(n||[]).forEach(f=>NAMES[f.t]=f);if(S.cur&&!S.funds[S.cur])S.cur=null;if(!S.cur)S.cur=Object.keys(S.funds)[0]||null;return S.cur?loadSer(S.cur):null}).then(render);
 render();
 }
 </script>
