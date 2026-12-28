@@ -188,8 +188,18 @@ def write_series(t, symbol):
         dv = [[ix.date().isoformat(), float(f"{float(v):.6g}")] for ix, v in d.items() if v > 0]
     except Exception:
         dv = []
+    dly = None
+    try:
+        dpx = px[px.index >= px.index.max() - pd.Timedelta(days=366 * 5)]
+        if len(dpx):
+            base = dpx.index[0].date()
+            dly = {"d0": base.isoformat(),
+                   "o": [(ix.date() - base).days for ix in dpx.index],
+                   "c": [sig(v) for v in dpx.values]}
+    except Exception:
+        dly = None
     (SERIES / f"{t}.json").write_text(json.dumps({
-        "dv": dv,
+        "dv": dv, "dly": dly,
         "t": t, "d0": wt.index[0].date().isoformat(), "step": 7,
         "last": tr.index[-1].date().isoformat(),
         "tr": [sig(v) for v in wt.values],
