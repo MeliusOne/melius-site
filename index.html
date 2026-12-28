@@ -1511,7 +1511,7 @@ header.top.menu-open .ws{display:none}
 .ph-btn.ghost{background:transparent;color:var(--pl-ink,#F7F5F0);border:1.5px solid rgba(247,245,240,.45)}
 @media (max-width:900px){.nx-tools{grid-template-columns:1fr}}
 .m1-inst{font:inherit;font-weight:700;color:var(--amber);background:none;border:0;padding:0;cursor:pointer}
-.ic-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:0}
+.ic-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;margin:0}.ic-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 
 /* market down years + income funds in bad years */
 .mk-scroll{overflow-x:auto;margin:6px 0 4px}
@@ -1660,6 +1660,7 @@ header.top.menu-open .ws{display:none}
       <a class="nx-tool" href="#grow"><span class="tag">Step 4</span><h3>Growth calculator</h3><p>How long until your investments reach your freedom number.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#income"><span class="tag">Step 5</span><h3>Income calculator</h3><p>What your funds would pay you, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="/planner/"><span class="tag">Steps 4–5</span><h3>Freedom Planner</h3><p>Income and growth funds in one plan: is your spending covered, month after month?</p><span class="go">Try it →</span></a>
+      <a class="nx-tool" href="/acb/"><span class="tag">Tax</span><h3>ACB tracker</h3><p>Track your cost base when funds pay return of capital, and see when it could hit zero.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="/compare/"><span class="tag">Research</span><h3>Compare funds</h3><p>Up to five funds on one chart: total returns with payouts reinvested, worst drops and yields.</p><span class="go">Try it →</span></a>
       <a class="nx-tool" href="#funds"><span class="tag">Steps 4–5</span><h3>Fund directory</h3><p>Growth and income ETFs, side by side, with real returns.</p><span class="go">Browse funds →</span></a>
       <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
@@ -2276,6 +2277,7 @@ header.top.menu-open .ws{display:none}
     <a class="nx-tool" href="#income"><span class="tag">Income</span><h3>Income calculator</h3><p>What your funds would pay, and how they hold up in a crash.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="/planner/"><span class="tag">Plan</span><h3>Freedom Planner</h3><p>Income and growth funds together, with tax and bad-market tests.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="/compare/"><span class="tag">Research</span><h3>Compare funds</h3><p>Total returns side by side, with payouts reinvested.</p><span class="go">Try it →</span></a>
+    <a class="nx-tool" href="/acb/"><span class="tag">Tax</span><h3>ACB tracker</h3><p>Return of capital, cost base and the year it hits zero.</p><span class="go">Try it →</span></a>
     <a class="nx-tool" href="#funds"><span class="tag">Research</span><h3>Fund directory</h3><p>Income and growth ETFs: yields, costs and real returns.</p><span class="go">Browse funds →</span></a>
     <a class="nx-tool" href="/app/learn/"><span class="tag">Learn</span><h3>Melius Learn</h3><p>Two-minute lessons on how money and investing work.</p><span class="go">Start a lesson →</span></a>
     <a class="nx-tool" href="/app/kids/"><span class="tag">Kids</span><h3>Money Quest</h3><p>A money game for children, with a family jar system.</p><span class="go">Play →</span></a>
@@ -2501,7 +2503,7 @@ header.top.menu-open .ws{display:none}
     <div class="ic-shell">
       <header class="ic-hd">
         <div>
-          <p class="ic-links"><a class="ic-back" id="icBack" href="#tools" data-track="income_back_to_tools">← All tools</a><a class="ic-back ic-full" href="/planner/?from=income" data-track="income_to_planner">See your full plan →</a></p>
+          <p class="ic-links"><a class="ic-back" id="icBack" href="#tools" data-track="income_back_to_tools">← All tools</a><span class="ic-right"><a class="ic-back ic-full" href="/planner/?from=income" data-track="income_to_planner">See your full plan →</a><a class="ic-back ic-full" href="/acb/" data-track="income_to_acb">Track your ACB →</a></span></p>
           <p class="eyebrow">Income calculator</p>
           <h1 class="ic-title">What would your funds pay you?</h1>
         </div>
@@ -3731,7 +3733,7 @@ html.ic-lock .ma-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     {q:'What is a covered call ETF?',k:['covered call','covered-call','call option','sell calls','how do they pay'],a:'<p>A covered-call ETF owns stocks and <b>sells call options</b> on them. Buyers pay a premium for the right to buy the stocks at a set price. That premium is paid out to you.</p><p>The trade-off: in a strong rally, some of the upside goes to the option buyer.</p>'},
     {q:'How do DayMAX funds work?',k:['daymax','0dte','same-day','same day','cday','sday','qday','overnight'],a:'<p>Hamilton’s DayMAX funds (CDAY, SDAY, QDAY) hold a basket of quality stocks, borrow about <b>25% more</b>, and sell <b>same-day calls</b> on about a quarter of the fund.</p><ul><li>The calls expire at the close, so overnight gains are kept.</li><li>Most of the upside stays uncapped.</li><li>The leverage means bigger falls in a crash.</li></ul><p>They launched in July 2025, so they haven’t been through a bear market yet.</p>'},
     {q:'Yield vs total return?',k:['total return','yield vs','vs yield','nav erosion','erosion','price falling','price drop'],a:'<p><b>Yield</b> is what a fund pays you. <b>Total return</b> is what it actually earns: payouts plus the change in price.</p><p>If a fund pays more than it earns, the gap comes out of the unit price, and future payouts shrink. Check the <b>Payout check</b> in the income calculator.</p>'},
-    {q:'What is return of capital?',k:['return of capital','roc','acb','adjusted cost'],a:'<p><b>Return of capital (ROC)</b> is part of a payout that isn’t taxed right away. Instead, it lowers your <b>adjusted cost base</b>, so you pay more capital-gains tax when you sell.</p><p>ROC isn’t automatically bad, but a fund that pays mostly ROC for years while its price falls is returning your own money.</p>'},
+    {q:'What is return of capital?',k:['return of capital','roc','acb','adjusted cost'],a:'<p><b>Return of capital (ROC)</b> is part of a payout that isn’t taxed right away. Instead, it lowers your <b>adjusted cost base</b>, so you pay more capital-gains tax when you sell.</p><p>ROC isn’t automatically bad, but a fund that pays mostly ROC for years while its price falls is returning your own money.</p><p>Hold income funds in a taxable account? The ACB tracker follows your cost base payout by payout and shows when it could hit zero.</p>',go:['/acb/','Open the ACB tracker']},
     {q:'What if payouts get cut?',k:['cut','payout cut','dividend cut','reduce payout','distribution cut'],a:'<p>Payouts can drop in a bad market, often within a quarter or two. In 2009, 804 companies cut dividends.</p><p>Protect yourself with a <b>cash buffer</b> (10–12 months of costs), and don’t plan your life on the highest yield. The calculator’s <b>Every market</b> view shows a crash with payouts cut 30%.</p>'},
     {q:'How big should my cash buffer be?',k:['buffer','emergency fund','cushion','cash reserve'],a:'<p>Two different things:</p><ul><li><b>Cushion:</b> one month of your budget, for life’s surprises (Freedom Step 2).</li><li><b>Downturn buffer:</b> once you live on payouts, enough to cover the bills through a bear market. Bear markets have lasted about 10 months on average.</li></ul><p>With a buffer, you reinvest every payout during a crash instead of selling low.</p>'},
     {q:'What does leverage do?',k:['leverage','leveraged','margin','borrow','1.25'],a:'<p>A leveraged fund borrows to hold more than it owns, often <b>1.25×</b>. Payouts and gains are bigger, and so are losses: a 30% market drop can mean about a 37% fall, plus borrowing costs.</p><p>Many of your income funds use it. The fund directory marks each one with a <b>Leverage</b> tag.</p>'},

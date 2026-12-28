@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="light"><head><meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M2SXL2Y84K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-M2SXL2Y84K');</script>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ACB tracker for return of capital | Melius One</title>
+<meta name="description" content="Free adjusted cost base (ACB) tracker for Canadian investors: buys, sells and return-of-capital payouts, with capital gains by year. Your numbers stay on your device.">
+<link rel="canonical" href="https://meliusoneconsulting.com/acb/">
+<meta property="og:title" content="ACB tracker for return of capital">
+<meta property="og:description" content="Track your adjusted cost base when funds pay return of capital. Free, private, made for Canadians.">
+<meta property="og:url" content="https://meliusoneconsulting.com/acb/">
+<meta property="og:image" content="https://meliusoneconsulting.com/acb/share.png?v=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Melius Money"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F5F0">
+<script src="/pwa.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F7F5F0;--card:#FFFFFF;--ink:#14213D;--mute:#56607A;--line:#E4DFD3;--gold:#9A7536;--goldf:#C9A76B;--goldsoft:#F3EBDA;--good:#2E7D5B;--goodsoft:#E3F2EA;--bad:#A3332A;--badsoft:#F8E3E0;--field:#FBFAF7;--bar:#14213D;--barink:#F4EEE2;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1626;--card:#14213D;--ink:#F4EEE2;--mute:#B4BDCD;--line:#26365A;--gold:#C9A76B;--goldf:#C9A76B;--goldsoft:#2A2E33;--good:#6CC79C;--goodsoft:#15302A;--bad:#E5776C;--badsoft:#3A1D1B;--field:#0F1A2E;--bar:#1B2A4A;--barink:#F4EEE2;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+</style>
+<style>
+.site{position:sticky;top:0;z-index:8;border-bottom:1px solid var(--line);background:var(--card,var(--bg));padding-top:env(safe-area-inset-top,0px)}.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600}.brand svg{width:34px;height:34px}
+.site nav a{color:var(--gold);font-weight:700;font-size:15px;text-decoration:none;padding:10px 0;white-space:nowrap}
+@media (max-width:600px){.site .wrap{padding-block:8px}.brand{font-size:19px}.brand svg{width:30px;height:30px}}
+.top{padding-block:24px 4px}.eye{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--gold)}
+.top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.06}
+.top p.lede{color:var(--mute);margin:8px 0 0;max-width:66ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:4px}
+.note{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.funds{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fund{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:700 14px Manrope,sans-serif;color:var(--ink);cursor:pointer;min-height:40px}
+.fund[aria-pressed="true"]{background:#14213D;color:#F4EEE2;border-color:#14213D}
+.pick{position:relative;flex:1 1 220px;max-width:340px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--goldf);outline-offset:1px}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px rgba(20,33,61,.14);z-index:5;max-height:300px;overflow:auto}
+.sug button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 14px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.sug button:hover,.sug button.on{background:var(--goldsoft)}.sug b{flex:none;min-width:60px}.sug span{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--bg);border-radius:12px;padding:12px}
+.stat small{display:block;color:var(--mute);font-size:12.5px;font-weight:600}.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+.form{display:grid;grid-template-columns:1.3fr 1.1fr 1fr 1fr .8fr auto;gap:8px;align-items:end;margin-top:12px}
+.form label{font-size:12.5px;color:var(--mute);font-weight:600;display:grid;gap:4px}
+@media (max-width:760px){.form{grid-template-columns:1fr 1fr}.form .go{grid-column:1/-1}}
+.btn{font:700 14px Manrope,sans-serif;border:1px solid var(--goldf);background:var(--goldf);color:#14213D;border-radius:10px;padding:10px 15px;cursor:pointer;min-height:44px}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:13px}
+.err{color:var(--bad);font-size:14px;margin:8px 0 0;font-weight:600}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tr.auto td{color:var(--mute)}tr.auto td:nth-child(2){color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:4px}
+.t-roc{background:var(--goldsoft);color:var(--gold)}.t-gain{background:var(--goodsoft);color:var(--good)}.t-loss{background:var(--badsoft);color:var(--bad)}.t-warn{background:var(--badsoft);color:var(--bad)}
+.x{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;width:32px;height:32px;border-radius:50%}.x:hover{background:var(--line)}
+.rocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.roc{background:var(--bg);border-radius:12px;padding:12px}
+.roc label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}
+.roc small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.empty{padding:22px 6px;text-align:center;color:var(--mute)}
+.how{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14.5px}.how li{margin:4px 0}
+.more{margin-top:10px}
+@media (max-width:640px){
+ table.m thead{display:none}
+ table.m tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+ table.m td{border:0;padding:0;text-align:left;white-space:normal;font-size:14.5px}
+ table.m td:empty{display:none}
+ table.m td.h{grid-column:1/-1;font-size:15px}
+ table.m td.h:first-child{font-size:12.5px;color:var(--mute);margin-bottom:-4px}
+ table.m td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+ table.m td.xx{position:absolute;right:0}
+ table.m tr{position:relative}
+}
+.explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:760px){.explain{grid-template-columns:1fr}}
+.step{background:var(--bg);border-radius:12px;padding:14px}
+.step b.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#14213D;color:#F4EEE2;font-size:13px;margin-right:6px}
+.step p{margin:6px 0 0;font-size:14.5px}.step .big{font-family:Newsreader,Georgia,serif;font-size:22px;margin-top:6px}
+.zero{border-color:var(--goldf)}
+.zero .hit{font-family:Newsreader,Georgia,serif;font-size:clamp(24px,3vw,32px);margin:4px 0 2px}
+.after{background:var(--goldsoft);border-radius:12px;padding:14px;margin-top:12px}
+.after h3{font-size:19px;margin-bottom:4px}.after ul{margin:6px 0 0;padding-left:20px}.after li{margin:4px 0;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14213D;color:#F4EEE2;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9}
+</style>
+</head><body>
+<div class="site"><div class="wrap"><a class="brand" href="/" aria-label="Melius One, home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#14213D"/><circle cx="50" cy="50" r="42" fill="none" stroke="#C9A35E" stroke-width="1.5"/><text x="44" y="69" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="54" font-weight="500" fill="#FFFFFF">M</text><text x="73" y="44" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" font-weight="600" fill="#C9A35E">1</text></svg>Melius One</a><nav><a href="/#tools">← All tools</a></nav></div></div>
+<main class="wrap">
+  <header class="top">
+    <p class="eye">Tax tool</p>
+    <h1>ACB tracker for return of capital</h1>
+    <p class="lede">When a fund pays you return of capital (RoC), that part isn’t taxed now. Instead it lowers your adjusted cost base (ACB), so you pay capital gains tax when you sell. This tracks it for you, payout by payout. Your numbers stay on your device.</p>
+  </header>
+
+  <section class="card">
+    <h2>What is ACB?</h2>
+    <p class="note" style="font-size:15px;max-width:72ch">Your adjusted cost base (ACB) is what CRA counts as your cost for a fund. It starts as what you paid. When you sell, tax is on the difference between what you sell for and your ACB. Return of capital (RoC) is part of a payout that CRA treats as some of your own money coming back. It isn’t taxed when you get it. Instead it lowers your ACB, so the tax comes later, when you sell.</p>
+    <div class="explain">
+      <div class="step"><b class="n">1</b><b>You buy</b><p>1,000 units at $15. Your ACB is $15,000, or $15 a unit.</p></div>
+      <div class="step"><b class="n">2</b><b>You get $1,000 of RoC</b><p>No tax on it this year. Your ACB drops to $14,000, or $14 a unit.</p></div>
+      <div class="step"><b class="n">3</b><b>You sell at $15</b><p>Your gain is $1 a unit ($1,000), and half of that is taxed. The tax was put off, not erased.</p></div>
+    </div>
+    <p class="note">The upside: you keep more of each payout now, and you choose when to pay, often in a lower-income year. The catch: if RoC keeps coming, your ACB eventually reaches zero. This tool shows when that could happen for your funds.</p>
+  </section>
+
+  <section class="card">
+    <div class="funds" id="funds"></div>
+    <div class="row" style="margin-top:12px">
+      <div class="pick"><input id="q" type="search" placeholder="Add a fund: type a ticker, like CDAY" autocomplete="off" aria-label="Add a fund"><div class="sug" id="sug" hidden></div></div>
+      <button class="btn ghost sm" id="rmFund" type="button" hidden>Remove this fund</button>
+    </div>
+    <p class="note">Only for non-registered (taxable) accounts. In a TFSA, RRSP or FHSA, ACB doesn’t matter. If you own the same fund in more than one taxable account, add all of it here: CRA pools them into one ACB.</p>
+  </section>
+
+  <div id="main"></div>
+
+  <section class="card">
+    <h2>Back up your records</h2>
+    <p class="note">Everything is saved in this browser only. Download a copy now and then, and keep it with your tax papers.</p>
+    <div class="row" style="justify-content:flex-start;margin-top:10px">
+      <button class="btn ghost sm" id="csv" type="button">Download ledger (CSV)</button>
+      <button class="btn ghost sm" id="bak" type="button">Download backup</button>
+      <label class="btn ghost sm" style="display:inline-flex;align-items:center">Restore a backup<input id="imp" type="file" accept=".json,application/json" hidden></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul class="how">
+      <li><b>Buys</b> add what you paid, plus the commission, to your ACB.</li>
+      <li><b>Payouts</b> fill in on their own from each fund’s payout history (by ex-dividend date), using the units you held the day before. Check them against your statements.</li>
+      <li><b>Return of capital</b> lowers your ACB. Fund companies publish each year’s split early the next year, and it’s on your T3 slip (box 42). Until then, enter an estimate.</li>
+      <li>If RoC would push your ACB <b>below zero</b>, the extra counts as a capital gain that year and your ACB stays at zero.</li>
+      <li><b>Sells</b> use your average ACB per unit. The gain or loss goes on Schedule 3.</li>
+      <li><b>Reinvested (non-cash) distributions</b>, usually year-end capital gains on your T3, add to your ACB. Enter them as “Non-cash distribution”.</li>
+      <li>If you sell at a loss and buy the same fund within 30 days before or after, the loss may be denied (the superficial loss rule). The tracker flags it.</li>
+    </ul>
+    <p class="note">For education, not tax advice. Payout dates and amounts come from Yahoo Finance and can differ from your broker’s records. Your T3 slips and statements are what count.</p>
+  </section>
+  <div style="height:30px"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const KEY='melius-acb';
+let S={funds:{},cur:null};try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.funds)S=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let NAMES={},SER={},err='',showAll=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=(v,d=2)=>v==null||!isFinite(v)?'–':(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-CA',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=v=>(+v).toLocaleString('en-CA',{maximumFractionDigits:4});
+const today=()=>new Date().toISOString().slice(0,10);
+const yr=d=>+d.slice(0,4);
+const TYPES={buy:'Buy',sell:'Sell',dist:'Payout (manual)',nc:'Non-cash distribution',split:'Split / consolidation'};
+function F(){return S.cur&&S.funds[S.cur]}
+function loadSer(t){if(SER[t]!==undefined)return Promise.resolve(SER[t]);
+  return fetch('/data/series/'+t+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{SER[t]=d&&d.dv?d:null;return SER[t]})}
+function rocPct(f,y,perUnitPaid){const v=(f.roc||{})[y];if(v==null||v==='')return null;const s=String(v).trim();
+  if(/%$/.test(s)){const p=parseFloat(s);return isFinite(p)?Math.max(0,Math.min(100,p))/100:null}
+  const a=parseFloat(s.replace('$',''));if(!isFinite(a)||!perUnitPaid)return null;return Math.max(0,Math.min(1,a/perUnitPaid))}
+function events(t,f){const tx=(f.tx||[]).slice();const ser=SER[t];let ev=tx.map(x=>Object.assign({},x));
+  if(ser&&f.auto!==false&&tx.some(x=>x.type==='buy')){const first=tx.filter(x=>x.type==='buy').map(x=>x.d).sort()[0];
+    ser.dv.forEach(([d,a])=>{if(d>first)ev.push({type:'auto',d,a,id:'a'+d})})}
+  const ord={split:0,auto:1,dist:1,nc:2,sell:3,buy:4};
+  // a payout on its ex-date belongs to units held the day before, so payouts sort before same-day buys and sells
+  ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:ord[a.type]-ord[b.type]);return ev}
+function perUnitByYear(ev){const m={};ev.forEach(e=>{if(e.type==='auto'||e.type==='dist'){const y=yr(e.d);m[y]=(m[y]||0)+(+e.a)}});return m}
+function ledger(t,f){const ev=events(t,f),ser=SER[t],pu=perUnitByYear((ser&&f.auto!==false?ser.dv.map(([d,a])=>({type:'auto',d,a})):[]).concat(ev.filter(e=>e.type==='dist')));let units=0,acb=0;const rows=[],years={};
+  const Y=y=>years[y]||(years[y]={paid:0,roc:0,other:0,gain:0,deemed:0,nc:0,unk:0});
+  const buys=ev.filter(e=>e.type==='buy');
+  ev.forEach(e=>{const y=yr(e.d),r={e,units:0,acb:0,note:''};
+    if(e.type==='buy'){units+=+e.u;acb+=(+e.u)*(+e.p)+(+e.fee||0);r.amt=(+e.u)*(+e.p)+(+e.fee||0)}
+    else if(e.type==='sell'){const u=Math.min(+e.u,units);const per=units?acb/units:0,cost=per*u,pro=u*(+e.p)-(+e.fee||0),g=pro-cost;
+      acb-=cost;units-=u;Y(y).gain+=g;r.amt=pro;r.gain=g;
+      if(g<0&&buys.some(b=>Math.abs((new Date(b.d)-new Date(e.d))/864e5)<=30&&b.id!==e.id))r.warn=1}
+    else if(e.type==='auto'||e.type==='dist'){if(units<=0)return;const cash=units*(+e.a);const p=rocPct(f,y,pu[y]);
+      Y(y).paid+=cash;r.amt=cash;
+      if(p==null){Y(y).unk+=cash;r.unk=1}
+      else{const roc=cash*p;Y(y).roc+=roc;Y(y).other+=cash-roc;r.roc=roc;acb-=roc;if(acb<0){Y(y).deemed+=-acb;r.deemed=-acb;acb=0}}}
+    else if(e.type==='nc'){acb+=+e.a;Y(y).nc+=+e.a;r.amt=+e.a}
+    else if(e.type==='split'){units*=+e.u;r.amt=null}
+    r.units=units;r.acb=acb;rows.push(r)});
+  return {rows,years,units,acb,pu}}
+function project(t,f,L){if(L.units<=0)return null;const ser=SER[t];let list=(ser&&f.auto!==false?ser.dv.map(([d,a])=>[d,+a]):[]).concat((f.tx||[]).filter(x=>x.type==='dist').map(x=>[x.d,+x.a])).sort((a,b)=>a[0]<b[0]?-1:1);
+  if(!list.length)return {need:'pay'};const last=list[list.length-1],cut=new Date(new Date(last[0])-365*864e5).toISOString().slice(0,10);
+  const n=list.filter(x=>x[0]>cut).length;const ys=Object.keys(f.roc||{}).filter(y=>(f.roc[y]+'').trim()!=='').map(Number).sort((a,b)=>b-a);
+  if(!ys.length)return {need:'roc'};const y=ys[0],pct=rocPct(f,y,L.pu[y]);if(pct==null||pct<=0)return {need:'roc',y};
+  const yearPay=L.units*last[1]*n,yearRoc=yearPay*pct;if(yearRoc<=0)return null;
+  const yrs=L.acb/yearRoc,hit=new Date(Date.now()+yrs*365.25*864e5);return {last,n,pct,y,yearPay,yearRoc,yrs,hit,acb:L.acb,units:L.units}}
+function zeroCard(t,P){if(!P)return '';
+  if(P.need)return '<section class="card zero"><h2>When your ACB could hit zero</h2><p class="note">'+(P.need==='pay'?'Add '+esc(t)+'’s payouts first.':'Enter a return-of-capital number for the latest year below (an estimate like 60% is fine) to see this.')+'</p></section>';
+  const when=P.acb<=0?'Your ACB is already at zero':P.yrs>40?'Not for 40+ years at this pace':'Around '+P.hit.toLocaleDateString('en-CA',{month:'long',year:'numeric'});
+  const gainYr=P.yearRoc;
+  return '<section class="card zero"><h2>When your ACB could hit zero</h2><p class="hit">'+when+'</p>'+
+   (P.acb>0&&P.yrs<=40?'<p class="note" style="margin:0">In about '+(P.yrs<1?Math.max(1,Math.round(P.yrs*12))+' months':P.yrs.toFixed(1)+' years')+'. Your ACB of '+money(P.acb)+' drops by about '+money(P.yearRoc,0)+' a year.</p>':'')+
+   '<p class="note">This assumes '+esc(t)+' keeps paying '+money(P.last[1],4)+' a unit '+P.n+' times a year, '+Math.round(P.pct*100)+'% of it is RoC (your '+P.y+' number), and you hold '+num(P.units)+' units with no more buys or sells. Buying more units raises your ACB and pushes the date out. A payout cut or a lower RoC share does too.</p>'+
+   '<div class="after"><h3>What happens after it hits zero</h3><ul>'+
+   '<li><b>Every dollar of RoC becomes a capital gain</b> in the year you get it. At this pace that’s about <b>'+money(gainYr,0)+' a year</b>. Half of it, about '+money(gainYr/2,0)+', gets added to your taxable income.</li>'+
+   '<li><b>No slip reports it.</b> Your T3 still shows the RoC in box 42, but working out the gain is up to you. You report it on Schedule 3 each year. This tracker shows it under “Gain from ACB below zero.”</li>'+
+   '<li><b>Your ACB stays at zero.</b> It can’t go negative. When you sell, the whole sale price is a capital gain.</li>'+
+   '<li><b>The payout itself doesn’t change.</b> You still get the same cash. Only the tax treatment changes: the tax you were putting off starts coming due each year.</li>'+
+   '<li><b>Buying more units</b> raises your ACB above zero again and resets the clock.</li>'+
+   '</ul><p class="note">Capital gains are 50% taxable in Canada. Your tax rate depends on your total income. For education, not tax advice.</p></div></section>'}
+function fundBtns(){const ts=Object.keys(S.funds);$('funds').innerHTML=ts.length?ts.map(t=>'<button type="button" class="fund" data-f="'+esc(t)+'" aria-pressed="'+(t===S.cur)+'">'+esc(t)+'</button>').join(''):'<span class="note" style="margin:0">Add the first fund you hold in a taxable account.</span>';$('rmFund').hidden=!S.cur}
+function render(){fundBtns();const f=F();if(!f){$('main').innerHTML='';return}const t=S.cur,L=ledger(t,f),cy=new Date().getFullYear();
+  const yc=L.years[cy]||{roc:0,gain:0,deemed:0};
+  let h='<section class="card"><div class="row"><h2>'+esc(t)+' <span class="note" style="font-family:Manrope,sans-serif;font-size:14px">'+esc((NAMES[t]&&NAMES[t].n)||'')+'</span></h2></div>'+
+   '<div class="stats"><div class="stat"><small>Units you hold</small><b>'+num(L.units)+'</b></div><div class="stat"><small>Your ACB (total)</small><b>'+money(L.acb)+'</b></div><div class="stat"><small>ACB per unit</small><b>'+(L.units>0?money(L.acb/L.units,4):'–')+'</b></div><div class="stat"><small>RoC lowering your ACB in '+cy+'</small><b>'+money(yc.roc)+'</b></div></div>'+
+   '<form class="form" id="form" autocomplete="off"><label>Type<select id="ty">'+Object.keys(TYPES).map(k=>'<option value="'+k+'">'+TYPES[k]+'</option>').join('')+'</select></label>'+
+   '<label>Date<input id="d" type="date" value="'+today()+'" max="'+today()+'"></label>'+
+   '<label id="lu">Units<input id="u" inputmode="decimal" placeholder="100"></label>'+
+   '<label id="lp">Price per unit<input id="p" inputmode="decimal" placeholder="16.25"></label>'+
+   '<label id="lf">Commission<input id="fee" inputmode="decimal" placeholder="0"></label>'+
+   '<div class="go"><button class="btn" type="submit" style="width:100%">Add</button></div></form><p class="err" id="err">'+esc(err)+'</p>'+
+   (SER[t]?'<label class="note" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="auto" style="width:18px;min-height:18px" '+(f.auto!==false?'checked':'')+'> Fill in payouts from '+esc(t)+'’s payout history ('+SER[t].dv.length+' payouts on file)</label>':'<p class="note">No payout history on file for '+esc(t)+'. Add each payout as “Payout (manual)” with the amount per unit.</p>')+
+   '</section>'+zeroCard(t,project(t,f,L));
+  // RoC per year
+  const ys=Object.keys(L.pu).map(Number).filter(y=>L.rows.some(r=>yr(r.e.d)===y&&r.amt&&(r.e.type==='auto'||r.e.type==='dist'))).sort((a,b)=>b-a);
+  if(ys.length){h+='<section class="card"><h2>Return of capital each year</h2><p class="note">Enter the RoC <b>per unit</b> from the fund’s yearly tax breakdown (on the fund company’s website early the next year) or from your T3, like <b>0.85</b>. Don’t have it yet? Enter an estimate as a percent, like <b>60%</b>, and update it when the real number comes out.</p><div class="rocs">'+
+   ys.map(y=>{const v=(f.roc||{})[y],p=rocPct(f,y,L.pu[y]);return '<div class="roc"><label for="roc'+y+'">'+y+(y===cy?' (so far)':'')+'</label><input id="roc'+y+'" data-roc="'+y+'" inputmode="decimal" placeholder="e.g. 0.85 or 60%" value="'+esc(v==null?'':v)+'"><small>Paid '+money(L.pu[y],4)+' per unit'+(p!=null?' · '+Math.round(p*100)+'% treated as RoC':' · not set: RoC not applied yet')+'</small></div>'}).join('')+'</div></section>'}
+  // year summary
+  const yk=Object.keys(L.years).sort((a,b)=>b-a);
+  if(yk.length){h+='<section class="card"><h2>By tax year</h2><div class="scroll"><table class="m"><thead><tr><th>Year</th><th></th><th>Payouts received</th><th>Return of capital</th><th>Other payout income</th><th>Gains from sales</th><th>Gain from ACB below zero</th><th>Non-cash added</th></tr></thead><tbody>'+
+   yk.map(y=>{const v=L.years[y];return '<tr><td class="h"><b>'+y+'</b>'+(v.unk>0?' <span class="tag t-warn">RoC not set</span>':'')+'</td><td></td><td data-l="Payouts received">'+money(v.paid)+'</td><td data-l="Return of capital">'+money(v.roc)+'</td><td data-l="Other payout income">'+(v.unk>0?'–':money(v.other))+'</td><td data-l="Gains from sales" class="'+(v.gain<0?'neg':v.gain>0?'pos':'')+'">'+money(v.gain)+'</td><td data-l="Gain from ACB below zero">'+money(v.deemed)+'</td><td data-l="Non-cash added">'+money(v.nc)+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">“Other payout income” is the taxable part (dividends, interest, capital gains distributions). Your T3 shows how it splits. Gains from sales and from ACB below zero go on Schedule 3.</p></section>'}
+  // ledger
+  h+='<section class="card"><h2>Ledger</h2>';
+  if(!L.rows.length)h+='<p class="empty">Add your first buy above. Payouts fill in after it.</p>';
+  else h+='<div class="scroll"><table class="m"><thead><tr><th>Date</th><th>What</th><th>Amount</th><th>RoC</th><th>Gain / loss</th><th>Units after</th><th>ACB after</th><th>ACB / unit</th><th></th></tr></thead><tbody>'+
+   L.rows.slice().reverse().slice(0,showAll?1e9:15).map(r=>{const e=r.e,auto=e.type==='auto';let what=auto?'Payout <span class="note" style="font-size:12px">'+money(+e.a,4)+'/unit</span>':TYPES[e.type];
+    if(e.type==='buy'||e.type==='sell')what+=' <span class="note" style="font-size:12px">'+num(e.u)+' @ '+money(+e.p,4)+'</span>';
+    if(e.type==='dist')what+=' <span class="note" style="font-size:12px">'+money(+e.a,4)+'/unit</span>';
+    if(e.type==='split')what+=' <span class="note" style="font-size:12px">×'+num(e.u)+'</span>';
+    const tags=(r.deemed?'<span class="tag t-gain">ACB below zero: '+money(r.deemed)+' gain</span>':'')+(r.warn?'<span class="tag t-warn">Superficial loss?</span>':'')+(r.unk?'<span class="tag t-roc">RoC not set</span>':'');
+    return '<tr class="'+(auto?'auto':'')+'"><td class="h">'+e.d+'</td><td class="h">'+what+tags+'</td><td data-l="Amount">'+(r.amt==null?'–':money(r.amt))+'</td><td data-l="RoC">'+(r.roc?'−'+money(r.roc):'')+'</td><td data-l="Gain / loss" class="'+(r.gain<0?'neg':'pos')+'">'+(r.gain!=null?money(r.gain):'')+'</td><td data-l="Units after">'+num(r.units)+'</td><td data-l="ACB after">'+money(r.acb)+'</td><td data-l="ACB / unit">'+(r.units>0?money(r.acb/r.units,4):'–')+'</td><td class="xx">'+(auto?'':'<button class="x" type="button" data-del="'+e.id+'" aria-label="Delete this entry">×</button>')+'</td></tr>'}).join('')+'</tbody></table></div>'+(L.rows.length>15?'<button class="btn ghost sm more" type="button" id="more">'+(showAll?'Show the latest 15 only':'Show all '+L.rows.length+' entries')+'</button>':'');
+  h+='</section>';$('main').innerHTML=h;wireForm()}
+function wireForm(){const ty=$('ty');const set=()=>{const v=ty.value;
+  $('lu').firstChild.textContent=v==='split'?'New units per old unit':'Units';
+  $('lp').firstChild.textContent=v==='dist'?'Payout per unit':v==='nc'?'Total amount ($)':'Price per unit';
+  $('lu').hidden=(v==='dist'||v==='nc');$('lp').hidden=v==='split';$('lf').hidden=!(v==='buy'||v==='sell')};ty.onchange=set;set();
+  $('form').onsubmit=ev=>{ev.preventDefault();const f=F(),v=ty.value,d=$('d').value,u=parseFloat($('u').value),p=parseFloat(String($('p').value).replace('$','')),fee=parseFloat($('fee').value)||0;err='';
+    if(!d)err='Pick a date.';else if((v==='buy'||v==='sell')&&!(u>0&&p>0))err='Enter the units and the price per unit.';
+    else if(v==='split'&&!(u>0))err='Enter how many new units you got for each old one (for a 1-for-4 consolidation, 0.25).';
+    else if((v==='dist'||v==='nc')&&!(p>0))err='Enter the amount.';
+    if(!err&&v==='sell'){const L=ledger(S.cur,{...f,tx:(f.tx||[]).filter(x=>x.d<=d)});if(u>L.units+1e-9)err='You held '+num(L.units)+' units on '+d+'. You can’t sell more than that.'}
+    if(err){render();return}
+    const x={id:Date.now().toString(36),type:v,d};if(v==='buy'||v==='sell'){x.u=u;x.p=p;x.fee=fee}else if(v==='split')x.u=u;else x.a=p;
+    f.tx=(f.tx||[]).concat(x);save();render();toast('Added')}
+  const m=$('more');if(m)m.onclick=()=>{showAll=!showAll;render()};
+  const a=$('auto');if(a)a.onchange=()=>{F().auto=a.checked;save();render()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.cur=b.dataset.f;err='';save();loadSer(S.cur).then(render);return}
+  const d=e.target.closest('[data-del]');if(d){const f=F();f.tx=f.tx.filter(x=>x.id!==d.dataset.del);save();render();toast('Deleted')}
+  if(!e.target.closest('.pick'))$('sug').hidden=true});
+document.addEventListener('change',e=>{const r=e.target.closest('[data-roc]');if(!r)return;const f=F();err='';f.roc=f.roc||{};const v=r.value.trim();if(v)f.roc[r.dataset.roc]=v;else delete f.roc[r.dataset.roc];save();render()});
+$('rmFund').onclick=()=>{const t=S.cur;if(!t)return;const b=$('rmFund');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove '+t+' and its records';setTimeout(()=>{b.dataset.sure='';b.textContent='Remove this fund'},4000);return}
+  delete S.funds[t];S.cur=Object.keys(S.funds)[0]||null;b.dataset.sure='';b.textContent='Remove this fund';save();(S.cur?loadSer(S.cur):Promise.resolve()).then(render)};
+// search
+let opts=[],act=0;
+function suggest(){const q=$('q').value.trim().toLowerCase();if(!q){$('sug').hidden=true;return}
+  opts=Object.values(NAMES).filter(f=>!/\.U$/.test(f.t)&&!S.funds[f.t]&&(f.t.toLowerCase().startsWith(q)||(f.t+' '+f.n).toLowerCase().includes(q))).sort((a,b)=>(b.t.toLowerCase().startsWith(q))-(a.t.toLowerCase().startsWith(q))||a.t.localeCompare(b.t)).slice(0,8);act=0;
+  const raw=q.toUpperCase().replace(/[^A-Z0-9.]/g,'');
+  $('sug').innerHTML=opts.map((f,i)=>'<button type="button" data-t="'+esc(f.t)+'" class="'+(i===act?'on':'')+'"><b>'+esc(f.t)+'</b><span>'+esc(f.n)+'</span></button>').join('')+(raw&&!NAMES[raw]&&!S.funds[raw]?'<button type="button" data-t="'+esc(raw)+'"><b>'+esc(raw)+'</b><span>Add it anyway (enter payouts yourself)</span></button>':'');$('sug').hidden=false}
+function add(t){if(!t)return;S.funds[t]=S.funds[t]||{tx:[],roc:{}};S.cur=t;$('q').value='';$('sug').hidden=true;save();loadSer(t).then(render)}
+$('q').addEventListener('input',suggest);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('sug').querySelector('button.on')||$('sug').querySelector('button');if(b)add(b.dataset.t)}else if(e.key==='Escape')$('sug').hidden=true});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)add(b.dataset.t)});
+// export
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+$('csv').onclick=()=>{const lines=[['Fund','Date','Type','Units','Price or per unit','Amount','Return of capital','Gain or loss','Gain from ACB below zero','Units after','ACB after','ACB per unit']];
+  Object.keys(S.funds).forEach(t=>{ledger(t,S.funds[t]).rows.forEach(r=>{const e=r.e;lines.push([t,e.d,e.type==='auto'?'Payout':TYPES[e.type],e.u||'',e.p||e.a||'',r.amt==null?'':r.amt.toFixed(2),r.roc?r.roc.toFixed(2):'',r.gain!=null?r.gain.toFixed(2):'',r.deemed?r.deemed.toFixed(2):'',+r.units.toFixed(6),r.acb.toFixed(2),r.units>0?(r.acb/r.units).toFixed(4):''])})});
+  dl('acb-ledger-'+today()+'.csv',lines.map(l=>l.map(v=>/[",]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n'),'text/csv')};
+$('bak').onclick=()=>dl('acb-backup-'+today()+'.json',JSON.stringify(S,null,1),'application/json');
+$('imp').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(tx=>{const o=JSON.parse(tx);if(!o||!o.funds)throw 0;S=o;save();return S.cur?loadSer(S.cur):null}).then(()=>{render();toast('Backup restored')}).catch(()=>toast('That file isn’t an ACB backup.'));e.target.value=''};
+let tt;function toast(t){let el=document.querySelector('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2200)}
+fetch('/data/fund-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(n=>{(n||[]).forEach(f=>NAMES[f.t]=f);if(S.cur&&!S.funds[S.cur])S.cur=null;if(!S.cur)S.cur=Object.keys(S.funds)[0]||null;return S.cur?loadSer(S.cur):null}).then(render);
+render();
+}
+</script>
+</body></html>
