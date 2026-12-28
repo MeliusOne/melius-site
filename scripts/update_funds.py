@@ -181,7 +181,15 @@ def write_series(t, symbol):
     except Exception:
         return
     sig = lambda v: float(f"{float(v):.5g}")
+    dv = []
+    try:
+        d = yf.Ticker(symbol).dividends
+        d = d[d.index >= d.index.max() - pd.Timedelta(days=366 * 8)] if len(d) else d
+        dv = [[ix.date().isoformat(), float(f"{float(v):.6g}")] for ix, v in d.items() if v > 0]
+    except Exception:
+        dv = []
     (SERIES / f"{t}.json").write_text(json.dumps({
+        "dv": dv,
         "t": t, "d0": wt.index[0].date().isoformat(), "step": 7,
         "last": tr.index[-1].date().isoformat(),
         "tr": [sig(v) for v in wt.values],
