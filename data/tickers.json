@@ -722,5 +722,10 @@
   "t": "CLSA",
   "y": "CLSA.TO",
   "f": "Monthly"
+ },
+ {
+  "t": "HBTE",
+  "y": "HBTE.TO",
+  "f": "Monthly"
  }
 ]
