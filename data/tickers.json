@@ -687,5 +687,35 @@
   "f": "Monthly",
   "g": 1,
   "ref": 1
+ },
+ {
+  "t": "TSPY",
+  "y": "TSPY",
+  "f": "Monthly",
+  "lst": "US"
+ },
+ {
+  "t": "TDAQ",
+  "y": "TDAQ",
+  "f": "Monthly",
+  "lst": "US"
+ },
+ {
+  "t": "TMGN",
+  "y": "TMGN",
+  "f": "Monthly",
+  "lst": "US"
+ },
+ {
+  "t": "TSYX",
+  "y": "TSYX",
+  "f": "Weekly",
+  "lst": "US"
+ },
+ {
+  "t": "TDAX",
+  "y": "TDAX",
+  "f": "Weekly",
+  "lst": "US"
  }
 ]
