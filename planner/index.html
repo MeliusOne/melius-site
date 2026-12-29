@@ -44,7 +44,15 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;text-wrap:balance;
 .sum .k b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .sum .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#C9A76B}
 .sum .ok .dot{background:#6CC79C}.sum .no .dot{background:#E5776C}
-@media(max-width:760px){.sum .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding-block:10px}.sum .v{grid-column:1/-1}.sum .v span{display:none}.sum .k b{font-size:16px}}
+.sum .mk{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px}
+.sum .mk select{font:600 13px Manrope,sans-serif;color:var(--barink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 26px 4px 8px;min-height:32px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 8px) 55%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.sum .mk select option{color:#14213D;background:#fff}
+.sum .k small{display:block;font-size:11.5px;opacity:.8;margin-top:2px}
+.sync{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--goldsoft,#F3EAD7);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:14px;font-size:14.5px}
+.sync .b{display:flex;gap:8px;flex-wrap:wrap}
+.sync button{font:700 13.5px Manrope,sans-serif;border-radius:9px;padding:7px 12px;min-height:36px;cursor:pointer;border:1px solid var(--line);background:var(--card,#fff);color:inherit}
+.sync button.go{background:#14213D;color:#F4EEE2;border-color:#14213D}
+@media(max-width:760px){.sum .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;padding-block:10px}.sum .v{grid-column:1/-1}.sum .v>span{display:none}.sum .k b{font-size:16px}}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:14px;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;font:600 15px Manrope,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:12px 14px;cursor:pointer;white-space:nowrap;min-height:44px}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--goldf)}
@@ -114,6 +122,7 @@ tr.sc{cursor:pointer}
 <div class="sum" aria-live="polite"><div class="wrap" id="sum"></div></div>
 
 <div class="wrap">
+  <div id="sync"></div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="plan" aria-selected="true">1. Your plan</button>
     <button role="tab" data-t="month">2. Monthly and tax</button>
@@ -336,8 +345,9 @@ function render(){
   }
   $('resEmpty').hidden=true;$('resBody').hidden=false;$('scnEmpty').hidden=true;$('scnBody').hidden=false;
   R=run(S.scn);const f=R.first,e=R.end,cov=R.short===0,endTot=e.inc+e.gro+e.cash;
-  $('sum').innerHTML='<div class="v '+(cov?'ok':'no')+'"><b><span class="dot"></span>'+(cov?'Covered all '+S.yrs+' years':'Short in '+R.short+' of '+S.yrs*12+' months')+'</b><span>'+SCN[S.scn][0]+(S.acct!=='tfsa'?' · after tax':'')+'</span></div>'+
-    '<div class="k"><span>Payouts now</span><b>'+money(f.net)+'/mo</b></div><div class="k"><span>In year '+S.yrs+'</span><b>'+money(R.rows[R.rows.length-1].net)+'/mo</b></div><div class="k"><span>You end with</span><b>'+kfmt(endTot)+'</b></div>';
+  const nf=S.scn==='crash'?run('rec').first:f;
+  $('sum').innerHTML='<div class="v '+(cov?'ok':'no')+'"><b><span class="dot"></span>'+(cov?'Covered all '+S.yrs+' years':'Short in '+R.short+' of '+S.yrs*12+' months')+'</b><label class="mk">Market:<select id="sumScn" aria-label="Market to test">'+Object.keys(SCN).map(k=>'<option value="'+k+'"'+(k===S.scn?' selected':'')+'>'+SCN[k][0]+'</option>').join('')+'</select>'+(S.acct!=='tfsa'?' · after tax':'')+'</label></div>'+
+    '<div class="k"><span>Payouts now</span><b>'+money(nf.net)+'/mo</b>'+(S.scn==='crash'?'<small>In a crash: '+money(f.net)+'/mo</small>':'')+'</div><div class="k"><span>In year '+S.yrs+'</span><b>'+money(R.rows[R.rows.length-1].net)+'/mo</b></div><div class="k"><span>You end with</span><b>'+kfmt(endTot)+'</b></div>';
   const v=$('verdict');v.className='verdict '+(cov?'ok':'no');
   v.innerHTML='<h2>'+(cov?'Your '+money(S.spend)+' a month is covered for all '+S.yrs+' years.':'Spending isn’t covered in '+R.short+' of '+S.yrs*12+' months.')+'</h2><p>'+
     (cov?'Payouts'+(S.acct!=='tfsa'?' after tax':'')+' plus steady income cover every month, even as spending rises to '+money(e.need)+' by year '+S.yrs+'.':'Income first falls short in year '+Math.ceil(R.firstShort/12)+'. '+(R.sold>0?'To pay the bills, the plan sells '+kfmt(R.sold)+' of investments.':'Your buffer and bonus income fill the gap.'))+
@@ -388,6 +398,7 @@ $('cg').addEventListener('input',e=>{S.cg=+e.target.value;acctUI();render()});
 $('topup').addEventListener('change',e=>{S.topup=e.target.checked;render()});
 $('acct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.acct=b.dataset.v;acctUI();render()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)});
+$('sum').addEventListener('change',e=>{if(e.target.id==='sumScn'){S.scn=e.target.value;render()}});
 $('scnPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.scn=b.dataset.v;render()});
 $('chPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ch=b.dataset.v;drawChart()});
 $('yrBtn').addEventListener('click',()=>{const w=$('yrWrap');w.hidden=!w.hidden;$('yrBtn').textContent=w.hidden?'Show year by year':'Hide year by year'});
@@ -405,16 +416,36 @@ const mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.ad
 new MutationObserver(drawChart).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 function recG(r){if(!r)return null;if(r.y10!=null)return [r.y10,'10-yr avg'];if(r.y5!=null)return [r.y5,'5-yr avg'];if(r.si!=null&&r.start&&(Date.now()-Date.parse(r.start))>3*365.25*864e5)return [r.si,'since launch'];return null}
-fetch('/data/funds-live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.funds)return;
+Promise.all([fetch('/data/funds-live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/fund-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([j,names])=>{if(!j||!j.funds){syncCheck();return}
+  const FQ={Weekly:'Weekly','Twice a month':'Twice a month',Monthly:'Monthly',Quarterly:'Quarterly'},NQ={52:'Weekly',24:'Twice a month',12:'Monthly',4:'Quarterly'};
+  (names||[]).forEach(nm=>{if(/\.U$/.test(nm.t)||INC[nm.t]||GRO[nm.t])return;const L=j.funds[nm.t];if(!L)return;
+    if(nm.gro){const f={t:nm.t,n:nm.n,g:8,l:'assumed'};DATA.gro.push(f);GRO[nm.t]=f}
+    else if(L.y){const f={t:nm.t,n:nm.n,y:+L.y,f:NQ[L.n]||'Monthly',lev:!!nm.lev,d:0};DATA.inc.push(f);INC[nm.t]=f}});
   DATA.inc.forEach(f=>{const L=j.funds[f.t];if(!L)return;if(L.y)f.y=+L.y;const tr=L.r&&L.r.y1;if(tr!=null&&f.y)f.d=Math.round(((1+tr/100)/(1+f.y/100)-1)*1000)/10});
   DATA.gro.forEach(f=>{const L=j.funds[f.t];const g=recG(L&&L.r);if(g){f.g=Math.round(g[0]*10)/10;f.l=g[1]}});
   const ts=j.asOf;if(ts){const dd=new Date(ts);if(!isNaN(dd))$('asof').textContent=dd.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}
-  lists();render()}).catch(()=>{});
+  lists();render();syncCheck()}).catch(()=>syncCheck());
+function calcInc(){try{const o=JSON.parse(localStorage.getItem('melius-income-v2')||'null');if(!o||!o.sel)return null;const m={};
+  Object.keys(o.sel).forEach(k=>{const a=+o.sel[k];if(!(a>0))return;const t=k.replace(/\.U$/,'');if(!INC[t])return;m[t]=(m[t]||0)+Math.round(a)});
+  const l=Object.keys(m).map(t=>({t,a:m[t]}));return l.length?l:null}catch(e){return null}}
+function calcGro(){try{const o=JSON.parse(localStorage.getItem('melius-grow')||'null');if(!o)return null;const st=+o.gcStart||0;if(!(st>0))return null;
+  const mix=(o.mix||[]).filter(m=>GRO[m.t]&&+m.p>0),tp=mix.reduce((s,m)=>s+(+m.p),0);
+  return {gro:mix.length?mix.map(m=>({t:m.t,a:Math.round(st*(+m.p)/tp)})):[{t:'XEQT',a:st}],gin:+o.gcAdd>0?+o.gcAdd:null}}catch(e){return null}}
+const sigOf=l=>JSON.stringify((l||[]).filter(h=>+h.a>0).map(h=>[h.t,Math.round(+h.a)]).sort());
+function syncCheck(){const el=$('sync');if(!el)return;const ci=calcInc(),cg=calcGro();const msgs=[];
+  if(ci){const sg=sigOf(ci);if(sg!==sigOf(S.inc)&&sg!==S.synInc)msgs.push(['inc','Your income calculator has '+ci.length+' fund'+(ci.length>1?'s':'')+' ('+money(ci.reduce((s,h)=>s+h.a,0))+') that differ from this plan.'])}
+  if(cg){const sg=sigOf(cg.gro);if(sg!==sigOf(S.gro)&&sg!==S.synGro)msgs.push(['gro','Your growth calculator mix ('+money(cg.gro.reduce((s,h)=>s+h.a,0))+') differs from this plan.'])}
+  el.innerHTML=msgs.map(m=>'<div class="sync"><span>'+m[1]+'</span><span class="b"><button type="button" class="go" data-sync="'+m[0]+'">Update the plan</button><button type="button" data-keep="'+m[0]+'">Keep mine</button></span></div>').join('')}
+$('sync').addEventListener('click',e=>{const u=e.target.closest('[data-sync]'),k=e.target.closest('[data-keep]');
+  if(u){if(u.dataset.sync==='inc'){const ci=calcInc();if(ci){S.inc=ci;S.synInc=sigOf(ci)}}else{const cg=calcGro();if(cg){S.gro=cg.gro;if(cg.gin)S.gin=cg.gin;S.synGro=sigOf(cg.gro);$('gin').value=S.gin||''}}lists();render();syncCheck()}
+  if(k){if(k.dataset.keep==='inc'){const ci=calcInc();S.synInc=ci?sigOf(ci):''}else{const cg=calcGro();S.synGro=cg?sigOf(cg.gro):''}save();syncCheck()}});
+addEventListener('pageshow',()=>{try{syncCheck()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{syncCheck()}catch(e){}});
 (function(){const q=new URLSearchParams(location.search).get('from');if(!q)return;
   try{
-    if(q==='income'){const o=JSON.parse(localStorage.getItem('melius-income-v2')||'null');if(o&&o.sel){const inc=Object.keys(o.sel).filter(t=>INC[t]&&+o.sel[t]>0).map(t=>({t,a:Math.round(+o.sel[t])}));if(inc.length)S.inc=inc}}
+    if(q==='income'){const o=JSON.parse(localStorage.getItem('melius-income-v2')||'null');if(o&&o.sel){const inc=calcInc();if(inc){S.inc=inc;S.synInc=sigOf(inc)}}}
     if(q==='grow'){const o=JSON.parse(localStorage.getItem('melius-grow')||'null');if(o){const st=+o.gcStart||0,mix=(o.mix||[]).filter(m=>GRO[m.t]&&+m.p>0);const tp=mix.reduce((s,m)=>s+(+m.p),0);
-      if(st>0)S.gro=mix.length?mix.map(m=>({t:m.t,a:Math.round(st*(+m.p)/tp)})):[{t:'XEQT',a:st}];if(+o.gcAdd>0)S.gin=+o.gcAdd;if(!S.spend&&+o.gcSpend>0)S.spend=+o.gcSpend}}
+      if(st>0)S.gro=mix.length?mix.map(m=>({t:m.t,a:Math.round(st*(+m.p)/tp)})):[{t:'XEQT',a:st}];S.synGro=sigOf(S.gro);if(+o.gcAdd>0)S.gin=+o.gcAdd;if(!S.spend&&+o.gcSpend>0)S.spend=+o.gcSpend}}
   }catch(e){}
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   $('spend').value=S.spend||'';$('gin').value=S.gin||'';
