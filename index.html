@@ -3629,6 +3629,10 @@ var FUNDS=[
     if(!(st.total>0)){var S0=sum();st.order.forEach(function(t){st.pct[t]=S0>0?(+st.sel[t]||0)/S0*100:100/Math.max(1,st.order.length)})}
     st.order.forEach(function(t){if(st.pct[t]!=null)st.sel[t]=tv*st.pct[t]/100});st.total=tv;save();try{gtag('event','income_from_app',{total:tv})}catch(x){}
     history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+  /* shared mix link: ?mix=CDAY:85000,SDAY:85000 loads those funds and amounts */
+  try{var qm=new URLSearchParams(location.search).get('mix');if(qm){var ns={},no=[];qm.split(',').forEach(function(p){var kv=p.split(':'),t=(kv[0]||'').trim().toUpperCase(),a=Math.round(+kv[1]||0);if(BY[t]&&a>0&&!ns[t]){ns[t]=a;no.push(t)}});
+    if(no.length){var tot=no.reduce(function(x,t){return x+ns[t]},0);st.sel=ns;st.order=no;st.pct={};no.forEach(function(t){st.pct[t]=ns[t]/tot*100});st.total=tot;save();try{gtag('event','income_mix_link')}catch(x){}}
+    history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
   all();
   if(window.MELIUS_LIVE)window.MELIUS_LIVE.then(function(d){if(d&&d.funds){meta=d;L=d.funds;Object.keys(L).forEach(function(t){if(L[t]&&L[t].u&&BY[t])mkU(t)});st.order=st.order.filter(function(t){return BY[t]});all()}});
 })();
