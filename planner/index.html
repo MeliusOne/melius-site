@@ -441,6 +441,16 @@ $('sync').addEventListener('click',e=>{const u=e.target.closest('[data-sync]'),k
   if(k){if(k.dataset.keep==='inc'){const ci=calcInc();S.synInc=ci?sigOf(ci):''}else{const cg=calcGro();S.synGro=cg?sigOf(cg.gro):''}save();syncCheck()}});
 addEventListener('pageshow',()=>{try{syncCheck()}catch(e){}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)try{syncCheck()}catch(e){}});
+/* shared plan link: ?inc=CDAY:85000,SDAY:85000&gro=XEQT:74000&cash=36000&spend=6000 */
+(function(){const qs=new URLSearchParams(location.search);if(!qs.get('inc')&&!qs.get('gro'))return;
+  const parse=(v,M)=>{const out=[],seen={};(v||'').split(',').forEach(p=>{const kv=p.split(':'),t=(kv[0]||'').trim().toUpperCase(),a=Math.round(+kv[1]||0);if(M[t]&&a>0&&!seen[t]){seen[t]=1;out.push({t,a})}});return out};
+  try{const inc=parse(qs.get('inc'),INC),gro=parse(qs.get('gro'),GRO);if(inc.length)S.inc=inc;if(gro.length)S.gro=gro;
+    const c=Math.round(+qs.get('cash')),sp=Math.round(+qs.get('spend'));if(qs.get('cash')!=null&&c>=0)S.cash=c;if(sp>0)S.spend=sp;const ac=qs.get('acct');if(['tfsa','rrsp','nonreg'].includes(ac))S.acct=ac;
+    const ci=calcInc();if(ci)S.synInc=sigOf(ci);const cg=calcGro();if(cg)S.synGro=sigOf(cg.gro);
+    try{gtag('event','planner_plan_link')}catch(e){}}catch(e){}
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  $('spend').value=S.spend||'';if($('cash'))$('cash').value=S.cash||'';
+})();
 (function(){const q=new URLSearchParams(location.search).get('from');if(!q)return;
   try{
     if(q==='income'){const o=JSON.parse(localStorage.getItem('melius-income-v2')||'null');if(o&&o.sel){const inc=calcInc();if(inc){S.inc=inc;S.synInc=sigOf(inc)}}}
